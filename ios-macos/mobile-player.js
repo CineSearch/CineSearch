@@ -59,7 +59,7 @@ function playItemMobile(id, type, season = null, episode = null) {
     showMobileLoading(false);
 
     // Redirect top-level diretto al player VixSrc
-    window.open(currentEmbedUrl, '_blank');
+    window.open(currentEmbedUrl, '_blank', 'noreferrer');
 }
 
 function getEmbedUrlMobile(tmdbId, isMovie, season = null, episode = null) {
@@ -171,7 +171,7 @@ function closePlayerMobile() {
 
 function openInExternalPlayer() {
     if (currentEmbedUrl) {
-        window.open(currentEmbedUrl, '_blank');
+        window.open(currentEmbedUrl, '_blank', 'noreferrer');
     } else {
         showMobileError('Nessun video caricato');
     }
