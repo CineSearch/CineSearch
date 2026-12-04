@@ -1,9 +1,13 @@
 {
-  "version": "7.3.1",
+  "version": "7.4",
   "releaseNotes": [
-"Fix alcuni provider server3",
-"Fix server4",
-"Fix GuardaSerie e GuardaPlay"
+"Skip via API: Salta Intro, Salta Riassunto ed Episodio Successivo ora funzionano tramite API per una precisione perfetta sia su Anime che su Serie TV (dove supportato).",
+"TV Live: Introdotte le funzioni Timeline e Multiview.",
+"Nuove sezioni Home: Aggiunte le righe 'Perché hai guardato' e 'Ispirati dai tuoi preferiti'.",
+"Grafica: Aggiunto il Tema Natalizio",
+"Preferiti: Inserito il simbolo del cuore sulle card per riconoscere subito i contenuti già salvati tra i preferiti.",
+"Server4 potenziato: Aggiunti più server; selezionando 4K prende la qualità massima disponibile, selezionando 1080p sceglie il server più veloce. Server 4 fuori dalla BETA",
+"Fix e Ottimizzazioni: fixato l'audio che partiva subito dopo aver premuto su una card."
 ],
-  "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch.exe"
+  "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch.exe"
 }

@@ -41,9 +41,9 @@
       "logoUrl": "https://static.animeworld.ac/assets/images/favicon/apple-icon-57x57.png?3"
     },
     "AnimeUnity": {
-      "baseUrl": "https://animeunity.cx",
+      "baseUrl": "https://animeunity.cv",
       "logo": "{base}/icon/favicon-32x32.png",
-      "logoUrl": "https://animeunity.cx/icon/favicon-32x32.png"
+      "logoUrl": "https://animeunity.cv/icon/favicon-32x32.png"
     },
     "AnimeSaturn": {
       "baseUrl": "https://www.animesaturn.net",

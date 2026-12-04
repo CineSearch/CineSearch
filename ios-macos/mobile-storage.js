@@ -1,141 +1,97 @@
 // mobile-storage.js - Gestione localStorage
-
-// ============ PREFERITI ============
 function getPreferiti() {
-    const raw = localStorage.getItem("preferiti");
-    return raw ? JSON.parse(raw) : [];
+    try {
+        const raw = localStorage.getItem('preferiti');
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter(v => typeof v === 'string') : [];
+    } catch (_) { return []; }
 }
-
 function addPreferito(item) {
     const preferiti = getPreferiti();
-    const id = `${item.media_type || (item.title ? "movie" : "tv")}-${item.id}`;
+    const id = `${item.media_type || (item.title ? 'movie' : 'tv')}-${item.id}`;
     if (!preferiti.includes(id)) {
         preferiti.push(id);
-        localStorage.setItem("preferiti", JSON.stringify(preferiti));
+        localStorage.setItem('preferiti', JSON.stringify(preferiti));
         updateMobileFavCount();
     }
 }
-
 function removePreferito(item) {
-    const preferiti = getPreferiti();
-    const id = `${item.media_type || (item.title ? "movie" : "tv")}-${item.id}`;
-    const updated = preferiti.filter((p) => p !== id);
-    localStorage.setItem("preferiti", JSON.stringify(updated));
+    const type = item.media_type || (item.title ? 'movie' : 'tv');
+    localStorage.setItem('preferiti', JSON.stringify(getPreferiti().filter(p => p !== `${type}-${item.id}`)));
     updateMobileFavCount();
 }
-
 function updateMobileFavCount() {
-    const preferiti = getPreferiti();
+    const count = getPreferiti().length;
     const countElement = document.getElementById('mobile-preferiti-count');
     const badgeElement = document.getElementById('mobile-fav-count');
-    
-    if (countElement) countElement.textContent = preferiti.length;
-    if (badgeElement) badgeElement.textContent = preferiti.length;
+    if (countElement) countElement.textContent = count;
+    if (badgeElement) badgeElement.textContent = count;
+    refreshFavoriteButtons();
 }
-
-function checkIfFavorite(id, type) {
-    const preferiti = getPreferiti();
-    const itemId = `${type}-${id}`;
-    return preferiti.includes(itemId);
+// Aggiorna la stella di tutte le card visibili nella pagina, in ogni sezione.
+function refreshFavoriteButtons() {
+    const favorites = getPreferiti();
+    document.querySelectorAll('.mobile-card[data-fav-key]').forEach(card => {
+        const button = card.querySelector('.mobile-card-btn.fav');
+        if (!button) return;
+        const isFav = favorites.includes(card.dataset.favKey);
+        button.dataset.fav = String(isFav);
+        button.setAttribute('aria-label', `${isFav ? 'Rimuovi dai' : 'Aggiungi ai'} preferiti`);
+        const icon = button.querySelector('i');
+        if (icon) icon.className = isFav ? 'fas fa-star star-active' : 'far fa-star star-empty';
+    });
 }
-
+function checkIfFavorite(id, type) { return getPreferiti().includes(`${type}-${id}`); }
 function toggleFavoriteMobile(id, type, title, event) {
-    if (event) event.stopPropagation();
-    
-    const preferiti = getPreferiti();
-    const itemId = `${type}-${id}`;
-    
-    if (event && event.target) {
-        const favBtn = event.target.closest('.fav');
-        const starIcon = favBtn ? favBtn.querySelector('i') : null;
-        
-        if (preferiti.includes(itemId)) {
-            // Rimuovi dai preferiti
-            removePreferito({id: id, media_type: type});
-            
-            // Cambia icona a stella vuota (far fa-star)
-            if (starIcon) {
-                starIcon.className = 'far fa-star star-empty';
-                starIcon.style.color = ''; // Reset al colore default
-            }
-            
-            // Rimuovi attributo data
-            if (favBtn) {
-                favBtn.setAttribute('data-fav', 'false');
-            }
-        } else {
-            // Aggiungi ai preferiti
-            addPreferito({id: id, media_type: type, title: title});
-            
-            // Cambia icona a stella piena (fas fa-star) e rendila gialla
-            if (starIcon) {
-                starIcon.className = 'fas fa-star star-active';
-                starIcon.style.color = '#ffcc00'; // Giallo
-            }
-            
-            // Imposta attributo data
-            if (favBtn) {
-                favBtn.setAttribute('data-fav', 'true');
-            }
-        }
+    if (event && event.stopPropagation) event.stopPropagation();
+    const isFav = checkIfFavorite(id, type);
+    const item = {id, media_type: type, title};
+    if (isFav) removePreferito(item); else addPreferito(item);
+    const target = event && event.target;
+    const button = target && target.closest ? target.closest('.fav') : null;
+    const icon = button && button.querySelector ? button.querySelector('i') : null;
+    if (icon) {
+        icon.className = isFav ? 'far fa-star star-empty' : 'fas fa-star star-active';
+        if (icon.style) icon.style.color = isFav ? '' : '#ffcc00';
     }
-    
-    // Se siamo nella sezione preferiti, ricarica
-    if (currentMobileSection === 'preferiti') {
-        loadPreferitiMobile();
+    if (button) {
+        button.setAttribute('data-fav', String(!isFav));
+        button.classList.remove('pop');
+        void button.offsetWidth;
+        button.classList.add('pop');
     }
+    if (currentMobileSection === 'preferiti' && typeof loadPreferitiMobile === 'function') loadPreferitiMobile();
+    return !isFav;
 }
-
-// ============ STORAGE UTILITY ============
 function getFromStorage(key) {
     try {
-        const data = JSON.parse(localStorage.getItem(key));
-        if (data && data.expires && data.expires > Date.now()) {
-            return data.value;
+        const raw = localStorage.getItem(key);
+        if (raw == null) return null;
+        const data = JSON.parse(raw);
+        if (data && typeof data === 'object' && Object.prototype.hasOwnProperty.call(data, 'expires')) {
+            if (data.expires > Date.now()) return data.value;
+            localStorage.removeItem(key);
+            return null;
         }
-        localStorage.removeItem(key);
-        return null;
-    } catch (e) {
-        return localStorage.getItem(key);
-    }
+        return data;
+    } catch (_) { return localStorage.getItem(key); }
 }
-
 function saveToStorage(key, value, days = 7) {
-    try {
-        const expires = Date.now() + days * 24 * 60 * 60 * 1000;
-        const data = { value, expires };
-        localStorage.setItem(key, JSON.stringify(data));
-    } catch (e) {
-        console.error("Errore salvataggio storage:", e);
-    }
+    try { localStorage.setItem(key, JSON.stringify({value, expires: Date.now() + days * 86400000})); }
+    catch (e) { console.error('Errore salvataggio storage:', e); }
 }
-
-// ============ PULIZIA LOCALSTORAGE ============
 function cleanupExpiredStorage() {
     try {
-        const now = new Date().getTime();
-        let removed = 0;
-        
+        const keys = [];
         for (let i = 0; i < localStorage.length; i++) {
             const key = localStorage.key(i);
-            if (key && key.startsWith("videoTime_")) {
-                try {
-                    const data = JSON.parse(localStorage.getItem(key));
-                    if (data.expires && data.expires < now) {
-                        localStorage.removeItem(key);
-                        removed++;
-                        i--;
-                    }
-                } catch (e) {
-                    // Ignora errori di parsing
-                }
-            }
+            if (key && key.startsWith('videoTime_')) keys.push(key);
         }
-        
-        if (removed > 0) {
-            // // console.log(`Puliti ${removed} elementi scaduti`);
-        }
-    } catch (e) {
-        console.error("Errore pulizia storage:", e);
-    }
+        keys.forEach(key => {
+            try {
+                const data = JSON.parse(localStorage.getItem(key));
+                if (data && typeof data === 'object' && data.expires && data.expires < Date.now()) localStorage.removeItem(key);
+            } catch (_) { /* preserve non-JSON legacy values */ }
+        });
+    } catch (e) { console.error('Errore pulizia storage:', e); }
 }

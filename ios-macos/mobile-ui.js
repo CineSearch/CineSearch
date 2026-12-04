@@ -1,218 +1,145 @@
 // mobile-ui.js - Gestione interfaccia mobile
-
-// ============ VARIABILI UI ============
 let currentMobileSection = 'home';
-let 
 
-// ============ INIZIALIZZAZIONE UI ============
 function initMobileUI() {
-    // // console.log('Inizializzazione UI mobile...');
-    
     initMobileHamburgerMenu();
     initMobileSearch();
     initMobileBottomNav();
+    if (typeof initMobilePlayerControls === 'function') initMobilePlayerControls();
     updateMobileFavCount();
 }
-
 function initMobileHamburgerMenu() {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const sidebar = document.getElementById('mobile-sidebar');
     const closeBtn = document.getElementById('close-sidebar');
-    
-    if (menuBtn && sidebar) {
-        menuBtn.addEventListener('click', () => {
-            sidebar.classList.add('active');
-        });
-    }
-    
-    if (closeBtn && sidebar) {
-        closeBtn.addEventListener('click', () => {
-            sidebar.classList.remove('active');
-        });
-    }
-    
-    // Chiudi sidebar cliccando fuori
-    document.addEventListener('click', (e) => {
-        if (sidebar && menuBtn && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
-            sidebar.classList.remove('active');
+    const setMenuOpen = isOpen => {
+        if (sidebar) sidebar.classList.toggle('active', isOpen);
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (backdrop) backdrop.classList.toggle('active', isOpen);
+        if (menuBtn) {
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Chiudi menu' : 'Apri menu');
         }
+    };
+    if (menuBtn && sidebar) menuBtn.addEventListener('click', () => setMenuOpen(!sidebar.classList.contains('active')));
+    if (closeBtn && sidebar) closeBtn.addEventListener('click', () => setMenuOpen(false));
+    document.addEventListener('click', e => {
+        if (sidebar && menuBtn && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) setMenuOpen(false);
     });
 }
-
 function initMobileSearch() {
-    const searchInput = document.getElementById('mobile-search');
-    if (searchInput) {
-        searchInput.addEventListener('input', debounce(handleMobileSearch, 500));
-        searchInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                performMobileSearch(e.target.value);
-            }
-        });
-    }
+    const input = document.getElementById('mobile-search');
+    if (!input) return;
+    input.addEventListener('input', debounce(handleMobileSearch, 500));
+    input.addEventListener('keypress', e => { if (e.key === 'Enter') performMobileSearch(e.target.value); });
 }
-
 function initMobileBottomNav() {
-    document.querySelectorAll('.bottom-nav-item').forEach(item => {
-        item.addEventListener('click', function() {
-            document.querySelectorAll('.bottom-nav-item').forEach(i => {
-                i.classList.remove('active');
-            });
-            this.classList.add('active');
-        });
-    });
+    document.querySelectorAll('.bottom-nav-item').forEach(item => item.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        document.querySelectorAll('.bottom-nav-item').forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+    }));
+    document.querySelectorAll('.mobile-nav .nav-item').forEach(item => item.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+    }));
 }
-
-// ============ GESTIONE SEZIONI ============
-function showMobileSection(sectionId) {
-    // Nascondi tutte le sezioni
-    document.querySelectorAll('.mobile-section').forEach(section => {
-        section.classList.remove('active');
+function resetMobileViewState() {
+    // Chiude i filtri e riporta a inizio pagina tutto ciò che scorre.
+    ['mobile-movie-filter-toggle', 'mobile-tv-filter-toggle'].forEach(toggleId => {
+        const toggle = document.getElementById(toggleId);
+        const panel = document.getElementById(toggleId.replace('-filter-toggle', '-filters'));
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
     });
-    
-    // Mostra la sezione richiesta
+    window.scrollTo(0, 0);
+    document.querySelectorAll('.mobile-carousel-container, .season-pills').forEach(el => { el.scrollLeft = 0; });
+}
+function showMobileSection(sectionId) {
+    resetMobileViewState();
+    document.querySelectorAll('.mobile-section').forEach(section => section.classList.remove('active'));
     const section = document.getElementById(sectionId);
     if (section) {
         section.classList.add('active');
         currentMobileSection = sectionId.replace('mobile-', '');
     }
-    
-    // Nascondi la sidebar
     const sidebar = document.getElementById('mobile-sidebar');
     if (sidebar) sidebar.classList.remove('active');
-    
-    // Aggiorna bottom nav
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (backdrop) backdrop.classList.remove('active');
     updateBottomNav(sectionId.replace('mobile-', ''));
-    
 }
-function updateBottomNav(activeItem) {
-    document.querySelectorAll('.bottom-nav-item').forEach(item => {
-        item.classList.remove('active');
+function updateBottomNav(section) {
+    document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+    const map = {home:'showHomeMobile', allMovies:'showAllMoviesMobile', allTV:'showAllTVMobile', preferiti:'showPreferitiMobile', categories:'showCategoriesMobile'};
+    const fn = map[section];
+    if (fn) document.querySelectorAll('.bottom-nav-item').forEach(item => {
+        if ((item.getAttribute('onclick') || '').includes(fn)) item.classList.add('active');
     });
-    
-    const navItem = document.querySelector(`.bottom-nav-item[onclick*="${activeItem}"]`);
-    if (navItem) navItem.classList.add('active');
 }
-
-// ============ NAVIGAZIONE ============
-function showHomeMobile() {
-    showMobileSection('mobile-home');
+function showHomeMobile() { showMobileSection('mobile-home'); }
+function hasTMDBKey() {
+    if (typeof API_KEY !== 'undefined' && API_KEY) return true;
+    showMobileError('Chiave TMDB mancante: inserisci la tua API key TMDB in mobile-api.js per caricare i contenuti.');
+    return false;
 }
-
-function showAllMoviesMobile() {
-    showMobileSection('mobile-allMovies');
-    loadMoviesMobile(1);
-}
-
-function showAllTVMobile() {
-    showMobileSection('mobile-allTV');
-    loadTVMobile(1);
-}
-
-function showCategoriesMobile() {
-    showMobileSection('mobile-categories');
-    loadCategoriesMobile();
-}
-
-function showPreferitiMobile() {
-    showMobileSection('mobile-preferiti');
-    loadPreferitiMobile();
-}
-
+function showAllMoviesMobile() { showMobileSection('mobile-allMovies'); if (hasTMDBKey() && typeof loadMoviesMobile === 'function') loadMoviesMobile(1); }
+function showAllTVMobile() { showMobileSection('mobile-allTV'); if (hasTMDBKey() && typeof loadTVMobile === 'function') loadTVMobile(1); }
+function showCategoriesMobile() { showMobileSection('mobile-categories'); if (typeof loadCategoriesMobile === 'function') loadCategoriesMobile(); }
+function showPreferitiMobile() { showMobileSection('mobile-preferiti'); if (hasTMDBKey() && typeof loadPreferitiMobile === 'function') loadPreferitiMobile(); }
 function showCategoryContentMobile(category) {
+    if (!category) return;
     mobileCategoryId = category.id;
-    mobileCategoryName = category.name;
-    
+    mobileCategoryName = category.name || '';
     showMobileSection('mobile-category-results');
-    
     const title = document.getElementById('mobile-category-title');
-    if (title) title.textContent = category.name;
-    
-    loadCategoryMovies(category.id);
+    if (title) title.textContent = mobileCategoryName;
+    if (typeof loadCategoryMovies === 'function') loadCategoryMovies(category.id);
 }
-
-// ============ LOADING & ERROR ============
 function showMobileLoading(show, message = 'Caricamento...') {
-    const loadingDiv = document.getElementById('mobile-loading');
-    if (!loadingDiv) {
-        const loading = document.createElement('div');
-        loading.id = 'mobile-loading';
-        loading.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.9);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            color: white;
-        `;
-        loading.innerHTML = `
-            <div class="mobile-spinner" style="
-                width: 50px;
-                height: 50px;
-                border: 5px solid #f3f3f3;
-                border-top: 5px solid #e50914;
-                border-radius: 50%;
-                animation: spin 1s linear infinite;
-                margin-bottom: 20px;
-            "></div>
-            <div class="mobile-loading-text" style="font-size: 16px;">${message}</div>
-        `;
-        document.body.appendChild(loading);
-    } else {
-        loadingDiv.style.display = show ? 'flex' : 'none';
-        const textEl = loadingDiv.querySelector('.mobile-loading-text');
-        if (textEl) textEl.textContent = message;
+    let loader = document.getElementById('mobile-loading');
+    if (!loader && show) {
+        loader = document.createElement('div');
+        loader.id = 'mobile-loading';
+        loader.className = 'mobile-loader';
+        loader.setAttribute('role', 'status');
+        loader.setAttribute('aria-live', 'polite');
+        const ring = document.createElement('div');
+        ring.className = 'mobile-loader-ring';
+        const text = document.createElement('div');
+        text.className = 'mobile-loader-text';
+        loader.appendChild(ring);
+        loader.appendChild(text);
+        document.body.appendChild(loader);
     }
+    if (!loader) return;
+    loader.style.display = show ? 'flex' : 'none';
+    const text = loader.querySelector('.mobile-loader-text');
+    if (text) text.textContent = message;
 }
-
 function showMobileError(message) {
-    const errorDiv = document.createElement('div');
-    errorDiv.style.cssText = `
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background: rgba(229, 9, 20, 0.9);
-        color: white;
-        padding: 20px 30px;
-        border-radius: 10px;
-        text-align: center;
-        z-index: 10000;
-        max-width: 80%;
-    `;
-    errorDiv.innerHTML = `
-        <h3 style="margin: 0 0 10px 0;">⚠️ Errore</h3>
-        <p style="margin: 0;">${message}</p>
-    `;
-    
-    document.body.appendChild(errorDiv);
-    
-    setTimeout(() => {
-        errorDiv.remove();
-    }, 5000);
+    let box = document.getElementById('mobile-error');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'mobile-error';
+        box.className = 'mobile-toast';
+        box.setAttribute('role', 'alert');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Attenzione';
+        const text = document.createElement('p');
+        box.appendChild(heading);
+        box.appendChild(text);
+        box.addEventListener('click', () => box.remove());
+        document.body.appendChild(box);
+    }
+    const text = box.querySelector('p');
+    if (text) text.textContent = String(message || 'Si è verificato un errore.');
+    clearTimeout(box._hideTimer);
+    box._hideTimer = setTimeout(() => box.remove(), 6000);
 }
-
-// ============ UTILITY UI ============
 function debounce(func, wait) {
     let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
+    return function(...args) { clearTimeout(timeout); timeout = setTimeout(() => func(...args), wait); };
 }
-
 function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
+    return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, '0')}`;
 }
-

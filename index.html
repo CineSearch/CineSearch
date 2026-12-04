@@ -1,1202 +1,549 @@
 <!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CineSearch - Free Streaming</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.1.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0f;
-            color: #fff;
-            line-height: 1.6;
-            min-height: 100vh;
-            background-image:
-                radial-gradient(ellipse at 20% 50%, rgba(42, 9, 229, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(229, 9, 20, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(42, 9, 229, 0.05) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>CineSearch — Free Streaming</title>
+<meta name="description" content="CineSearch: film, serie TV, anime e TV live in streaming gratuito su ogni dispositivo.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#0a0a0f;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--mute:rgba(255,255,255,.6);--soft:rgba(255,255,255,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#fff;line-height:1.6;min-height:100vh;
+ background-image:radial-gradient(ellipse at 15% 40%,rgba(42,9,229,.10),transparent 50%),radial-gradient(ellipse at 85% 15%,rgba(229,9,20,.07),transparent 50%)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:99}
 
-        /* Navbar */
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-            gap: 20px;
-        }
-        .logo {
-            display: flex; align-items: center; gap: 12px;
-            font-size: 1.6rem; font-weight: 800;
-            background: linear-gradient(135deg, #2a09e5, #7c3aed);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-            flex-shrink: 0;
-        }
-        .logo i { font-size: 1.4rem; -webkit-text-fill-color: #2a09e5; }
-        .nav-right { display: flex; align-items: center; gap: 24px; }
-        .nav-links { display: flex; gap: 24px; align-items: center; }
-        .nav-links a {
-            color: rgba(255,255,255,0.7); text-decoration: none;
-            font-size: 0.9rem; transition: color 0.3s; font-weight: 500;
-        }
-        .nav-links a:hover { color: #fff; }
-        .nav-links .btn-outline {
-            border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px;
-            border-radius: 50px; transition: all 0.3s;
-        }
-        .nav-links .btn-outline:hover {
-            border-color: #2a09e5; background: rgba(42,9,229,0.1);
-        }
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,15,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#2a09e5,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo i{color:#7c3aed;-webkit-text-fill-color:#7c3aed}
+.menu{display:flex;gap:22px;align-items:center}
+.menu a{color:var(--mute);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.menu a:hover{color:#fff}
+.menu .gh{border:1px solid rgba(255,255,255,.2);padding:7px 16px;border-radius:999px}
+.actions{display:flex;gap:10px;align-items:center}
+.lang{position:relative;display:inline-flex;width:92px;height:38px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;flex-shrink:0}
+.lang .knob{position:absolute;top:3px;left:3px;width:44px;height:30px;border-radius:999px;background:linear-gradient(135deg,#2a09e5,#7c3aed);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.lang[data-lang=en] .knob{transform:translateX(42px)}
+.lang .opt{position:relative;z-index:1;flex:1;text-align:center;line-height:30px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5)}
+.lang[data-lang=it] .opt.it,.lang[data-lang=en] .opt.en{color:#fff}
+.menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;place-items:center}
 
-        /* ===== NEW LANGUAGE SWITCH ===== */
-        .lang-switch {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            width: 92px;
-            height: 38px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 999px;
-            cursor: pointer;
-            padding: 3px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.15);
-            flex-shrink: 0;
-        }
-        .lang-switch:hover {
-            border-color: rgba(124, 58, 237, 0.5);
-            box-shadow: inset 0 1px 2px rgba(0,0,0,0.2), 0 4px 20px rgba(42,9,229,0.25);
-        }
-        .lang-switch .lang-slider {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 44px;
-            height: 30px;
-            background: linear-gradient(135deg, #2a09e5, #7c3aed);
-            border-radius: 999px;
-            transition: transform 0.45s cubic-bezier(0.68, -0.35, 0.32, 1.35);
-            box-shadow: 0 2px 10px rgba(42,9,229,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
-            z-index: 1;
-        }
-        .lang-switch.en .lang-slider {
-            transform: translateX(42px);
-        }
-        .lang-option {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            width: 44px;
-            height: 30px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: rgba(255,255,255,0.45);
-            transition: color 0.4s ease;
-            user-select: none;
-            pointer-events: none;
-        }
-        .lang-option .flag { font-size: 0.85rem; line-height: 1; }
-        .lang-switch.it .lang-option[data-lang="it"],
-        .lang-switch.en .lang-option[data-lang="en"] {
-            color: #fff;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
-        }
+/* Hero */
+.hero{text-align:center;padding:72px 24px 40px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:28px 0 16px;background:linear-gradient(135deg,#fff,#a78bfa 55%,#2a09e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin:0 auto;color:var(--mute);font-size:1.1rem}
+.stats{display:flex;justify-content:center;gap:56px;flex-wrap:wrap;margin:44px 0 30px}
+.stat b{display:block;font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--soft)}
+.stat i{color:#7c3aed;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:.85rem;font-weight:600;border:1px solid;background:none}
+.c-green{color:#4ade80;background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3)}
+.c-blue{color:#60a5fa;background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)}
+.c-purple{color:#c4b5fd;background:rgba(42,9,229,.14);border-color:rgba(42,9,229,.35)}
+.c-red{color:#f87171;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}
+.c-pink{color:#f472b6;background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.3)}
+.c-cyan{color:#67e8f9;background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}
+.c-gray{color:#d4d4d8;background:rgba(255,255,255,.05);border-color:var(--line)}
 
-        /* Hero */
-        .hero {
-            text-align: center; padding: 100px 0 60px;
-            position: relative;
-        }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(42,9,229,0.15); border: 1px solid rgba(42,9,229,0.3);
-            padding: 8px 20px; border-radius: 50px; font-size: 0.85rem;
-            color: #a78bfa; margin-bottom: 32px;
-        }
-        .hero-badge i { font-size: 0.75rem; }
-        .hero h1 {
-            font-size: 3.8rem; font-weight: 800; line-height: 1.15;
-            margin-bottom: 20px; letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #2a09e5 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero p {
-            font-size: 1.2rem; color: rgba(255,255,255,0.6);
-            max-width: 600px; margin: 0 auto 48px;
-        }
+/* Sezioni */
+.block{padding:64px 0;border-top:1px solid var(--line)}
+.label{text-align:center;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--soft);margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--g);opacity:.4;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.card:hover::before{opacity:1}
+.card .ico{font-size:2.3rem;margin-bottom:14px}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{font-size:.88rem;color:rgba(255,255,255,.55);margin-bottom:18px}
+.card .btn{margin-top:auto}
+.tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:999px;background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3);margin-bottom:8px}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;color:#fff;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.g-android{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.g-tv{background:linear-gradient(135deg,#2a09e5,#7c3aed)}
+.g-univ{background:linear-gradient(135deg,#e94e1f,#f97316)}
+.g-win{background:linear-gradient(135deg,#0284c7,#38bdf8)}
+.g-web{background:linear-gradient(135deg,#52525b,#71717a)}
+.g-ghost{background:rgba(42,9,229,.16);border:1px solid rgba(42,9,229,.35);color:#c4b5fd}
+.g-kofi{background:#ff5e5b}
+.cnt{font-size:.75rem;color:var(--soft);margin:12px 0 10px}
+.code{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin-top:10px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;font-size:.8rem;background:rgba(255,255,255,.03);width:100%}
+.code small{color:var(--soft);width:100%;text-align:center;font-size:.72rem}
+.code code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px}
+.copy{margin-left:0;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:4px 12px;font-size:.72rem;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.2)}
+.warn{font-size:.75rem;color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:10px 12px;margin-bottom:16px;text-align:left;line-height:1.5;width:100%}
+.warn b{display:block;margin-bottom:4px}
 
-        /* Stats */
-        .stats {
-            display: flex; justify-content: center; gap: 48px;
-            margin-bottom: 56px; flex-wrap: wrap;
-        }
-        .stat-item { text-align: center; }
-        .stat-number {
-            font-size: 1.8rem; font-weight: 800; color: #fff;
-        }
-        .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 4px; }
-        .stat-item i { color: #2a09e5; margin-right: 8px; }
+.hint{text-align:center;color:var(--mute);font-size:.9rem;margin:-20px auto 36px;max-width:760px}
+.hint a{color:#a78bfa;font-weight:600}
+/* Changelog */
+.ver{text-align:center;margin:-16px 0 28px}
+.ver span{display:inline-block;padding:3px 14px;border-radius:999px;font-size:.78rem;font-weight:600;background:rgba(42,9,229,.15);border:1px solid rgba(42,9,229,.35);color:#c4b5fd}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
+.panel h3{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.1rem}
+.panel ul{list-style:none}
+.panel li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.75);font-size:.92rem}
+.panel li:last-child{border-bottom:0}
+.panel li::before{content:"▸";position:absolute;left:0;color:#7c3aed}
+.panel .muted{color:var(--soft);font-style:italic;text-align:center;padding:12px 0}
+.panel .muted::before{content:none}
 
-        /* Badges row */
-        .badges-row {
-            display: flex; justify-content: center; gap: 12px;
-            margin-bottom: 56px; flex-wrap: wrap;
-        }
-        .badge {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 10px 20px; border-radius: 50px; font-size: 0.85rem;
-            font-weight: 600; text-decoration: none; transition: all 0.3s;
-        }
-        .badge-green {
-            background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3);
-            color: #4ade80;
-        }
-        .badge-blue {
-            background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
-            color: #60a5fa;
-        }
-        .badge-purple {
-            background: rgba(42,9,229,0.12); border: 1px solid rgba(42,9,229,0.3);
-            color: #a78bfa;
-        }
-        .badge-github {
-            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
-            color: #ccc;
-        }
-        .badge:hover { transform: translateY(-2px); }
+/* Features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;transition:transform .3s,border-color .3s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(42,9,229,.35)}
+.feat .fi{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(42,9,229,.15);color:#a78bfa;font-size:1.25rem;margin-bottom:16px}
+.feat.warm .fi{background:rgba(249,115,22,.14);color:#fb923c}
+.feat h4{font-size:1.1rem;margin-bottom:8px}
+.feat p{font-size:.88rem;color:rgba(255,255,255,.55)}
 
-        /* Download Section */
-        .download-section { padding: 20px 0 80px; }
-        .section-label {
-            text-align: center; font-size: 0.8rem; text-transform: uppercase;
-            letter-spacing: 3px; color: rgba(255,255,255,0.4); margin-bottom: 40px;
-        }
-        .download-cards {
-            display: grid; grid-template-columns: repeat(5, 1fr);
-            gap: 24px; max-width: 1100px; margin: 0 auto;
-        }
-        .download-card {
-            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px; padding: 40px 28px;
-            text-align: center; transition: all 0.4s ease;
-            position: relative; overflow: hidden;
-        }
-        .download-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0;
-            height: 3px; border-radius: 20px 20px 0 0;
-            opacity: 0; transition: opacity 0.4s;
-        }
-        .download-card:hover::before { opacity: 1; }
-        .download-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(42,9,229,0.3);
-            box-shadow: 0 20px 60px rgba(42,9,229,0.15);
-        }
-        .download-card .icon {
-            font-size: 2.8rem; margin-bottom: 20px; display: block;
-        }
-        .download-card h3 {
-            font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;
-        }
-        .download-card p {
-            font-size: 0.85rem; color: rgba(255,255,255,0.5);
-            margin-bottom: 24px; line-height: 1.5;
-        }
-        .download-card .btn-download {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 14px 32px; border-radius: 50px; font-size: 1rem;
-            font-weight: 700; cursor: pointer; transition: all 0.3s;
-            text-decoration: none; border: none;
-        }
-        .btn-download-android {
-            background: linear-gradient(135deg, #16a34a, #22c55e);
-            color: #fff;
-        }
-        .btn-download-android:hover { box-shadow: 0 8px 30px rgba(22,163,74,0.4); transform: scale(1.05); }
-        .btn-download-tv {
-            background: linear-gradient(135deg, #2a09e5, #7c3aed);
-            color: #fff;
-        }
-        .btn-download-tv:hover { box-shadow: 0 8px 30px rgba(42,9,229,0.4); transform: scale(1.05); }
-        .btn-download-windows {
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #fff;
-        }
-        .btn-download-windows:hover { box-shadow: 0 8px 30px rgba(2,132,199,0.4); transform: scale(1.05); }
-        .btn-download-universal {
-            background: linear-gradient(135deg, #e94e1f, #f97316);
-            color: #fff;
-        }
-        .btn-download-universal:hover { box-shadow: 0 8px 30px rgba(233,78,31,0.4); transform: scale(1.05); }
-        .btn-download-ios {
-            background: linear-gradient(135deg, #8e8e93, #aeaeb2);
-            color: #fff;
-        }
-        .btn-download-ios:hover { box-shadow: 0 8px 30px rgba(142,142,147,0.4); transform: scale(1.05); }
+/* Community */
+.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.sub{color:var(--mute);font-size:.92rem;text-align:center;margin:-16px auto 22px;max-width:560px}
 
-        .card-android::before { background: linear-gradient(90deg, #16a34a, #22c55e); }
-        .card-tv::before { background: linear-gradient(90deg, #2a09e5, #7c3aed); }
-        .card-windows::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-        .card-universal::before { background: linear-gradient(90deg, #e94e1f, #f97316); }
-        .card-ios::before { background: linear-gradient(90deg, #8e8e93, #aeaeb2); }
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:rgba(255,255,255,.4);font-size:.85rem}
+footer a{color:rgba(255,255,255,.6);text-decoration:none}
+footer a:hover{color:#a78bfa}
+footer nav{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 
-        .card-android:hover { border-color: rgba(22,163,74,0.3); box-shadow: 0 20px 60px rgba(22,163,74,0.12); }
-        .card-windows:hover { border-color: rgba(2,132,199,0.3); box-shadow: 0 20px 60px rgba(2,132,199,0.12); }
-        .card-universal:hover { border-color: rgba(233,78,31,0.3); box-shadow: 0 20px 60px rgba(233,78,31,0.12); }
-        .card-ios:hover { border-color: rgba(142,142,147,0.3); box-shadow: 0 20px 60px rgba(142,142,147,0.12); }
-
-        .download-count-badge {
-            display: inline-block; margin-top: 12px;
-            font-size: 0.75rem; color: rgba(255,255,255,0.4);
-        }
-        .dl-code-row {
-            display: inline-flex; align-items: center; gap: 8px;
-            margin-top: 10px; padding: 6px 14px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 50px; font-size: 0.8rem;
-        }
-        .dl-code-row code {
-            color: rgba(255,255,255,0.6); font-family: 'Consolas', monospace;
-            letter-spacing: 0.5px;
-        }
-        .dl-code-row .copy-btn {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(255,255,255,0.08);
-            border: none; color: rgba(255,255,255,0.5);
-            padding: 4px 10px; border-radius: 50px;
-            font-size: 0.7rem; cursor: pointer;
-            transition: all 0.3s; text-decoration: none;
-        }
-        .dl-code-row .copy-btn:hover {
-            background: rgba(255,255,255,0.15);
-            color: #fff;
-        }
-        .alpha-badge {
-            display: inline-block;
-            background: rgba(239,68,68,0.15);
-            border: 1px solid rgba(239,68,68,0.3);
-            color: #f87171;
-            font-size: 0.65rem; font-weight: 700;
-            padding: 2px 10px; border-radius: 50px;
-            letter-spacing: 1px; margin-bottom: 8px;
-        }
-
-        /* Features */
-        .features {
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px; 
-            padding: 60px 0 80px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .feature {
-            text-align: center; 
-            padding: 40px 24px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.04);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        /* Linea luminosa in alto all'hover */
-        .feature::before {
-            content: ''; 
-            position: absolute; 
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #2a09e5, transparent);
-            opacity: 0; 
-            transition: opacity 0.4s;
-        }
-        .feature:hover::before { opacity: 1; }
-        
-        .feature:hover {
-            border-color: rgba(42,9,229,0.25);
-            transform: translateY(-6px);
-            background: rgba(42,9,229,0.04);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        /* Nuovo stile per l'icona: cerchio perfetto senza quadratoni */
-        .feature .icon-wrapper {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: rgba(42,9,229,0.12);
-            border: 1px solid rgba(42,9,229,0.2);
-            margin-bottom: 24px;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 20px rgba(42,9,229,0.1) inset;
-        }
-        .feature .icon-wrapper i {
-            font-size: 1.6rem;
-            color: #a78bfa;
-            transition: all 0.4s ease;
-        }
-        .feature:hover .icon-wrapper {
-            background: rgba(42,9,229,0.2);
-            border-color: rgba(42,9,229,0.5);
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 0 30px rgba(42,9,229,0.3) inset, 0 0 20px rgba(42,9,229,0.2);
-        }
-        .feature:hover .icon-wrapper i {
-            color: #fff;
-            text-shadow: 0 0 10px rgba(255,255,255,0.5);
-        }
-
-        .feature h4 { 
-            font-size: 1.15rem; 
-            font-weight: 700; 
-            margin-bottom: 12px; 
-            color: #fff;
-        }
-        .feature p { 
-            font-size: 0.88rem; 
-            color: rgba(255,255,255,0.5); 
-            line-height: 1.6;
-        }
-
-        /* Stile specifico per l'icona arancione del download */
-        .feature-download .icon-wrapper {
-            background: rgba(249,115,22,0.12);
-            border-color: rgba(249,115,22,0.2);
-            box-shadow: 0 0 20px rgba(249,115,22,0.1) inset;
-        }
-        .feature-download .icon-wrapper i {
-            color: #fb923c;
-        }
-        .feature-download:hover .icon-wrapper {
-            background: rgba(249,115,22,0.2);
-            border-color: rgba(249,115,22,0.5);
-            box-shadow: 0 0 30px rgba(249,115,22,0.3) inset, 0 0 20px rgba(249,115,22,0.2);
-        }
-        .feature-download:hover .icon-wrapper i {
-            color: #fff;
-            text-shadow: 0 0 10px rgba(255,255,255,0.5);
-        }
-        /* Ko-fi */
-        .ko-fi-section {
-            text-align: center; padding: 60px 0 40px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .ko-fi-section p {
-            color: rgba(255,255,255,0.5); margin-bottom: 20px;
-            font-size: 0.95rem;
-        }
-        .ko-fi-btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            background: #ff5e5b; color: #fff; padding: 16px 36px;
-            border-radius: 50px; font-size: 1.1rem; font-weight: 700;
-            text-decoration: none; transition: all 0.3s;
-        }
-        .ko-fi-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 12px 40px rgba(255,94,91,0.35);
-        }
-        .ko-fi-btn i { font-size: 1.3rem; }
-
-        /* Footer */
-        footer {
-            text-align: center; padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.3); font-size: 0.85rem;
-        }
-        footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
-        footer a:hover { color: #a78bfa; }
-
-        /* Version */
-        .version {
-            text-align: center; font-size: 0.8rem;
-            color: rgba(255,255,255,0.2); margin-top: 12px;
-            letter-spacing: 1px;
-        }
-
-        /* Community */
-        .community-section {
-            text-align: center; padding: 60px 0;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .community-links {
-            display: flex; justify-content: center; gap: 20px;
-            flex-wrap: wrap;
-        }
-        .community-btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            background: rgba(42,9,229,0.15);
-            border: 1px solid rgba(42,9,229,0.3);
-            color: #a78bfa;
-            padding: 14px 28px; border-radius: 50px;
-            font-size: 1rem; font-weight: 600;
-            text-decoration: none; transition: all 0.3s;
-        }
-        .community-btn:hover {
-            background: rgba(42,9,229,0.25);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(42,9,229,0.2);
-        }
-        .community-btn i { font-size: 1.2rem; }
-        .community-sub {
-            color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-top: 12px;
-        }
-
-        /* Changelog */
-        .changelog-section {
-            padding: 40px 0 60px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-        .changelog-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .changelog-box {
-            background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px;
-            padding: 28px 24px;
-        }
-        .changelog-box h3 {
-            font-size: 1.2rem;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .changelog-box h3 i {
-            font-size: 1.3rem;
-        }
-        .changelog-box h3 .badge-android {
-            color: #4ade80;
-            background: rgba(34,197,94,0.12);
-            padding: 2px 12px;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            border: 1px solid rgba(34,197,94,0.2);
-        }
-        .changelog-box h3 .badge-windows {
-            color: #60a5fa;
-            background: rgba(59,130,246,0.12);
-            padding: 2px 12px;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            border: 1px solid rgba(59,130,246,0.2);
-        }
-        .changelog-box ul {
-            list-style: none;
-            padding: 0;
-        }
-        .changelog-box ul li {
-            padding: 6px 0 6px 24px;
-            position: relative;
-            color: rgba(255,255,255,0.7);
-            font-size: 0.92rem;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-        }
-        .changelog-box ul li:last-child {
-            border-bottom: none;
-        }
-        .changelog-box ul li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #2a09e5;
-            font-weight: 700;
-        }
-        .changelog-version {
-            display: inline-block;
-            background: rgba(42,9,229,0.15);
-            border: 1px solid rgba(42,9,229,0.3);
-            color: #a78bfa;
-            padding: 2px 14px;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .changelog-empty {
-            color: rgba(255,255,255,0.4);
-            font-style: italic;
-            padding: 12px 0;
-            text-align: center;
-        }
-
-        /* Download feature icon specific */
-        .feature-download i {
-            color: #f97316;
-            background: rgba(249,115,22,0.1);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            .hero p { font-size: 1rem; }
-            .download-cards { grid-template-columns: 1fr; max-width: 400px; }
-            .features { grid-template-columns: 1fr; }
-            .stats { gap: 24px; }
-            .stat-number { font-size: 1.4rem; }
-            .nav-links { display: none; }
-            .changelog-grid { grid-template-columns: 1fr; }
-        }
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .download-cards { grid-template-columns: repeat(3, 1fr); }
-            .features { grid-template-columns: repeat(2, 1fr); }
-        }
-    </style>
+@media (max-width:820px){
+ .menu-btn{display:inline-grid}
+ .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0a0a0f;border-bottom:1px solid var(--line);padding:8px 24px 16px}
+ .menu.open{display:flex}
+ .menu a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .menu .gh{text-align:center;border-bottom:1px solid rgba(255,255,255,.2);margin-top:12px}
+ .two{grid-template-columns:1fr}
+ .stats{gap:28px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Vai al contenuto</a>
 
-    <div class="container">
-        <nav>
-            <div class="logo">
-                <i class="fas fa-film"></i>
-                <span>CineSearch</span>
-            </div>
-            <div class="nav-right">
-                <div class="nav-links">
-                    <a href="#download" data-i18n="nav_download">Scarica</a>
-                    <a href="#features" data-i18n="nav_features">Caratteristiche</a>
-                    <a href="#changelog" data-i18n="nav_changelog">Changelog</a>
-                    <a href="server.html" data-i18n="nav_server">Server</a>
-                    <a href="faq.html" data-i18n="nav_faq">FAQ</a>
-                    <a href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener" class="btn-outline">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-                <!-- NEW LANGUAGE SWITCH -->
-                <button class="lang-switch it" id="langSwitch" onclick="toggleLanguage()" aria-label="Switch language">
-                    <span class="lang-slider"></span>
-                    <span class="lang-option" data-lang="it"><span class="flag">🇮🇹</span> IT</span>
-                    <span class="lang-option" data-lang="en"><span class="flag">🇬🇧</span> EN</span>
-                </button>
-            </div>
-        </nav>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top"><i class="fas fa-film" aria-hidden="true"></i>CineSearch</a>
+  <nav class="menu" id="menu" aria-label="Principale">
+   <a href="#download" data-i18n="nav_dl">Scarica</a>
+   <a href="#changelog" data-i18n="nav_cl">Changelog</a>
+   <a href="#features" data-i18n="nav_feat">Caratteristiche</a>
+   <a href="server.html" data-i18n="nav_srv">Server</a>
+   <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+   <a class="gh" href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+  </nav>
+  <div class="actions">
+   <button class="lang" id="lang" data-lang="it" aria-label="Cambia lingua / Change language">
+    <span class="knob"></span><span class="opt it">IT</span><span class="opt en">EN</span>
+   </button>
+   <button class="menu-btn" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Apri menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero wrap" id="top">
+  <div class="pills">
+   <span class="chip c-purple"><i class="fab fa-windows"></i> <span data-i18n="hb_win">Windows — {v}</span></span>
+   <span class="chip c-green"><i class="fab fa-android"></i> <span data-i18n="hb_and">Android — {v}</span></span>
+  </div>
+  <h1 data-i18n-html="hero_title">Il tuo cinema,<br>sempre con te.</h1>
+  <p class="lead" data-i18n="hero_sub">CineSearch ti permette di guardare su qualsiasi dispositivo Film/SerieTV e Anime in streaming gratuito in 4K, disponibile in italiano e in inglese, e TV Live in streaming gratuito. Scegli la tua piattaforma e inizia subito.</p>
+  <div class="stats">
+   <div class="stat"><b><i class="fas fa-download"></i><span id="total">--</span></b><span data-i18n="st_dl">Download totali</span></div>
+   <div class="stat"><b><i class="fas fa-star"></i><span id="stars">--</span></b><span data-i18n="st_stars">Star su GitHub</span></div>
+  </div>
+  <div class="chips">
+   <span class="chip c-green"><i class="fas fa-shield-alt"></i> <span data-i18n="ch_virus">Virus Free</span></span>
+   <span class="chip c-blue"><i class="fas fa-check-circle"></i> <span data-i18n="ch_free">100% Gratuito</span></span>
+   <span class="chip c-purple"><i class="fas fa-infinity"></i> <span data-i18n="ch_nolim">Senza Limiti</span></span>
+   <span class="chip c-gray"><i class="fas fa-code"></i> <span data-i18n="ch_freeware">Freeware</span></span>
+  </div>
+  <div class="chips">
+   <span class="chip c-red"><i class="fas fa-film"></i> <span data-i18n="ch_movies">Film/SerieTV</span></span>
+   <span class="chip c-pink"><i class="fas fa-dragon"></i> <span data-i18n="ch_anime">Anime</span></span>
+   <span class="chip c-cyan"><i class="fas fa-broadcast-tower"></i> <span data-i18n="ch_live">TV Live</span></span>
+  </div>
+ </section>
+
+ <section class="block" id="download">
+  <div class="wrap">
+   <p class="label" data-i18n="lbl_platform">Scegli la tua piattaforma</p>
+   <p class="hint"><span data-i18n="hint"></span> <a href="faq.html" data-i18n="hint_faq">Problemi di installazione? Leggi le FAQ</a></p>
+   <div class="cards">
+    <article class="card" style="--g:linear-gradient(90deg,#16a34a,#22c55e)">
+     <span class="ico" style="color:#4ade80"><i class="fas fa-mobile-alt"></i></span>
+     <h3 data-i18n="c_and_t">Android</h3>
+     <p data-i18n="c_and_d">App nativa per smartphone e tablet Android. Leggera e veloce.</p>
+     <a class="btn g-android" data-asset="android" href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-mobile-release.apk" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> <span data-i18n="b_and">Android APK</span></a>
+     <div class="cnt"><span id="c-android">--</span> <span data-i18n="cnt">download</span></div>
+     <div class="code"><small data-i18n="aftv">Codice AFTVnews</small><code>7737296</code><button class="copy" data-code="7737296" data-i18n="copy">Copia</button></div>
+    </article>
+    <article class="card" style="--g:linear-gradient(90deg,#2a09e5,#7c3aed)">
+     <span class="ico" style="color:#a78bfa"><i class="fas fa-tv"></i></span>
+     <h3>TV</h3>
+     <p data-i18n="c_tv_d">Versione ottimizzata per Android TV, Fire TV e Google TV.</p>
+     <a class="btn g-tv" data-asset="tv" href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-tv-release.apk" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> <span data-i18n="b_tv">TV APK</span></a>
+     <div class="cnt"><span id="c-tv">--</span> <span data-i18n="cnt">download</span></div>
+     <div class="code"><small data-i18n="aftv">Codice AFTVnews</small><code>8491022</code><button class="copy" data-code="8491022" data-i18n="copy">Copia</button></div>
+    </article>
+    <article class="card" style="--g:linear-gradient(90deg,#e94e1f,#f97316)">
+     <span class="ico" style="color:#fb923c"><i class="fab fa-android"></i></span>
+     <h3 data-i18n="c_univ_t">Android+TV</h3>
+     <p data-i18n="c_univ_d">App universale per smartphone, tablet e Android TV. Un'unica soluzione.</p>
+     <a class="btn g-univ" data-asset="universal" href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-universal-release.apk" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> <span data-i18n="b_univ">Universal APK</span></a>
+     <div class="cnt"><span id="c-universal">--</span> <span data-i18n="cnt">download</span></div>
+     <div class="code"><small data-i18n="aftv">Codice AFTVnews</small><code>4468786</code><button class="copy" data-code="4468786" data-i18n="copy">Copia</button></div>
+    </article>
+    <article class="card" style="--g:linear-gradient(90deg,#0284c7,#38bdf8)">
+     <span class="tag" data-i18n="beta">BETA</span>
+     <span class="ico" style="color:#38bdf8"><i class="fab fa-windows"></i></span>
+     <h3>Windows</h3>
+     <p data-i18n="c_win_d">Versione desktop per Windows 10/11.</p>
+     <a class="btn g-win" data-asset="windows" href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch.exe" target="_blank" rel="noopener noreferrer"><i class="fas fa-download"></i> <span data-i18n="b_win">EXE</span></a>
+     <div class="cnt"><span id="c-windows">--</span> <span data-i18n="cnt">download</span></div>
+    </article>
+    <article class="card" style="--g:linear-gradient(90deg,#71717a,#a1a1aa)">
+     <span class="tag" data-i18n="web">WEB</span>
+     <span class="ico" style="color:#d4d4d8"><i class="fab fa-apple"></i></span>
+     <h3>iOS / macOS</h3>
+     <p data-i18n="c_web_d">Versione Web per iOS e macOS. Accesso immediato, senza installazione. Non sono previste: Continua a guardare, sincronizzazione, Anime e TV Live.</p>
+     <a class="btn g-web" href="ios-macos/index.html"><i class="fas fa-globe"></i> <span data-i18n="b_web">Web</span></a>
+     <div class="cnt" data-i18n="c_web_note">Nessuna installazione</div>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section class="block" id="changelog">
+  <div class="wrap">
+   <p class="label" data-i18n="lbl_cl">Novità dell'ultima versione</p>
+   <p class="ver"><span id="ver">v7.4</span></p>
+   <div class="two">
+    <div class="panel">
+     <h3><i class="fas fa-mobile-alt" style="color:#4ade80" aria-hidden="true"></i> Android <span class="chip c-green" style="font-size:.7rem;padding:2px 10px" data-i18n="bd_mob">Mobile</span></h3>
+     <ul id="cl-android"></ul>
     </div>
-
-<div class="container">
-    <section class="hero">
-        <div class="hero-badge">
-            <i class="fas fa-star"></i> <span data-i18n="hero_badge_win">Windows — v7.3.1 — Ultima versione disponibile</span>
-        </div>
-        <div class="hero-badge android-badge">
-            <i class="fas fa-star"></i> <span data-i18n="hero_badge_android">Android — v7.3.1 — Ultima versione disponibile</span>
-        </div>
-        <h1 data-i18n="hero_title">Il tuo cinema,<br>sempre con te.</h1>
-        <p data-i18n="hero_subtitle">
-            CineSearch ti permette di guardare Film/SerieTV, Anime e TV Live
-            in streaming gratuito su qualsiasi dispositivo.
-            Scegli la tua piattaforma e inizia subito.
-        </p>
-        
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-number"><i class="fas fa-download"></i><span id="total-downloads">--</span></div>
-                    <div class="stat-label" data-i18n="stat_total_downloads">Download totali</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number"><i class="fas fa-star"></i> <span id="github-stars">--</span></div>
-                    <div class="stat-label" data-i18n="stat_github_stars">Star su GitHub</div>
-                </div>
-
-            </div>
-
-            <div class="badges-row">
-                <span class="badge badge-green"><i class="fas fa-shield-alt"></i> <span data-i18n="badge_virus_free">Virus Free</span></span>
-                <span class="badge badge-blue"><i class="fas fa-check-circle"></i> <span data-i18n="badge_free">100% Gratuito</span></span>
-                <span class="badge badge-purple"><i class="fas fa-infinity"></i> <span data-i18n="badge_no_limits">Senza Limiti</span></span>
-                <span class="badge badge-github">
-                    <i class="fas fa-code"></i> <span data-i18n="badge_freeware">Freeware</span>
-                </span>
-            </div>
-
-            <div class="badges-row" style="margin-top: -32px;">
-                <span class="badge" style="background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.3);color:#f87171;"><i class="fas fa-film"></i> <span data-i18n="badge_movies">Film/SerieTV</span></span>
-                <span class="badge" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.3);color:#f472b6;"><i class="fas fa-dragon"></i> <span data-i18n="badge_anime">Anime</span></span>
-                <span class="badge" style="background:rgba(34,211,238,0.12);border-color:rgba(34,211,238,0.3);color:#67e8f9;"><i class="fas fa-broadcast-tower"></i> <span data-i18n="badge_tv_live">TV Live</span></span>
-            </div>
-        </section>
-
-        <section class="download-section" id="download">
-            <div class="section-label" data-i18n="section_choose_platform">— Scegli la tua piattaforma —</div>
-            <div class="download-cards">
-                <div class="download-card card-android">
-                    <span class="icon"><i class="fas fa-mobile-alt"></i></span>
-                    <h3 data-i18n="card_android_title">Android</h3>
-                    <p data-i18n="card_android_desc">App nativa per smartphone e tablet Android. Leggera e veloce.</p>
-                    <a href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-mobile-release.apk" target="_blank" rel="noopener" class="btn-download btn-download-android">
-                        <i class="fas fa-download"></i> <span data-i18n="btn_android_apk">Android APK</span>
-                    </a>
-                    <span class="download-count-badge"><span id="android-dl">--</span> <span data-i18n="label_download">download</span></span>
-                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:10px;font-weight:700;" data-i18n="label_aftvnews_code">Codice AFTVnews:</div>
-                    <div class="dl-code-row"><code>9998095</code><button class="copy-btn" onclick="copyCode(this,'9998095')"><i class="fas fa-copy"></i> <span data-i18n="btn_copy">Copia</span></button></div>
-                </div>
-
-                <div class="download-card card-tv">
-                    <span class="icon"><i class="fas fa-tv"></i></span>
-                    <h3 data-i18n="card_tv_title">TV</h3>
-                    <p data-i18n="card_tv_desc">Versione ottimizzata per Android TV, Fire TV e Google TV.</p>
-                    <a href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-tv-release.apk" target="_blank" rel="noopener" class="btn-download btn-download-tv">
-                        <i class="fas fa-download"></i> <span data-i18n="btn_tv_apk">TV APK</span>
-                    </a>
-                    <span class="download-count-badge"><span id="tv-dl">--</span> <span data-i18n="label_download">download</span></span>
-                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:10px;font-weight:700;" data-i18n="label_aftvnews_code">Codice AFTVnews:</div>
-                    <div class="dl-code-row"><code>6598423</code><button class="copy-btn" onclick="copyCode(this,'6598423')"><i class="fas fa-copy"></i> <span data-i18n="btn_copy">Copia</span></button></div>
-                </div>
-                <div class="download-card card-universal">
-                    <span class="icon"><i class="fab fa-android"></i></span>
-                    <h3 data-i18n="card_universal_title">Android+TV</h3>
-                    <p data-i18n="card_universal_desc">App universale per smartphone, tablet e Android TV. Un'unica soluzione.</p>
-                    <a href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-universal-release.apk" target="_blank" rel="noopener" class="btn-download btn-download-universal">
-                        <i class="fas fa-download"></i> <span data-i18n="btn_universal_apk">Universal APK</span>
-                    </a>
-                    <span class="download-count-badge"><span id="universal-dl">--</span> <span data-i18n="label_download">download</span></span>
-                    <div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:10px;font-weight:700;" data-i18n="label_aftvnews_code">Codice AFTVnews:</div>
-                    <div class="dl-code-row"><code>5977121</code><button class="copy-btn" onclick="copyCode(this,'5977121')"><i class="fas fa-copy"></i> <span data-i18n="btn_copy">Copia</span></button></div>
-                </div>
-                <div class="download-card card-windows">
-                    <span class="icon"><i class="fab fa-windows"></i></span>
-                    <span class="alpha-badge" data-i18n="badge_beta">BETA</span>
-                    <h3 data-i18n="card_windows_title">Windows</h3>
-                    <p data-i18n="card_windows_desc">Versione desktop per Windows 10/11.</p>
-                    <a href="https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch.exe" target="_blank" rel="noopener" class="btn-download btn-download-windows">
-                        <i class="fas fa-download"></i> <span data-i18n="btn_windows_exe">EXE</span>
-                    </a>
-                    <div class="download-count-badge"><span id="windows-dl">--</span> <span data-i18n="label_download">download</span></div>
-                </div>
-                <div class="download-card card-ios">
-                    <span class="icon"><i class="fab fa-apple"></i></span>
-                    <span class="alpha-badge" data-i18n="badge_web">WEB</span>
-                    <h3 data-i18n="card_ios_title">IOS-MACOS</h3>
-                    <p data-i18n="card_ios_desc">Versione Web per iOS e macOS. Accesso immediato, senza installazione.</p>
-                    <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:10px 12px;margin-bottom:16px;font-size:0.72rem;color:#fbbf24;line-height:1.5;text-align:left;">
-                        <div style="font-weight:700;margin-bottom:4px;"><i class="fas fa-info-circle"></i> <span data-i18n="ios_warning_title">Solo Web</span></div>
-                        <div style="opacity:0.85;" data-i18n="ios_warning_text">NON sono previste queste funzioni:<br>- Continua a guardare<br>- Sincronizzazione<br>- Verifica film/serie TV<br>- Anime<br>- TV Live</div>
-                    </div>
-                    <a href="ios-macos/index.html" class="btn-download btn-download-ios">
-                        <i class="fas fa-globe"></i> <span data-i18n="btn_ios_web">Web</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- CHANGELOG SECTION -->
-        <section class="changelog-section" id="changelog">
-            <div class="section-label" data-i18n="section_changelog">— Novità dell'ultima versione —</div>
-            <div style="text-align:center;margin-bottom:32px;">
-                <span class="changelog-version" id="changelog-version">v7.3.1</span>
-            </div>
-            <div class="changelog-grid" id="changelog-grid">
-                <div class="changelog-box" id="android-changelog">
-                    <h3><i class="fas fa-mobile-alt" style="color:#4ade80;"></i> Android <span class="badge-android" data-i18n="badge_mobile">Mobile</span></h3>
-                    <ul id="android-changelog-list">
-                        <li class="changelog-empty" data-i18n="changelog_loading">Caricamento in corso...</li>
-                    </ul>
-                </div>
-                <div class="changelog-box" id="windows-changelog">
-                    <h3><i class="fab fa-windows" style="color:#60a5fa;"></i> Windows <span class="badge-windows" data-i18n="badge_desktop">Desktop</span></h3>
-                    <ul id="windows-changelog-list">
-                        <li class="changelog-empty" data-i18n="changelog_loading">Caricamento in corso...</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- FEATURES SECTION -->
-        <section class="features" id="features">
-            <div class="feature">
-                <i class="fas fa-play-circle"></i>
-                <h4 data-i18n="feature_continue_title">Continua a Guardare</h4>
-                <p data-i18n="feature_continue_desc">Riprendi la visione di film e serie esattamente da dove li hai lasciati, anche dopo giorni.</p>
-            </div>
-            <div class="feature">
-                <i class="fas fa-heart"></i>
-                <h4 data-i18n="feature_favorites_title">Preferiti</h4>
-                <p data-i18n="feature_favorites_desc">Crea la tua libreria personale salvando i titoli che ami di più e accedici in un tap.</p>
-            </div>
-            <div class="feature">
-                <i class="fas fa-sync-alt"></i>
-                <h4 data-i18n="feature_sync_title">Sincronizzazione Dispositivi</h4>
-                <p data-i18n="feature_sync_desc">Passa da Android a TV a Windows senza perdere i progressi. Tutto sincronizzato in tempo reale.</p>
-            </div>
-            <div class="feature feature-download">
-                <i class="fas fa-cloud-download-alt"></i>
-                <h4 data-i18n="feature_download_title">Download dei contenuti</h4>
-                <p data-i18n="feature_download_desc">Scarica Film, SerieTV e Anime direttamente sul tuo dispositivo per guardarli offline, ovunque e in qualsiasi momento.</p>
-            </div>
-        </section>
-        <section class="community-section">
-            <div class="section-label" data-i18n="section_channel">— CANALE —</div>
-            <div class="community-links">
-                <a href="https://t.me/cinesearchchannel" target="_blank" rel="noopener" class="community-btn">
-                    <i class="fab fa-telegram"></i> <span data-i18n="btn_join_channel">Unisciti al nostro canale</span>
-                </a>
-            </div>
-        </section>
-        <section class="community-section">
-            <div class="section-label" data-i18n="section_support">— ASSISTENZA —</div>
-            <div class="community-links">
-                <a href="https://t.me/+9yp0UCZGICczNWU0" target="_blank" rel="noopener" class="community-btn">
-                    <i class="fab fa-telegram"></i> <span data-i18n="btn_contact_support">Contatta l'assistenza</span>
-                </a>
-            </div>
-        </section>
-
-<section class="community-section">
-    <div class="section-label" data-i18n="section_join_community">— Unisciti alla community —</div>
-    <p class="community-sub" data-i18n="community_sub_text">
-        Vuoi parlare di CineSearch? Di una tua serie preferita e altro?
-    </p>
-    <div style="margin-top: 16px;">
-        <a href="https://t.me/+0ank3lR_TvwzNWM0" target="_blank" rel="noopener" class="community-btn">
-            <i class="fab fa-telegram"></i> <span data-i18n="btn_join_group">Unisciti al nostro gruppo</span>
-        </a>
+    <div class="panel">
+     <h3><i class="fab fa-windows" style="color:#60a5fa" aria-hidden="true"></i> Windows <span class="chip c-blue" style="font-size:.7rem;padding:2px 10px" data-i18n="bd_desk">Desktop</span></h3>
+     <ul id="cl-windows"></ul>
     </div>
-</section>
+   </div>
+  </div>
+ </section>
 
-<section class="community-section">
-    <div class="section-label" data-i18n="section_support_us">— SOSTIENICI —</div>
-    <p class="community-sub" data-i18n="support_sub_text">
-        Grazie per utilizzare CineSearch! ❤️ Se desideri supportare il nostro lavoro e contribuire alla crescita del progetto, puoi offrirci un caffè. ☕
-    </p>
-    <div style="margin-top: 16px;">
-        <a href="https://ko-fi.com/mrnico98" target="_blank" rel="noopener" class="ko-fi-btn">
-            <i class="fas fa-coffee"></i> <span data-i18n="btn_buy_coffee">Offrici un caffè</span>
-        </a>
-    </div>
-</section>
-    </div>
+ <section class="block" id="features">
+  <div class="wrap">
+   <div class="feats">
+    <div class="feat"><div class="fi"><i class="fas fa-play-circle"></i></div><h4 data-i18n="f1_t">Continua a Guardare</h4><p data-i18n="f1_d">Riprendi la visione di film e serie esattamente da dove li hai lasciati, anche dopo giorni.</p></div>
+    <div class="feat"><div class="fi"><i class="fas fa-heart"></i></div><h4 data-i18n="f2_t">Preferiti</h4><p data-i18n="f2_d">Crea la tua libreria personale salvando i titoli che ami di più e accedici in un tap.</p></div>
+    <div class="feat"><div class="fi"><i class="fas fa-sync-alt"></i></div><h4 data-i18n="f3_t">Sincronizzazione Dispositivi</h4><p data-i18n="f3_d">Passa da Android a TV a Windows senza perdere i progressi. Tutto sincronizzato in tempo reale.</p></div>
+    <div class="feat warm"><div class="fi"><i class="fas fa-cloud-download-alt"></i></div><h4 data-i18n="f4_t">Download dei contenuti</h4><p data-i18n="f4_d">Scarica Film, SerieTV e Anime direttamente sul tuo dispositivo per guardarli offline, ovunque e in qualsiasi momento.</p></div>
+   </div>
+  </div>
+ </section>
 
-    <footer>
-        <div class="container">
-            <p>CineSearch&mdash; <a href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener">GitHub</a> &mdash; <a href="https://t.me/+9yp0UCZGICczNWU0" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> <span data-i18n="footer_support">Assistenza</span></a> &mdash; <a href="https://t.me/+0ank3lR_TvwzNWM0" target="_blank" rel="noopener"><i class="fab fa-telegram"></i> <span data-i18n="footer_group">Gruppo</span></a></p>
-            <p>&copy; 2026 CineSearch &mdash; <span data-i18n="footer_freeware">Progetto Freeware</span></p>
-            <div class="version">made with <i class="fas fa-heart" style="color:#ff5e5b;"></i> by the community</div>
-        </div>
-    </footer>
+ <section class="block">
+  <div class="wrap">
+   <p class="label" data-i18n="lbl_com">Community e assistenza</p>
+   <div class="links">
+    <a class="btn g-ghost" href="https://t.me/cinesearchchannel" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> <span data-i18n="b_ch">Unisciti al canale</span></a>
+    <a class="btn g-ghost" href="https://t.me/+0ank3lR_TvwzNWM0" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> <span data-i18n="b_grp">Unisciti al gruppo</span></a>
+    <a class="btn g-ghost" href="https://t.me/+9yp0UCZGICczNWU0" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> <span data-i18n="b_sup">Contatta l'assistenza</span></a>
+   </div>
+  </div>
+ </section>
 
-    <script>
-    // ========== TRANSLATIONS ==========
-    const translations = {
-        it: {
-            nav_download: "Scarica",
-            nav_features: "Caratteristiche",
-            nav_changelog: "Changelog",
-            nav_server: "Server",
-            nav_faq: "FAQ",
-            hero_badge_win: "Windows — v7.3.1 — Ultima versione disponibile",
-            hero_badge_android: "Android — v7.3.1 — Ultima versione disponibile",
-            hero_title: "Il tuo cinema,<br>sempre con te.",
-            hero_subtitle: "CineSearch ti permette di guardare Film/SerieTV, Anime e TV Live in streaming gratuito su qualsiasi dispositivo. Scegli la tua piattaforma e inizia subito.",
-            stat_total_downloads: "Download totali",
-            stat_github_stars: "Star su GitHub",
-            badge_virus_free: "Virus Free",
-            badge_free: "100% Gratuito",
-            badge_no_limits: "Senza Limiti",
-            badge_freeware: "Freeware",
-            badge_movies: "Film/SerieTV",
-            badge_anime: "Anime",
-            badge_tv_live: "TV Live",
-            section_choose_platform: "— Scegli la tua piattaforma —",
-            card_android_title: "Android",
-            card_android_desc: "App nativa per smartphone e tablet Android. Leggera e veloce.",
-            btn_android_apk: "Android APK",
-            card_tv_title: "TV",
-            card_tv_desc: "Versione ottimizzata per Android TV, Fire TV e Google TV.",
-            btn_tv_apk: "TV APK",
-            card_universal_title: "Android+TV",
-            card_universal_desc: "App universale per smartphone, tablet e Android TV. Un'unica soluzione.",
-            btn_universal_apk: "Universal APK",
-            card_windows_title: "Windows",
-            card_windows_desc: "Versione desktop per Windows 10/11.",
-            btn_windows_exe: "EXE",
-            card_ios_title: "IOS-MACOS",
-            card_ios_desc: "Versione Web per iOS e macOS. Accesso immediato, senza installazione.",
-            ios_warning_title: "Solo Web",
-            ios_warning_text: "NON sono previste queste funzioni:<br>- Continua a guardare<br>- Sincronizzazione<br>- Verifica film/serie TV<br>- Anime<br>- TV Live",
-            btn_ios_web: "Web",
-            label_download: "download",
-            label_aftvnews_code: "Codice AFTVnews:",
-            btn_copy: "Copia",
-            btn_copied: "Copiato",
-            badge_beta: "BETA",
-            badge_web: "WEB",
-            badge_mobile: "Mobile",
-            badge_desktop: "Desktop",
-            section_changelog: "— Novità dell'ultima versione —",
-            changelog_loading: "Caricamento in corso...",
-            changelog_no_android: "Nessuna novità Android in questa release",
-            changelog_no_windows: "Nessuna novità Windows in questa release",
-            changelog_error: "Impossibile caricare il changelog",
-            feature_continue_title: "Continua a Guardare",
-            feature_continue_desc: "Riprendi la visione di film e serie esattamente da dove li hai lasciati, anche dopo giorni.",
-            feature_favorites_title: "Preferiti",
-            feature_favorites_desc: "Crea la tua libreria personale salvando i titoli che ami di più e accedici in un tap.",
-            feature_sync_title: "Sincronizzazione Dispositivi",
-            feature_sync_desc: "Passa da Android a TV a Windows senza perdere i progressi. Tutto sincronizzato in tempo reale.",
-            feature_download_title: "Download dei contenuti",
-            feature_download_desc: "Scarica Film, SerieTV e Anime direttamente sul tuo dispositivo per guardarli offline, ovunque e in qualsiasi momento.",
-            section_channel: "— CANALE —",
-            btn_join_channel: "Unisciti al nostro canale",
-            section_support: "— ASSISTENZA —",
-            btn_contact_support: "Contatta l'assistenza",
-            section_join_community: "— Unisciti alla community —",
-            community_sub_text: "Vuoi parlare di CineSearch? Di una tua serie preferita e altro?",
-            btn_join_group: "Unisciti al nostro gruppo",
-            section_support_us: "— SOSTIENICI —",
-            support_sub_text: "Grazie per utilizzare CineSearch! ❤️ Se desideri supportare il nostro lavoro e contribuire alla crescita del progetto, puoi offrirci un caffè. ☕",
-            btn_buy_coffee: "Offrici un caffè",
-            footer_support: "Assistenza",
-            footer_group: "Gruppo",
-            footer_freeware: "Progetto Freeware"
-        },
-        en: {
-            nav_download: "Download",
-            nav_features: "Features",
-            nav_changelog: "Changelog",
-            nav_server: "Server",
-            nav_faq: "FAQ",
-            hero_badge_win: "Windows — v7.3.1 — Latest version available",
-            hero_badge_android: "Android — v7.3.1 — Latest version available",
-            hero_title: "Your cinema,<br>always with you.",
-            hero_subtitle: "CineSearch lets you watch Movies/TV Series, Anime and Live TV in free streaming on any device. Choose your platform and start now.",
-            stat_total_downloads: "Total downloads",
-            stat_github_stars: "GitHub Stars",
-            badge_virus_free: "Virus Free",
-            badge_free: "100% Free",
-            badge_no_limits: "No Limits",
-            badge_freeware: "Freeware",
-            badge_movies: "Movies/TV Series",
-            badge_anime: "Anime",
-            badge_tv_live: "Live TV",
-            section_choose_platform: "— Choose your platform —",
-            card_android_title: "Android",
-            card_android_desc: "Native app for Android smartphones and tablets. Light and fast.",
-            btn_android_apk: "Android APK",
-            card_tv_title: "TV",
-            card_tv_desc: "Optimized version for Android TV, Fire TV and Google TV.",
-            btn_tv_apk: "TV APK",
-            card_universal_title: "Android+TV",
-            card_universal_desc: "Universal app for smartphones, tablets and Android TV. One single solution.",
-            btn_universal_apk: "Universal APK",
-            card_windows_title: "Windows",
-            card_windows_desc: "Desktop version for Windows 10/11.",
-            btn_windows_exe: "EXE",
-            card_ios_title: "IOS-MACOS",
-            card_ios_desc: "Web version for iOS and macOS. Immediate access, no installation.",
-            ios_warning_title: "Web Only",
-            ios_warning_text: "These features are NOT available:<br>- Continue watching<br>- Sync<br>- Movie/TV verification<br>- Anime<br>- Live TV",
-            btn_ios_web: "Web",
-            label_download: "downloads",
-            label_aftvnews_code: "AFTVnews code:",
-            btn_copy: "Copy",
-            btn_copied: "Copied",
-            badge_beta: "BETA",
-            badge_web: "WEB",
-            badge_mobile: "Mobile",
-            badge_desktop: "Desktop",
-            section_changelog: "— Latest version news —",
-            changelog_loading: "Loading...",
-            changelog_no_android: "No Android news in this release",
-            changelog_no_windows: "No Windows news in this release",
-            changelog_error: "Unable to load changelog",
-            feature_continue_title: "Continue Watching",
-            feature_continue_desc: "Resume watching movies and series exactly where you left off, even days later.",
-            feature_favorites_title: "Favorites",
-            feature_favorites_desc: "Create your personal library by saving the titles you love most and access them in one tap.",
-            feature_sync_title: "Device Sync",
-            feature_sync_desc: "Switch from Android to TV to Windows without losing progress. Everything synced in real time.",
-            feature_download_title: "Content Download",
-            feature_download_desc: "Download Movies, TV Series and Anime directly on your device to watch offline, anywhere and anytime.",
-            section_channel: "— CHANNEL —",
-            btn_join_channel: "Join our channel",
-            section_support: "— SUPPORT —",
-            btn_contact_support: "Contact support",
-            section_join_community: "— Join the community —",
-            community_sub_text: "Want to talk about CineSearch? Your favorite series and more?",
-            btn_join_group: "Join our group",
-            section_support_us: "— SUPPORT US —",
-            support_sub_text: "Thanks for using CineSearch! ❤️ If you'd like to support our work and contribute to the project's growth, you can buy us a coffee. ☕",
-            btn_buy_coffee: "Buy us a coffee",
-            footer_support: "Support",
-            footer_group: "Group",
-            footer_freeware: "Freeware Project"
-        }
+ <section class="block">
+  <div class="wrap">
+   <p class="label" data-i18n="lbl_don">Sostienici</p>
+   <p class="sub" data-i18n="don_d">Grazie per utilizzare CineSearch! Se desideri supportare il nostro lavoro, puoi offrirci un caffè.</p>
+   <div class="links">
+    <a class="btn g-kofi" href="https://ko-fi.com/mrnico98" target="_blank" rel="noopener noreferrer"><i class="fas fa-coffee"></i> <span data-i18n="b_kofi">Offrici un caffè</span></a>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <nav>
+   <a href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener noreferrer">GitHub</a>
+   <a href="server.html" data-i18n="nav_srv">Server</a>
+   <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+  </nav>
+  <p>&copy; 2026 CineSearch — <span data-i18n="ft">Progetto Freeware</span></p>
+ </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+
+const REPO = 'https://api.github.com/repos/CineSearch/CineSearch';
+const STORE_KEY = 'cs_dl';
+const ASSETS = {
+  android: 'CineSearch-mobile-release.apk',
+  tv: 'CineSearch-tv-release.apk',
+  universal: 'CineSearch-universal-release.apk',
+  windows: 'CineSearch.exe'
+};
+
+const T = {
+  it: {
+    nav_dl:'Scarica', nav_cl:'Changelog', nav_feat:'Caratteristiche', nav_srv:'Server', nav_faq:'FAQ',
+    hb_win:'Windows — {v}', hb_and:'Android — {v}',
+    hero_title:'Il tuo cinema,<br>sempre con te.',
+    hero_sub:'CineSearch ti permette di guardare su qualsiasi dispositivo Film/SerieTV e Anime in streaming gratuito in 4K, disponibile in italiano e in inglese, e TV Live in streaming gratuito. Scegli la tua piattaforma e inizia subito.',
+    st_dl:'Download totali', st_stars:'Star su GitHub',
+    ch_virus:'Virus Free', ch_free:'100% Gratuito', ch_nolim:'Senza Limiti', ch_freeware:'Freeware',
+    ch_movies:'Film/SerieTV', ch_anime:'Anime', ch_live:'TV Live',
+    lbl_platform:'Scegli la tua piattaforma',
+    hint:'Non sai quale scegliere? Telefono o tablet: Android. Smart TV o box: TV. Vuoi una sola app per tutto: Android+TV.', hint_faq:'Problemi di installazione? Leggi le FAQ',
+    c_and_t:'Android', c_and_d:'App nativa per smartphone e tablet Android. Leggera e veloce.', b_and:'Android APK',
+    c_tv_d:'Versione ottimizzata per Android TV, Fire TV e Google TV.', b_tv:'TV APK',
+    c_univ_t:'Android+TV', c_univ_d:"App universale per smartphone, tablet e Android TV. Un'unica soluzione.", b_univ:'Universal APK',
+    c_win_d:'Versione desktop per Windows 10/11.', b_win:'EXE', beta:'BETA',
+    c_web_d:'Versione Web per iOS e macOS. Accesso immediato, senza installazione. Non sono previste: Continua a guardare, sincronizzazione, Anime e TV Live.', web:'WEB',
+    c_web_note:'Nessuna installazione', b_web:'Web',
+    cnt:'download', aftv:'Codice AFTVnews', copy:'Copia', copied:'Copiato',
+    lbl_cl:"Novità dell'ultima versione", bd_mob:'Mobile', bd_desk:'Desktop',
+    cl_load:'Caricamento in corso...', cl_err:'Impossibile caricare il changelog',
+    cl_none_android:'Nessuna novità Android in questa release', cl_none_windows:'Nessuna novità Windows in questa release',
+    f1_t:'Continua a Guardare', f1_d:'Riprendi la visione di film e serie esattamente da dove li hai lasciati, anche dopo giorni.',
+    f2_t:'Preferiti', f2_d:'Crea la tua libreria personale salvando i titoli che ami di più e accedici in un tap.',
+    f3_t:'Sincronizzazione Dispositivi', f3_d:'Passa da Android a TV a Windows senza perdere i progressi. Tutto sincronizzato in tempo reale.',
+    f4_t:'Download dei contenuti', f4_d:'Scarica Film, SerieTV e Anime direttamente sul tuo dispositivo per guardarli offline, ovunque e in qualsiasi momento.',
+    lbl_com:'Community e assistenza', b_ch:'Unisciti al canale', b_grp:'Unisciti al gruppo', b_sup:"Contatta l'assistenza",
+    lbl_don:'Sostienici', don_d:'Grazie per utilizzare CineSearch! Se desideri supportare il nostro lavoro, puoi offrirci un caffè.', b_kofi:'Offrici un caffè',
+    ft:'Progetto Freeware'
+  },
+  en: {
+    nav_dl:'Download', nav_cl:'Changelog', nav_feat:'Features', nav_srv:'Server', nav_faq:'FAQ',
+    hb_win:'Windows — {v}', hb_and:'Android — {v}',
+    hero_title:'Your cinema,<br>always with you.',
+    hero_sub:'CineSearch lets you watch Movies/TV Series and Anime in free 4K streaming, available in Italian and English, and Live TV in free streaming, on any device. Choose your platform and start now.',
+    st_dl:'Total downloads', st_stars:'GitHub Stars',
+    ch_virus:'Virus Free', ch_free:'100% Free', ch_nolim:'No Limits', ch_freeware:'Freeware',
+    ch_movies:'Movies/TV Series', ch_anime:'Anime', ch_live:'Live TV',
+    lbl_platform:'Choose your platform',
+    hint:'Not sure which one? Phone or tablet: Android. Smart TV or box: TV. Want one app for everything: Android+TV.', hint_faq:'Installation problems? Read the FAQ',
+    c_and_t:'Android', c_and_d:'Native app for Android smartphones and tablets. Light and fast.', b_and:'Android APK',
+    c_tv_d:'Optimized version for Android TV, Fire TV and Google TV.', b_tv:'TV APK',
+    c_univ_t:'Android+TV', c_univ_d:'Universal app for smartphones, tablets and Android TV. One single solution.', b_univ:'Universal APK',
+    c_win_d:'Desktop version for Windows 10/11.', b_win:'EXE', beta:'BETA',
+    c_web_d:'Web version for iOS and macOS. Immediate access, no installation. Not available: Continue watching, sync, Anime and Live TV.', web:'WEB',
+    c_web_note:'No installation', b_web:'Web',
+    cnt:'downloads', aftv:'AFTVnews code', copy:'Copy', copied:'Copied',
+    lbl_cl:'Latest version news', bd_mob:'Mobile', bd_desk:'Desktop',
+    cl_load:'Loading...', cl_err:'Unable to load changelog',
+    cl_none_android:'No Android news in this release', cl_none_windows:'No Windows news in this release',
+    f1_t:'Continue Watching', f1_d:'Resume watching movies and series exactly where you left off, even days later.',
+    f2_t:'Favorites', f2_d:'Create your personal library by saving the titles you love most and access them in one tap.',
+    f3_t:'Device Sync', f3_d:'Switch from Android to TV to Windows without losing progress. Everything synced in real time.',
+    f4_t:'Content Download', f4_d:'Download Movies, TV Series and Anime directly on your device to watch offline, anywhere and anytime.',
+    lbl_com:'Community & support', b_ch:'Join the channel', b_grp:'Join the group', b_sup:'Contact support',
+    lbl_don:'Support us', don_d:'Thanks for using CineSearch! If you want to support our work, you can buy us a coffee.', b_kofi:'Buy us a coffee',
+    ft:'Freeware project'
+  }
+};
+
+let lang = 'it';
+try { lang = localStorage.getItem('cs_lang') === 'en' ? 'en' : 'it'; } catch (_) {}
+let version = 'v7.4';
+let clState = 'loading';               // loading | ok | error
+let changelog = { android: [], windows: [] };
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const t = (k) => (T[lang][k] ?? T.it[k] ?? '').replace('{v}', version);
+const fmt = (n) => Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'it-IT');
+
+function applyI18n() {
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  // Stringhe i18n statiche e fidate (nessun input utente).
+  $$('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.documentElement.lang = lang;
+  $('#lang').dataset.lang = lang;
+  renderChangelog();
+}
+
+function toggleLang() {
+  lang = lang === 'it' ? 'en' : 'it';
+  try { localStorage.setItem('cs_lang', lang); } catch (_) {}
+  applyI18n();
+}
+
+function renderChangelog() {
+  for (const key of ['android', 'windows']) {
+    const ul = $('#cl-' + key);
+    ul.replaceChildren();
+    const add = (text, cls) => {
+      const li = document.createElement('li');
+      if (cls) { li.className = cls; }
+      li.textContent = text;
+      ul.appendChild(li);
     };
+    if (clState === 'loading') add(t('cl_load'), 'muted');
+    else if (clState === 'error') add(t('cl_err'), 'muted');
+    else if (changelog[key].length) changelog[key].forEach((item) => add(item));
+    else add(t(key === 'android' ? 'cl_none_android' : 'cl_none_windows'), 'muted');
+  }
+}
 
-    let currentLang = localStorage.getItem('cs_lang') || 'it';
+// Parser minimale: sezioni definite da heading che contengono "android" o "windows".
+function parseChangelog(body) {
+  const out = { android: [], windows: [] };
+  let section = null;
+  for (const raw of String(body).split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^#{1,6}\s/.test(line)) {
+      const h = line.toLowerCase();
+      section = h.includes('android') ? 'android' : h.includes('windows') ? 'windows' : null;
+      continue;
+    }
+    const m = line.match(/^[-*•]\s+(.*)$/) || line.match(/^\d+\.\s+(.*)$/);
+    if (section && m && m[1].length > 2) out[section].push(m[1].replace(/\*\*/g, '').trim());
+  }
+  return out;
+}
 
-    function applyTranslations(lang) {
-        const dict = translations[lang];
-        if (!dict) return;
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (dict[key]) {
-                if (key === 'hero_title' || key === 'ios_warning_text') {
-                    el.innerHTML = dict[key];
-                } else {
-                    el.textContent = dict[key];
-                }
-            }
-        });
-        document.documentElement.lang = lang;
+async function fetchJSON(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  try {
+    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' }, signal: ctrl.signal });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-        // Update switch state
-        const sw = document.getElementById('langSwitch');
-        if (sw) {
-            sw.classList.toggle('it', lang === 'it');
-            sw.classList.toggle('en', lang === 'en');
+function readStore() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) { return {}; }
+}
+function writeStore(obj) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); } catch (_) {}
+}
+
+async function loadGitHub() {
+  try {
+    const [repo, releases] = await Promise.all([
+      fetchJSON(REPO),
+      fetchJSON(REPO + '/releases?per_page=100')
+    ]);
+    if (!Array.isArray(releases)) throw new Error('bad releases payload');
+
+    $('#stars').textContent = fmt(repo.stargazers_count ?? 0);
+
+    // Conteggi: tutti gli asset di tutte le release, per nome esatto del file.
+    const counts = { total: 0, android: 0, tv: 0, universal: 0, windows: 0 };
+    for (const rel of releases) {
+      for (const a of rel.assets || []) {
+        const n = Number(a.download_count) || 0;
+        counts.total += n;
+        for (const [key, name] of Object.entries(ASSETS)) {
+          if (a.name === name) counts[key] += n;
         }
+      }
+    }
+    // Il contatore non scende mai (evita cali se una release viene eliminata).
+    const prev = readStore();
+    for (const k of Object.keys(counts)) counts[k] = Math.max(counts[k], Number(prev[k]) || 0);
+    writeStore(counts);
 
-        if (window._lastChangelogData) {
-            renderChangelog(window._lastChangelogData);
-        }
+    $('#total').textContent = fmt(counts.total);
+    for (const k of ['android', 'tv', 'universal', 'windows']) {
+      $('#c-' + k).textContent = counts[k] > 0 ? fmt(counts[k]) : 'N/A';
     }
 
-    function toggleLanguage() {
-        currentLang = currentLang === 'it' ? 'en' : 'it';
-        localStorage.setItem('cs_lang', currentLang);
-        applyTranslations(currentLang);
-    }
-
-    function copyCode(btn, code) {
-        navigator.clipboard.writeText(code);
-        const dict = translations[currentLang];
-        const originalHTML = btn.innerHTML;
-        btn.innerHTML = `<i class="fas fa-check"></i> ${dict.btn_copied || 'Copiato'}`;
-        btn.style.color = '#4ade80';
-        setTimeout(() => {
-            btn.innerHTML = originalHTML;
-            btn.style.color = '';
-        }, 2000);
-    }
-
-    window._translations = translations;
-    window._currentLang = () => currentLang;
-
-    // ========== CHANGELOG RENDERING ==========
-    function renderChangelog(changelog) {
-        const lang = currentLang;
-        const dict = translations[lang];
-        const androidList = document.getElementById('android-changelog-list');
-        const windowsList = document.getElementById('windows-changelog-list');
-        if (!androidList || !windowsList) return;
-
-        if (changelog.android && changelog.android.length > 0) {
-            androidList.innerHTML = '';
-            for (const item of changelog.android) {
-                const li = document.createElement('li');
-                li.textContent = item;
-                androidList.appendChild(li);
-            }
-        } else {
-            androidList.innerHTML = `<li class="changelog-empty">${dict.changelog_no_android || 'Nessuna novità Android in questa release'}</li>`;
+    // Ultima release stabile (esclude draft e prerelease).
+    const latest = releases.find((r) => !r.draft && !r.prerelease);
+    if (latest) {
+      const m = String(latest.tag_name || '').match(/v\d[\w.-]*/);
+      version = m ? m[0] : latest.tag_name;
+      $('#ver').textContent = version;
+      for (const el of $$('[data-asset]')) {
+        const asset = (latest.assets || []).find((a) => a.name === ASSETS[el.dataset.asset]);
+        if (asset && asset.browser_download_url.startsWith('https://github.com/')) {
+          el.href = asset.browser_download_url;
         }
-
-        if (changelog.windows && changelog.windows.length > 0) {
-            windowsList.innerHTML = '';
-            for (const item of changelog.windows) {
-                const li = document.createElement('li');
-                li.textContent = item;
-                windowsList.appendChild(li);
-            }
-        } else {
-            windowsList.innerHTML = `<li class="changelog-empty">${dict.changelog_no_windows || 'Nessuna novità Windows in questa release'}</li>`;
-        }
+      }
+      changelog = parseChangelog(latest.body || '');
     }
+    clState = 'ok';
+  } catch (err) {
+    console.warn('CineSearch: dati GitHub non disponibili', err);
+    clState = 'error';
+    $('#stars').textContent = 'N/A';
+    $('#total').textContent = 'N/A';
+    for (const k of ['android', 'tv', 'universal', 'windows']) $('#c-' + k).textContent = 'N/A';
+  }
+  applyI18n();
+}
 
-    function parseChangelog(body) {
-        const result = { android: [], windows: [] };
-        if (!body) return result;
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }
+}
 
-        const lines = body.split('\n');
-        let currentSection = 'none';
-        let inChangelog = false;
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy');
+  if (!btn) return;
+  const ok = await copyText(btn.dataset.code);
+  btn.textContent = ok ? t('copied') : '✕';
+  setTimeout(() => { btn.textContent = t('copy'); }, 1800);
+});
 
-        for (let i = 0; i < lines.length; i++) {
-            const line = lines[i].trim();
-            if (!line) continue;
+// Menu mobile
+const menu = $('#menu');
+const menuBtn = $('#menuBtn');
+const setMenu = (open) => {
+  menu.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.innerHTML = open ? '<i class="fas fa-xmark" aria-hidden="true"></i>' : '<i class="fas fa-bars" aria-hidden="true"></i>';
+};
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-            const lower = line.toLowerCase();
+$('#lang').addEventListener('click', toggleLang);
 
-            if (lower.includes('android') && (line.includes('###') || line.includes('##') || line.match(/^android/i))) {
-                if (lower.includes('changelog')) continue;
-                currentSection = 'android';
-                inChangelog = true;
-                continue;
-            }
-
-            if (lower.includes('windows') && (line.includes('###') || line.includes('##') || line.match(/^windows/i))) {
-                if (lower.includes('changelog')) continue;
-                currentSection = 'windows';
-                inChangelog = true;
-                continue;
-            }
-
-            if (lower.includes('changelog') && (line.includes('###') || line.includes('##'))) {
-                continue;
-            }
-
-            if (inChangelog && currentSection !== 'none') {
-                const isListItem = line.match(/^[\s]*[-*•]\s+/) || line.match(/^[\s]*\d+\.\s+/);
-                if (isListItem) {
-                    const itemText = line.replace(/^[\s]*[-*•]\s+/, '').replace(/^[\s]*\d+\.\s+/, '').trim();
-                    if (itemText && itemText.length > 2) {
-                        result[currentSection].push(itemText);
-                    }
-                } else if (line.length > 3 && !line.match(/^[#-]/) && !line.match(/^```/)) {
-                    if (!line.match(/^[=\-]{3,}/) && !line.match(/^#/)) {
-                        result[currentSection].push(line);
-                    }
-                }
-            }
-
-            if (line.match(/^##/) || line.match(/^###/)) {
-                if (!lower.includes('android') && !lower.includes('windows') && !lower.includes('changelog')) {
-                    inChangelog = false;
-                }
-            }
-        }
-
-        if (result.android.length === 0 && result.windows.length === 0) {
-            let current = 'none';
-            for (const line of lines) {
-                const trimmed = line.trim();
-                if (!trimmed) continue;
-                const lower = trimmed.toLowerCase();
-
-                if (lower.includes('android') && !lower.includes('windows')) {
-                    current = 'android';
-                    continue;
-                } else if (lower.includes('windows') && !lower.includes('android')) {
-                    current = 'windows';
-                    continue;
-                }
-
-                const isListItem = trimmed.match(/^[\s]*[-*•]\s+/) || trimmed.match(/^[\s]*\d+\.\s+/);
-                if (isListItem && current !== 'none') {
-                    const item = trimmed.replace(/^[\s]*[-*•]\s+/, '').replace(/^[\s]*\d+\.\s+/, '').trim();
-                    if (item && item.length > 2) {
-                        result[current].push(item);
-                    }
-                }
-            }
-        }
-
-        return result;
-    }
-
-    // ========== GITHUB API ==========
-    async function fetchGitHubStatsAndChangelog() {
-        try {
-            const [repoRes, releasesRes] = await Promise.all([
-                fetch('https://api.github.com/repos/CineSearch/CineSearch'),
-                fetch('https://api.github.com/repos/CineSearch/CineSearch/releases')
-            ]);
-            const repo = await repoRes.json();
-            const releases = await releasesRes.json();
-
-            document.getElementById('github-stars').textContent = repo.stargazers_count || 0;
-
-            let totalDownloads = 0;
-            let tvDownloads = 0;
-            let androidDownloads = 0;
-            let windowsDownloads = 0;
-            let universalDownloads = 0;
-
-            if (Array.isArray(releases)) {
-                for (const release of releases) {
-                    if (Array.isArray(release.assets)) {
-                        for (const asset of release.assets) {
-                            totalDownloads += asset.download_count || 0;
-                            const name = (asset.name || '').toLowerCase();
-                            if (name.includes('universal')) {
-                                universalDownloads += asset.download_count || 0;
-                            } else if (name.includes('tv')) {
-                                tvDownloads += asset.download_count || 0;
-                            } else if (name.includes('android') || name.includes('mobile')) {
-                                androidDownloads += asset.download_count || 0;
-                            } else if (name.includes('windows') || name.includes('win') || name.includes('exe')) {
-                                windowsDownloads += asset.download_count || 0;
-                            }
-                        }
-                    }
-                }
-
-                const latestRelease = releases[0];
-                if (latestRelease) {
-                    const versionEl = document.getElementById('changelog-version');
-                    if (versionEl) {
-                        versionEl.textContent = latestRelease.tag_name || 'v7.3.1';
-                    }
-
-                    const body = latestRelease.body || '';
-                    const changelog = parseChangelog(body);
-                    window._lastChangelogData = changelog;
-                    renderChangelog(changelog);
-                }
-            }
-
-            const prefix = 'cs_dl_';
-            const counts = { totalDownloads, tvDownloads, androidDownloads, windowsDownloads, universalDownloads };
-            for (const [key, value] of Object.entries(counts)) {
-                const stored = localStorage.getItem(prefix + key);
-                if (stored !== null) {
-                    const storedNum = parseInt(stored, 10);
-                    if (value < storedNum) {
-                        counts[key] = storedNum;
-                    }
-                }
-                localStorage.setItem(prefix + key, counts[key]);
-            }
-
-            document.getElementById('total-downloads').textContent = counts.totalDownloads.toLocaleString();
-            document.getElementById('tv-dl').textContent = counts.tvDownloads > 0 ? counts.tvDownloads.toLocaleString() : 'N/A';
-            document.getElementById('android-dl').textContent = counts.androidDownloads > 0 ? counts.androidDownloads.toLocaleString() : 'N/A';
-            document.getElementById('windows-dl').textContent = counts.windowsDownloads > 0 ? counts.windowsDownloads.toLocaleString() : 'N/A';
-            document.getElementById('universal-dl').textContent = counts.universalDownloads > 0 ? counts.universalDownloads.toLocaleString() : 'N/A';
-
-        } catch (err) {
-            console.error('Error fetching data:', err);
-            document.getElementById('total-downloads').textContent = 'N/A';
-            document.getElementById('github-stars').textContent = 'N/A';
-            document.querySelectorAll('.download-count-badge span').forEach(el => el.textContent = 'N/A');
-
-            const dict = translations[currentLang];
-            const androidList = document.getElementById('android-changelog-list');
-            if (androidList) {
-                androidList.innerHTML = `<li class="changelog-empty">${dict.changelog_error || 'Impossibile caricare il changelog'}</li>`;
-            }
-            const windowsList = document.getElementById('windows-changelog-list');
-            if (windowsList) {
-                windowsList.innerHTML = `<li class="changelog-empty">${dict.changelog_error || 'Impossibile caricare il changelog'}</li>`;
-            }
-        }
-    }
-
-    // ========== INIT ==========
-    applyTranslations(currentLang);
-    fetchGitHubStatsAndChangelog();
-    </script>
+applyI18n();
+loadGitHub();
+})();
+</script>
 </body>
 </html>

@@ -1,149 +1,135 @@
 <!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CineSearch - FAQ</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0f;
-            color: #fff;
-            line-height: 1.6;
-            min-height: 100vh;
-            background-image:
-                radial-gradient(ellipse at 20% 50%, rgba(42, 9, 229, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(229, 9, 20, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(42, 9, 229, 0.05) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
-        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>CineSearch — FAQ</title>
+<meta name="description" content="Domande frequenti su CineSearch: sincronizzazione, installazione e verifica dei file.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#0a0a0f;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--soft:rgba(255,255,255,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#fff;line-height:1.6;min-height:100vh;
+ background-image:radial-gradient(ellipse at 15% 40%,rgba(42,9,229,.10),transparent 50%),radial-gradient(ellipse at 85% 15%,rgba(229,9,20,.07),transparent 50%)}
+a{color:#a78bfa}
+:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;border-radius:8px}
+.wrap{max-width:800px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
 
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .logo {
-            display: flex; align-items: center; gap: 12px;
-            font-size: 1.6rem; font-weight: 800;
-            background: linear-gradient(135deg, #2a09e5, #7c3aed);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; text-decoration: none;
-        }
-        .logo i { font-size: 1.4rem; -webkit-text-fill-color: #2a09e5; }
-        .nav-links { display: flex; gap: 24px; align-items: center; }
-        .nav-links a {
-            color: rgba(255,255,255,0.7); text-decoration: none;
-            font-size: 0.9rem; transition: color 0.3s; font-weight: 500;
-        }
-        .nav-links a:hover { color: #fff; }
-        .nav-links .btn-outline {
-            border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px;
-            border-radius: 50px; transition: all 0.3s;
-        }
-        .nav-links .btn-outline:hover {
-            border-color: #2a09e5; background: rgba(42,9,229,0.1);
-        }
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#2a09e5,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo i{color:#7c3aed;-webkit-text-fill-color:#7c3aed}
+.back{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;font-weight:500}
+.back:hover{color:#fff}
+.header-actions{display:flex;align-items:center;gap:14px}.lang{position:relative;display:inline-flex;width:92px;height:38px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;flex-shrink:0;font-family:inherit}.lang .knob{position:absolute;top:3px;left:3px;width:44px;height:30px;border-radius:999px;background:linear-gradient(135deg,#2a09e5,#7c3aed);transition:transform .35s}.lang[data-lang=en] .knob{transform:translateX(42px)}.lang .opt{position:relative;z-index:1;flex:1;text-align:center;line-height:30px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5)}.lang[data-lang=it] .opt.it,.lang[data-lang=en] .opt.en{color:#fff}
+@media(max-width:430px){.back span{display:none}}
+@media(max-width:390px){.bar .back{font-size:.78rem}.header-actions{gap:8px}.logo{font-size:1.1rem}}
 
-        .faq-section { padding: 60px 0 80px; }
-        .page-title {
-            text-align: center; font-size: 2.2rem; font-weight: 800;
-            margin-bottom: 48px;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #2a09e5 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+.intro{text-align:center;padding:56px 0 36px}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;background:linear-gradient(135deg,#fff,#a78bfa 55%,#2a09e5);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-        .faq-item {
-            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px; padding: 28px 32px;
-            margin-bottom: 20px; transition: all 0.3s;
-        }
-        .faq-item:hover {
-            border-color: rgba(42,9,229,0.3);
-            box-shadow: 0 8px 30px rgba(42,9,229,0.1);
-        }
-        .faq-item h3 {
-            font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .faq-item h3 i { color: #2a09e5; font-size: 1rem; }
-        .faq-item p {
-            font-size: 0.9rem; color: rgba(255,255,255,0.6);
-            line-height: 1.7;
-        }
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-bottom:18px;transition:border-color .25s,box-shadow .25s}
+.item:hover{border-color:rgba(42,9,229,.35);box-shadow:0 8px 30px rgba(42,9,229,.1)}
+.item h2{display:flex;align-items:center;gap:10px;font-size:1.1rem;margin-bottom:12px}
+.item h2 i{color:#7c3aed;width:20px;text-align:center}
+.item p{font-size:.92rem;color:rgba(255,255,255,.65)}
+.item ul{list-style:none;margin-top:6px}
+.item li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.92rem;color:rgba(255,255,255,.7)}
+.item li:last-child{border-bottom:0}
+.item li i{width:22px;text-align:center;margin-right:6px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:rgba(255,255,255,.07);padding:1px 7px;border-radius:6px;color:#e4e4e7}
+strong{color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
 
-        footer {
-            text-align: center; padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.3); font-size: 0.85rem;
-        }
-        footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
-        footer a:hover { color: #a78bfa; }
-
-        @media (max-width: 768px) {
-            .page-title { font-size: 1.6rem; }
-            .faq-item { padding: 20px 20px; }
-            .nav-links { display: none; }
-        }
-    </style>
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+.toc a{font-size:.85rem;color:#c4b5fd;text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid rgba(42,9,229,.35);background:rgba(42,9,229,.12)}
+.toc a:hover{background:rgba(42,9,229,.25)}
+.item h2{scroll-margin-top:90px}
+.help{text-align:center;margin-top:36px;padding:32px 24px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.help h2{font-size:1.15rem;margin-bottom:8px}
+.help p{color:rgba(255,255,255,.6);font-size:.92rem;margin-bottom:18px}
+.help-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:999px;font-weight:700;font-size:.9rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,#2a09e5,#7c3aed)}
+footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:rgba(255,255,255,.4);font-size:.85rem;margin-top:24px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:12px}footer a{color:rgba(255,255,255,.6);text-decoration:none}footer a:hover{color:#a78bfa}
+@media (max-width:560px){.item{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
 
-    <div class="container">
-        <nav>
-            <a href="index.html" class="logo">
-                <i class="fas fa-film"></i>
-                <span>CineSearch</span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html"><i class="fas fa-arrow-left"></i> Torna indietro</a>
-            </div>
-        </nav>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="index.html"><i class="fas fa-film" aria-hidden="true"></i>CineSearch</a>
+  <div class="header-actions"><a class="back" href="index.html" aria-label="Torna indietro"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span data-i18n="back">Torna indietro</span></a>
+   <button type="button" class="lang" id="lang" data-lang="it" aria-label="Cambia lingua / Change language"><span class="knob"></span><span class="opt it">IT</span><span class="opt en">EN</span></button>
+  </div>
+ </div>
+</header>
 
-        <section class="faq-section">
-            <h1 class="page-title">Domande Frequenti</h1>
+<main class="wrap" id="main">
+ <section class="intro">
+  <h1 data-i18n="title">Domande Frequenti</h1>
+  <nav class="toc" aria-label="Indice delle domande" id="toc">
+   <a href="#sync" data-i18n="tocSync">Sincronizzazione</a>
+   <a href="#downloader" data-i18n="tocDownloader">Codice downloader</a>
+   <a href="#tags">ITA / SUB</a>
+   <a href="#virustotal">VirusTotal</a>
+  </nav>
+ </section>
 
-            <div class="faq-item">
-                <h3><i class="fas fa-sync-alt"></i> Come funziona la sincronizzazione?</h3>
-                <p>Tutti i dispositivi devono essere collegati allo stesso WiFi e successivamente premere il tasto sincronizzazione.</p>
-            </div>
+ <article class="item">
+  <h2 id="sync"><i class="fas fa-sync-alt" aria-hidden="true"></i> <span data-i18n="syncTitle">Come funziona la sincronizzazione?</span></h2>
+  <p data-i18n="syncText">Tutti i dispositivi devono essere collegati alla stessa rete WiFi e successivamente premere il tasto di sincronizzazione.</p>
+ </article>
 
-            <div class="faq-item">
-                <h3><i class="fas fa-download"></i> Dove devo usare il codice downloader?</h3>
-                <p>Da inserire nell'applicazione Downloader di AFTVnews disponibile nello store delle TV.</p>
-            </div>
-            <div class="faq-item">
-                <h3><i class="fas fa-tag"></i> Cosa significa <code>ITA</code>, <code>SUB-ITA</code>, <code>SUB?</code>?</h3>
-                <p>
-                    <strong>ITA</strong> &mdash; Il film/serie TV è disponibile con audio in italiano.<br>
-                    <strong>SUB-ITA</strong> &mdash; Il film/serie TV è disponibile con sottotitoli in italiano.<br>
-                    <strong>SUB?</strong> &mdash; Potrebbe essere con audio in italiano, ma al momento il server non fornisce questa informazione.
-                </p>
-            </div>
+ <article class="item">
+  <h2 id="downloader"><i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="downloaderTitle">Dove devo usare il codice downloader?</span></h2>
+  <p data-i18n="downloaderText">Va inserito nell'applicazione Downloader di AFTVnews, disponibile nello store della tua TV.</p>
+ </article>
 
-            <div class="faq-item">
-                <h3><i class="fas fa-shield-alt"></i> Scan VirusTotal degli eseguibili</h3>
-                <p>
-                    Puoi verificare la scansione VirusTotal di ogni eseguibile di CineSearch ai seguenti link:<br><br>
-                    <i class="fab fa-android" style="color:#3ddc84;"></i> <strong>Android Universal</strong> &mdash; <a href="https://www.virustotal.com/gui/file/1158263ae2cde6cbbd71fbcbe00c33f1aac8fa56f38aa02f254324481ade165a?nocache=1" target="_blank" rel="noopener">Link VirusTotal</a><br>
-                    <i class="fas fa-tv" style="color:#6b7280;"></i> <strong>Android TV</strong> &mdash; <a href="https://www.virustotal.com/gui/file/4045978ed8f28deee2a99cc7f809fe0ea7374775ba9405faeac1d341c4ad4f08?nocache=1" target="_blank" rel="noopener">Link VirusTotal</a><br>
-                    <i class="fas fa-mobile-alt" style="color:#3ddc84;"></i> <strong>Android Mobile</strong> &mdash; <a href="https://www.virustotal.com/gui/file/257855e7c490d49198615ed3ac4036b7bab65eff3cd9c965f0ac7a62123f2c84?nocache=1" target="_blank" rel="noopener">Link VirusTotal</a><br>
-                    <i class="fab fa-windows" style="color:#00adef;"></i> <strong>Windows</strong> &mdash; <a href="https://www.virustotal.com/gui/file/b122c763c739c52815a015e649dfe5a26a549c8e46f244ee9fbe14416af00c9a?nocache=1" target="_blank" rel="noopener">Link VirusTotal</a>
-                </p>
-            </div>
-        </section>
-    </div>
+ <article class="item">
+  <h2 id="tags"><i class="fas fa-tag" aria-hidden="true"></i> <span><span data-i18n="tagsTitle">Cosa significano</span> <code>ITA</code>, <code>SUB-ITA</code> <span data-i18n="and">e</span> <code>SUB?</code><span data-i18n="tagsSuffix"></span></span></h2>
+  <ul>
+   <li><strong>ITA</strong> — <span data-i18n="ita">Il film o la serie TV è disponibile con audio in italiano.</span></li>
+   <li><strong>SUB-ITA</strong> — <span data-i18n="subita">Il film o la serie TV è disponibile con sottotitoli in italiano.</span></li>
+   <li><strong>SUB?</strong> — <span data-i18n="subUnknown">Potrebbe avere l'audio in italiano, ma al momento il server non fornisce questa informazione.</span></li>
+  </ul>
+ </article>
 
-    <footer>
-        <div class="container">
-            <p><a href="index.html">CineSearch</a> &mdash; Progetto Freeware</p>
-        </div>
-    </footer>
+ <article class="item">
+  <h2 id="virustotal"><i class="fas fa-shield-alt" aria-hidden="true"></i> <span data-i18n="virusTitle">Scansione VirusTotal degli eseguibili</span></h2>
+  <p data-i18n="virusText">Puoi verificare la scansione VirusTotal di ogni eseguibile di CineSearch ai seguenti link:</p>
+  <ul>
+   <li><i class="fab fa-android" style="color:#3ddc84" aria-hidden="true"></i><strong>Android Universal</strong> — <a href="https://www.virustotal.com/gui/file/1158263ae2cde6cbbd71fbcbe00c33f1aac8fa56f38aa02f254324481ade165a" target="_blank" rel="noopener noreferrer" data-i18n="virusLink">Apri su VirusTotal</a></li>
+   <li><i class="fas fa-tv" style="color:#9ca3af" aria-hidden="true"></i><strong>Android TV</strong> — <a href="https://www.virustotal.com/gui/file/4045978ed8f28deee2a99cc7f809fe0ea7374775ba9405faeac1d341c4ad4f08" target="_blank" rel="noopener noreferrer" data-i18n="virusLink">Apri su VirusTotal</a></li>
+   <li><i class="fas fa-mobile-alt" style="color:#3ddc84" aria-hidden="true"></i><strong>Android Mobile</strong> — <a href="https://www.virustotal.com/gui/file/257855e7c490d49198615ed3ac4036b7bab65eff3cd9c965f0ac7a62123f2c84" target="_blank" rel="noopener noreferrer" data-i18n="virusLink">Apri su VirusTotal</a></li>
+   <li><i class="fab fa-windows" style="color:#00adef" aria-hidden="true"></i><strong>Windows</strong> — <a href="https://www.virustotal.com/gui/file/b122c763c739c52815a015e649dfe5a26a549c8e46f244ee9fbe14416af00c9a" target="_blank" rel="noopener noreferrer" data-i18n="virusLink">Apri su VirusTotal</a></li>
+  </ul>
+ </article>
+ <aside class="help">
+  <h2 data-i18n="helpTitle">Non hai trovato la risposta?</h2>
+  <p data-i18n="helpText">Scrivi al nostro team di assistenza su Telegram: ti rispondiamo il prima possibile.</p>
+  <a class="help-btn" href="https://t.me/+9yp0UCZGICczNWU0" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i> <span data-i18n="helpLink">Contatta l'assistenza</span></a>
+ </aside>
+</main>
 
+<footer>
+ <div class="wrap"><nav aria-label="Footer"><a href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener noreferrer">GitHub</a><a href="server.html">Server</a><a href="faq.html" aria-current="page">FAQ</a></nav><p><a href="index.html">CineSearch</a> — <span data-i18n="footer">Progetto Freeware</span></p></div>
+</footer>
+<script>
+(()=>{'use strict';
+const translations={
+ it:{skip:'Vai al contenuto',back:'Torna indietro',title:'Domande Frequenti',tocSync:'Sincronizzazione',tocDownloader:'Codice downloader',syncTitle:'Come funziona la sincronizzazione?',syncText:'Tutti i dispositivi devono essere collegati alla stessa rete WiFi e successivamente premere il tasto di sincronizzazione.',downloaderTitle:'Dove devo usare il codice downloader?',downloaderText:"Va inserito nell'applicazione Downloader di AFTVnews, disponibile nello store della tua TV.",tagsTitle:'Cosa significano',and:'e',tagsSuffix:'',ita:'Il film o la serie TV è disponibile con audio in italiano.',subita:'Il film o la serie TV è disponibile con sottotitoli in italiano.',subUnknown:"Potrebbe avere l'audio in italiano, ma al momento il server non fornisce questa informazione.",virusTitle:'Scansione VirusTotal degli eseguibili',virusText:'Puoi verificare la scansione VirusTotal di ogni eseguibile di CineSearch ai seguenti link:',virusLink:'Apri su VirusTotal',helpTitle:'Non hai trovato la risposta?',helpText:'Scrivi al nostro team di assistenza su Telegram: ti rispondiamo il prima possibile.',helpLink:"Contatta l'assistenza",footer:'Progetto Freeware',tocLabel:'Indice delle domande',description:'Domande frequenti su CineSearch: sincronizzazione, installazione e verifica dei file.'},
+ en:{skip:'Skip to content',back:'Go back',title:'Frequently Asked Questions',tocSync:'Synchronization',tocDownloader:'Downloader code',syncTitle:'How does synchronization work?',syncText:'Connect all devices to the same Wi-Fi network, then press the sync button.',downloaderTitle:'Where do I use the Downloader code?',downloaderText:'Enter it in the Downloader app by AFTVnews, available in your TV’s app store.',tagsTitle:'What do',and:'and',tagsSuffix:' mean?',ita:'The movie or TV series is available with Italian audio.',subita:'The movie or TV series is available with Italian subtitles.',subUnknown:'It may have Italian audio, but the server does not currently provide this information.',virusTitle:'VirusTotal scans for executables',virusText:'You can check the VirusTotal scan of each CineSearch executable using these links:',virusLink:'Open on VirusTotal',helpTitle:'Didn’t find your answer?',helpText:'Contact our support team on Telegram and we will reply as soon as possible.',helpLink:'Contact support',footer:'Freeware project',tocLabel:'Question index',description:'Frequently asked questions about CineSearch: synchronization, installation and file verification.'}
+};
+function apply(lang){const tr=translations[lang]||translations.it;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const text=tr[el.dataset.i18n];if(text!==undefined)el.textContent=text});document.querySelector('.back').setAttribute('aria-label',tr.back);document.querySelector('#toc').setAttribute('aria-label',tr.tocLabel);document.querySelector('meta[name="description"]').content=tr.description;document.title='CineSearch — FAQ';document.querySelector('#lang').dataset.lang=lang;try{localStorage.setItem('cs_lang',lang)}catch(_){}}
+let language='it';try{if(localStorage.getItem('cs_lang')==='en')language='en'}catch(_){};document.querySelector('#lang').addEventListener('click',()=>{language=language==='it'?'en':'it';apply(language)});apply(language);
+})();
+</script>
 </body>
 </html>

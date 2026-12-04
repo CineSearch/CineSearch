@@ -1,15 +1,21 @@
 {
-  "version": "7.3.1",
+  "version": "7.4",
   "releaseNotes": [
-"Fix alcuni provider server3",
-"Fix server4",
-"Fix GuardaSerie e GuardaPlay",
-"Aggiunto valutazione episodio per serietv",
-"Possibilità di riordinare i preferiti su TV Live",
-"Fix stagioni serietv"
+"Skip via API: Salta Intro, Salta Riassunto ed Episodio Successivo ora funzionano tramite API per una precisione perfetta sia su Anime che su Serie TV (dove supportato).",
+"TV Live: Introdotte le funzioni Timeline e Multiview.",
+"Nuove sezioni Home: Aggiunte le righe 'Perché hai guardato' e 'Ispirati dai tuoi preferiti'.",
+"Audio migliorato: Introdotte le modalità Night Mode e Dialogue Voice Enhancer.",
+"Server4 potenziato: Aggiunti più server; selezionando 4K prende la qualità massima disponibile, selezionando 1080p sceglie il server più veloce. Server 4 fuori dalla BETA",
+"Mobile Torrent: Su mobile è possibile ora avviare Film/SerieTv tramite l’ausilio dei file torrent ricercati automaticamente dell’app",
+"Scheda Persona / Attore: Aggiunta la pagina dedicata al cast e agli attori.",
+"Download su TV: Abilitato il download anche su dispositivi TV.",
+"Nuove Impostazioni: Rinnovato il menù settaggi e aggiunte nuove opzioni per la ricerca.",
+"Grafica: Aggiunto il Tema Natalizio e lo Screensaver.",
+"Preferiti: Inserito il simbolo del cuore sulle card per riconoscere subito i contenuti già salvati tra i preferiti.",
+"Fix e Ottimizzazioni: Ottimizzata l'app, corretta la ricerca su Anime e risolto il bug del cambio tema."
   ],
-  "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-universal-release.apk",
-  "updateUrlUniversal": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-universal-release.apk",
-  "updateUrlTV": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-tv-release.apk",
-  "updateUrlMobile": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.3.1/CineSearch-mobile-release.apk"
+  "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-universal-release.apk",
+  "updateUrlUniversal": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-universal-release.apk",
+  "updateUrlTV": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-tv-release.apk",
+  "updateUrlMobile": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.4/CineSearch-mobile-release.apk"
 }
