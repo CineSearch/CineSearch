@@ -1,0 +1,182 @@
+{
+    "generated_at": "2026-12-04T11:00:58+00:00",
+    "checker": {
+        "ok": true,
+        "error": null,
+        "code": null
+    },
+    "groups": [
+        {
+            "title": "Server principale",
+            "title_en": "Main server",
+            "items": [
+                {
+                    "name": "Server Principale",
+                    "url": "https://vixsrc.to/",
+                    "source_url": "https://vixsrc.to/",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 197,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                }
+            ]
+        },
+        {
+            "title": "Provider",
+            "title_en": "Providers",
+            "items": [
+                {
+                    "name": "CB01",
+                    "url": "https://cb01one.live",
+                    "source_url": "https://cb01one.live",
+                    "status": "ok",
+                    "http": 403,
+                    "ms": 153,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "StreamingCommunity",
+                    "url": "https://streamingunity.day",
+                    "source_url": "https://streamingunity.day",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 194,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "GuardaSerie",
+                    "url": "https://guardoseries.autos",
+                    "source_url": "https://guardoseries.autos",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 366,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "CBUno",
+                    "url": "https://cb01vero.uno/",
+                    "source_url": "https://cb01primo.bar",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 423,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "AltadefinizioneALT",
+                    "url": "https://altadefinizionew.uno",
+                    "source_url": "https://altadefinizionew.uno",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 172,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "Altadefinizione01",
+                    "url": "https://altadefinizione-01.ws",
+                    "source_url": "https://altadefinizione-01.ws",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 138,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "Eurostreaming",
+                    "url": "https://eurostream.buzz",
+                    "source_url": "https://eurostream.buzz",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 342,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "GuardaFlix",
+                    "url": "https://guardaplay.autos",
+                    "source_url": "https://guardaplay.autos",
+                    "status": "ok",
+                    "http": 403,
+                    "ms": 127,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "Filmez",
+                    "url": "https://filmez.club",
+                    "source_url": "https://filmez.club",
+                    "status": "ok",
+                    "http": 403,
+                    "ms": 149,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                }
+            ]
+        },
+        {
+            "title": "Anime",
+            "title_en": "Anime",
+            "items": [
+                {
+                    "name": "Vixcloud.to",
+                    "url": "https://vixcloud.cc/",
+                    "source_url": "https://vixcloud.cc/",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 131,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "AnimeWorld",
+                    "url": "https://www.animeworld.ac",
+                    "source_url": "https://www.animeworld.ac",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 181,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "AnimeUnity",
+                    "url": "https://animeunity.cx",
+                    "source_url": "https://animeunity.cx",
+                    "status": "err",
+                    "http": 302,
+                    "ms": 135,
+                    "last_ok": null,
+                    "note": "redirect temporaneo verso un altro dominio: non adottato",
+                    "note_code": "network"
+                },
+                {
+                    "name": "AnimeSaturn",
+                    "url": "https://www.animesaturn.net",
+                    "source_url": "https://www.animesaturn.net",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 143,
+                    "last_ok": "2026-12-04T11:00:58+00:00",
+                    "note": null,
+                    "note_code": null
+                }
+            ]
+        }
+    ]
+}
