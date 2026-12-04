@@ -1,5 +1,5 @@
 {
-  "version": "7.3.1",
+  "version": "7.4",
   "releaseNotes": [
 "Skip via API: Salta Intro, Salta Riassunto ed Episodio Successivo ora funzionano tramite API per una precisione perfetta sia su Anime che su Serie TV (dove supportato).",
 "TV Live: Introdotte le funzioni Timeline e Multiview.",
