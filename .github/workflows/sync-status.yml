@@ -1,0 +1,67 @@
+name: Sync status.json
+
+# Copia status.json e extractors.json da AlterVista nella repo, cosi' la pagina
+# su GitHub Pages li legge in same-origin e il CORS non entra piu' in gioco.
+#
+# Da salvare nel repository come:  .github/workflows/sync-status.yml
+# Non serve git in locale: GitHub -> Add file -> Create new file -> incolla.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # ogni 30 minuti (UTC)
+  workflow_dispatch:          # avvio manuale dalla scheda Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-status
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Scarica i JSON e valida
+        run: |
+          set -u
+          BASE="https://mrnico98onlinetg.altervista.org/SitoProvider"
+          mkdir -p .tmp
+          ok=0
+          for f in status.json extractors.json; do
+            if curl -fsS --max-time 25 -H 'Cache-Control: no-cache' "$BASE/$f?t=$(date +%s)" -o ".tmp/$f"; then
+              if python3 -c "import json,sys; json.load(open('.tmp/$f'))" 2>/dev/null; then
+                echo "OK $f"
+                ok=1
+              else
+                echo "SCARTO $f: non e' JSON valido"
+                rm -f ".tmp/$f"
+              fi
+            else
+              echo "SCARTO $f: download fallito"
+              rm -f ".tmp/$f"
+            fi
+          done
+          if [ "$ok" = "0" ]; then
+            echo "Nessun file valido: lascio la repo com'era."
+            exit 0
+          fi
+          for f in status.json extractors.json; do
+            if [ -f ".tmp/$f" ]; then cp ".tmp/$f" "$f"; fi
+          done
+          rm -rf .tmp
+
+      - name: Commit se qualcosa e' cambiato
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- status.json extractors.json)" ]; then
+            echo "Nessuna modifica: niente commit."
+            exit 0
+          fi
+          git add status.json extractors.json
+          git commit -m "chore: aggiorna status.json"
+          git push
