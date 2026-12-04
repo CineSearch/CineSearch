@@ -1,410 +1,258 @@
 <!doctype html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CineSearch - Stato Server</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0f;
-            color: #fff;
-            line-height: 1.6;
-            min-height: 100vh;
-            background-image:
-                radial-gradient(ellipse at 20% 50%, rgba(42, 9, 229, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(229, 9, 20, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(42, 9, 229, 0.05) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
-        .container { max-width: 700px; margin: 0 auto; padding: 0 24px; }
-
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .logo {
-            display: flex; align-items: center; gap: 12px;
-            font-size: 1.6rem; font-weight: 800;
-            background: linear-gradient(135deg, #2a09e5, #7c3aed);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; text-decoration: none;
-        }
-        .logo i { font-size: 1.4rem; -webkit-text-fill-color: #2a09e5; }
-        .nav-links { display: flex; gap: 24px; align-items: center; }
-        .nav-links a {
-            color: rgba(255,255,255,0.7); text-decoration: none;
-            font-size: 0.9rem; transition: color 0.3s; font-weight: 500;
-        }
-        .nav-links a:hover { color: #fff; }
-
-        .server-section { padding: 60px 0 80px; }
-        .page-title {
-            text-align: center; font-size: 2rem; font-weight: 800;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #2a09e5 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .page-sub {
-            text-align: center; color: rgba(255,255,255,0.4);
-            font-size: 0.85rem; margin-bottom: 40px;
-        }
-
-        .server-group {
-            margin-bottom: 32px;
-        }
-        .server-group-title {
-            font-size: 0.75rem; text-transform: uppercase;
-            letter-spacing: 2px; color: rgba(255,255,255,0.3);
-            margin-bottom: 12px; padding-left: 4px;
-        }
-        .server-item {
-            display: flex; align-items: center; justify-content: space-between;
-            background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px; padding: 16px 20px;
-            margin-bottom: 10px; transition: all 0.3s;
-        }
-        .server-item:hover {
-            border-color: rgba(42,9,229,0.3);
-            box-shadow: 0 4px 20px rgba(42,9,229,0.08);
-        }
-        .server-info { display: flex; align-items: center; gap: 12px; }
-        .server-info i { font-size: 1.1rem; color: rgba(255,255,255,0.3); }
-        .server-name { font-weight: 600; font-size: 0.95rem; }
-        .server-url { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 2px; }
-        .server-status {
-            display: flex; align-items: center; gap: 6px;
-            font-size: 0.8rem; font-weight: 600;
-            padding: 6px 14px; border-radius: 50px;
-            min-width: 60px; justify-content: center;
-        }
-        .status-checking {
-            background: rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.4);
-        }
-        .status-ok {
-            background: rgba(34,197,94,0.12);
-            border: 1px solid rgba(34,197,94,0.3);
-            color: #4ade80;
-        }
-        .status-err {
-            background: rgba(239,68,68,0.12);
-            border: 1px solid rgba(239,68,68,0.3);
-            color: #f87171;
-        }
-        .status-warn {
-            background: rgba(251,191,36,0.12);
-            border: 1px solid rgba(251,191,36,0.3);
-            color: #fbbf24;
-        }
-        .status-timeout {
-            background: rgba(251,191,36,0.12);
-            border: 1px solid rgba(251,191,36,0.3);
-            color: #fbbf24;
-        }
-
-        .refresh-bar {
-            text-align: center; margin-top: 32px;
-        }
-        .refresh-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(42,9,229,0.15);
-            border: 1px solid rgba(42,9,229,0.3);
-            color: #a78bfa;
-            padding: 10px 24px; border-radius: 50px;
-            font-size: 0.9rem; font-weight: 600; cursor: pointer;
-            transition: all 0.3s; text-decoration: none;
-        }
-        .refresh-btn:hover {
-            background: rgba(42,9,229,0.25);
-            transform: translateY(-2px);
-        }
-
-        footer {
-            text-align: center; padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.3); font-size: 0.85rem;
-        }
-        footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
-        footer a:hover { color: #a78bfa; }
-
-        @media (max-width: 768px) {
-            .page-title { font-size: 1.4rem; }
-            .server-item { flex-direction: column; align-items: flex-start; gap: 12px; }
-            .server-status { align-self: flex-start; }
-            .nav-links { display: none; }
-        }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://mrnico98onlinetg.altervista.org; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>CineSearch — Stato Server</title>
+<meta name="description" content="Stato dei server CineSearch, aggiornato automaticamente.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#0a0a0f;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--soft:rgba(255,255,255,.45)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#fff;line-height:1.6;min-height:100vh;background-image:radial-gradient(ellipse at 15% 40%,rgba(42,9,229,.10),transparent 50%),radial-gradient(ellipse at 85% 15%,rgba(229,9,20,.07),transparent 50%)}a{color:inherit}:focus-visible{outline:2px solid #a78bfa;outline-offset:3px;border-radius:8px}.wrap{max-width:760px;margin:0 auto;padding:0 24px}.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:8px 14px;border-radius:8px}header{border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;text-decoration:none;background:linear-gradient(135deg,#2a09e5,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.logo i{color:#7c3aed;-webkit-text-fill-color:#7c3aed}.back{color:rgba(255,255,255,.7);text-decoration:none;font-size:.9rem;font-weight:500}.back:hover{color:#fff}.head-right{display:flex;align-items:center;gap:14px}.lang{position:relative;display:inline-flex;width:92px;height:38px;padding:3px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;flex-shrink:0;font-family:inherit}.lang .knob{position:absolute;top:3px;left:3px;width:44px;height:30px;border-radius:999px;background:linear-gradient(135deg,#2a09e5,#7c3aed);transition:transform .35s}.lang[data-lang=en] .knob{transform:translateX(42px)}.lang .opt{position:relative;z-index:1;flex:1;text-align:center;line-height:30px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5)}.lang[data-lang=it] .opt.it,.lang[data-lang=en] .opt.en{color:#fff}@media(max-width:430px){.back span{display:none}}
+@media(max-width:390px){.bar .back{font-size:.78rem}.head-right{gap:8px}.logo{font-size:1.1rem}}
+.intro{text-align:center;padding:56px 0 28px}h1{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,#fff,#a78bfa 55%,#2a09e5);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--soft);font-size:.9rem}.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.5)}.dot{width:8px;height:8px;border-radius:50%;background:#4ade80}.stale .dot{background:#fbbf24}.banner{margin:20px auto 0;max-width:560px;font-size:.82rem;border-radius:12px;padding:12px 16px;text-align:center;border:1px solid var(--line);background:var(--card);color:rgba(255,255,255,.6)}.banner.warn{color:#fbbf24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08)}.banner.err{color:#f87171;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}[hidden]{display:none!important}.group{margin-bottom:30px}.group h2{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.35);margin-bottom:10px;padding-left:4px;font-weight:600}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;transition:border-color .2s}.item:hover{border-color:rgba(42,9,229,.35)}.info{display:flex;align-items:center;gap:12px;min-width:0}.info>i{font-size:1rem;color:rgba(255,255,255,.35);width:18px;text-align:center}.name{font-weight:600;font-size:.95rem}.name a{text-decoration:none}.name a:hover{color:#c4b5fd;text-decoration:underline}.meta{font-size:.74rem;color:rgba(255,255,255,.45);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid;white-space:nowrap;flex-shrink:0}.st-ok{color:#4ade80;background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3)}.st-warn,.st-timeout{color:#fbbf24;background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)}.st-err{color:#f87171;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}.st-na{color:rgba(255,255,255,.4);border-color:var(--line)}.summary{margin-top:18px;font-size:1.05rem;font-weight:700;color:rgba(255,255,255,.7)}.summary[data-level=good]{color:#4ade80}.summary[data-level=mixed]{color:#fbbf24}.summary[data-level=bad]{color:#f87171}footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:rgba(255,255,255,.4);font-size:.85rem;margin-top:40px}footer a{color:rgba(255,255,255,.6);text-decoration:none}footer a:hover{color:#a78bfa}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:560px){.item{flex-direction:column;align-items:flex-start}.pill{align-self:flex-start}}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:12px}footer nav a{color:rgba(255,255,255,.6);text-decoration:none}footer nav a:hover{color:#a78bfa}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Vai al contenuto</a><header><div class="wrap bar"><a class="logo" href="index.html"><i class="fas fa-film" aria-hidden="true"></i>CineSearch</a><div class="head-right"><a class="back" href="index.html" aria-label="Torna indietro"><i class="fas fa-arrow-left" aria-hidden="true"></i> <span id="backText">Torna indietro</span></a><button type="button" class="lang" id="lang" data-lang="it" aria-label="Cambia lingua / Change language"><span class="knob"></span><span class="opt it">IT</span><span class="opt en">EN</span></button></div></div></header>
+<main class="wrap" id="main"><section class="intro"><h1 id="h1">Stato Server</h1><p class="sub" id="sub">Controllo automatico della raggiungibilità dei server</p><p class="live stale" id="live"><span class="dot" aria-hidden="true"></span><span id="liveText">Caricamento…</span></p><p class="summary" id="summary"></p><div class="banner" id="banner" role="status" hidden></div></section><div id="groups" aria-live="polite"></div></main><footer><div class="wrap"><nav aria-label="Footer"><a href="https://github.com/CineSearch/CineSearch" target="_blank" rel="noopener noreferrer">GitHub</a><a href="server.html" aria-current="page">Server</a><a href="faq.html">FAQ</a></nav><p><a href="index.html">CineSearch</a> — <span id="foot">Progetto Freeware</span></p></div></footer>
+<script>
+(()=>{
+'use strict';
 
-    <div class="container">
-        <nav>
-            <a href="index.html" class="logo">
-                <i class="fas fa-film"></i>
-                <span>CineSearch</span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html"><i class="fas fa-arrow-left"></i> Torna indietro</a>
-            </div>
-        </nav>
+/* ===================== CONFIGURAZIONE ===================== */
+const REMOTE_BASE = 'https://mrnico98onlinetg.altervista.org/SitoProvider';
+/* Se questa pagina vive sullo stesso dominio dei JSON (es. dentro /SitoProvider
+   su AlterVista) la lettura e' in same-origin: il CORS non entra in gioco. */
+const LOCAL_FILE    = 'status.json';
+const LOCAL_FILE_EX = 'extractors.json';
+/* Se NON puoi aggiungere Access-Control-Allow-Origin su AlterVista e NON puoi
+   pubblicare i JSON sullo stesso dominio della pagina, metti qui un proxy CORS
+   tuo, es. 'https://mio-proxy.example/?url=' . Vuoto = disattivato. */
+const PROXY = '';
+const POLL_MS = 60000, STALE_MIN = 60;
+/* ========================================================== */
 
-        <section class="server-section">
-            <h1 class="page-title">Stato Server</h1>
-            <p class="page-sub">Verifica la raggiungibilit&agrave; dei server in tempo reale</p>
+const T = {
+  it: {
+    title:'CineSearch — Stato Server', desc:'Stato dei server CineSearch, aggiornato automaticamente.',
+    foot:'Progetto Freeware', back:'Torna indietro', h1:'Stato Server',
+    sub:'Controllo automatico della raggiungibilità dei server',
+    loading:'Caricamento…', waiting:'In attesa del primo controllo',
+    lastCheck:'Ultimo controllo automatico: ', allOk:'Tutti i server sono online',
+    noServers:'Nessun server da verificare', nOnline:'online', nProblem:'offline',
+    ok:'Online', warn:'Da verificare', timeout:'Timeout', err:'Offline', na:'Non verificato',
+    extractors:'Estrattori',
+    stale:'I dati non vengono aggiornati da più di {m} minuti: il controllo automatico potrebbe essere fermo.',
+    checkerFail:'Il controllo automatico non è riuscito a eseguire le verifiche.',
+    noData:'Il controllo automatico non ha ancora prodotto dati. La pagina cerca status.json e si aggiornerà da sola appena sarà disponibile.',
+    open:'Apri il sito in una nuova scheda',
+    readFail:'Impossibile leggere {f}.',
+    attempt:'{src}: {msg}',
+    eCors:'richiesta bloccata dal browser (CORS o rete)',
+    eHttp:'risposta HTTP {s}',
+    eJson:'risposta non JSON',
+    eNet:'lettura della risposta fallita',
+    eShape:'JSON valido ma senza la lista "groups"',
+    hintCors:'Il file esiste ed è raggiungibile, ma questa pagina sta su un\'origine diversa e il server non manda Access-Control-Allow-Origin. Soluzioni: pubblicare i JSON sullo stesso dominio della pagina, oppure aggiungere quell\'header sul server che li ospita.'
+  },
+  en: {
+    title:'CineSearch — Server Status', desc:'CineSearch server status, updated automatically.',
+    foot:'Freeware project', back:'Go back', h1:'Server Status',
+    sub:'Automatic check of server reachability',
+    loading:'Loading…', waiting:'Waiting for the first check',
+    lastCheck:'Last automatic check: ', allOk:'All servers are online',
+    noServers:'No servers to check', nOnline:'online', nProblem:'offline',
+    ok:'Online', warn:'Check', timeout:'Timeout', err:'Offline', na:'Not checked',
+    extractors:'Extractors',
+    stale:'The data has not been updated for more than {m} minutes: the automatic check may be stuck.',
+    checkerFail:'The automatic check could not run.',
+    noData:'The automatic check has not produced data yet. The page is looking for status.json and will refresh when it is available.',
+    open:'Open the site in a new tab',
+    readFail:'Could not read {f}.',
+    attempt:'{src}: {msg}',
+    eCors:'request blocked by the browser (CORS or network)',
+    eHttp:'HTTP {s} response',
+    eJson:'response is not JSON',
+    eNet:'reading the response failed',
+    eShape:'valid JSON but no "groups" list',
+    hintCors:'The file exists and is reachable, but this page is on a different origin and the server sends no Access-Control-Allow-Origin. Fix it by publishing the JSON on the same origin as the page, or by adding that header on the host that serves it.'
+  }
+};
 
-            <div class="server-group">
-                <div class="server-group-title">Server 1</div>
-                <div class="server-item" data-url="https://vixsrc.to/">
-                    <div class="server-info">
-                        <i class="fas fa-server"></i>
-                        <div>
-                            <div class="server-name">Server Principale</div>
-                            <div class="server-url">vixsrc.to</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
-            </div>
+let lang='it'; try{lang=localStorage.getItem('cs_lang')==='en'?'en':'it'}catch(_){}
+const $=s=>document.querySelector(s);
+const t=k=>(T[lang]&&T[lang][k])||T.it[k]||'';
+const fmtTime=iso=>{const d=new Date(iso);return Number.isNaN(d.getTime())?'—':d.toLocaleString(lang==='en'?'en-GB':'it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
 
-            <div class="server-group">
-                <div class="server-group-title">Server 2 &mdash; Provider</div>
+function applyLang(){
+  document.documentElement.lang=lang;
+  $('.skip').textContent=lang==='en'?'Skip to content':'Vai al contenuto';
+  $('#lang').dataset.lang=lang;
+  document.title=t('title');
+  const md=document.querySelector('meta[name="description"]'); if(md)md.content=t('desc');
+  $('#backText').textContent=t('back');
+  $('.back').setAttribute('aria-label',t('back'));
+  $('#h1').textContent=t('h1');
+  $('#sub').textContent=t('sub');
+  $('#foot').textContent=t('foot');
+}
+function setBanner(kind,text){const b=$('#banner');b.hidden=!text;b.className='banner'+(kind?' '+kind:'');b.textContent=text||''}
 
-                <div class="server-item" data-url="https://cb01uno.skin/">
-                    <div class="server-info">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <div class="server-name">CB01</div>
-                            <div class="server-url">cb01uno.skin</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
+/* ---------- lettura JSON con diagnostica ---------- */
+function candidates(file){
+  const out=[];
+  try{ out.push({id:'same-origin', url:new URL(file,location.href).href}); }catch(_){}
+  out.push({id:'altervista', url:REMOTE_BASE+'/'+file});
+  if(PROXY) out.push({id:'proxy', url:PROXY+encodeURIComponent(REMOTE_BASE+'/'+file)});
+  return out;
+}
+async function fetchJson(file, preferId){
+  const list=candidates(file);
+  if(preferId){const i=list.findIndex(c=>c.id===preferId); if(i>0)list.unshift(list.splice(i,1)[0]);}
+  const details=[];
+  for(const c of list){
+    const url=c.url+(c.url.includes('?')?'&':'?')+'t='+Date.now();
+    let res;
+    try{ res=await fetch(url,{cache:'no-store',credentials:'omit'}); }
+    catch(err){ details.push({src:c.id,kind:'cors',msg:(err&&err.message)||String(err)}); continue; }
+    if(!res.ok){ details.push({src:c.id,kind:'http',msg:String(res.status)}); continue; }
+    let text;
+    try{ text=await res.text(); }
+    catch(err){ details.push({src:c.id,kind:'net',msg:(err&&err.message)||''}); continue; }
+    let data;
+    try{ data=JSON.parse(text.replace(/^\uFEFF/,'')); }
+    catch(_){ details.push({src:c.id,kind:'json',msg:(res.headers.get('content-type')||'')+' | '+text.slice(0,60).replace(/\s+/g,' ')}); continue; }
+    return {data,src:c.id};
+  }
+  const err=new Error('unreadable'); err.details=details; throw err;
+}
+function reason(d){
+  if(d.kind==='cors')return t('eCors');
+  if(d.kind==='http')return t('eHttp').replace('{s}',d.msg);
+  if(d.kind==='json')return t('eJson');
+  return d.msg||t('eNet');
+}
+function describe(err,file){
+  const list=(err&&err.details)||[];
+  const parts=list.map(d=>t('attempt').replace('{src}',d.src).replace('{msg}',reason(d)));
+  let msg=t('readFail').replace('{f}',file)+(parts.length?' '+parts.join(' · '):'');
+  if(list.some(d=>d.kind==='cors')) msg+=' — '+t('hintCors');
+  return msg;
+}
 
-                <div class="server-item" data-url="https://altadefinizione-01.forum/">
-                    <div class="server-info">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <div class="server-name">Altadefinizione01</div>
-                            <div class="server-url">altadefinizione-01.forum</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
+/* ---------- rendering ---------- */
+const STYLE={ok:['st-ok','fa-check-circle'],err:['st-err','fa-times-circle'],na:['st-na','fa-question-circle']};
+function itemStatus(item){
+  if(item.status==='na')return 'na';
+  if(typeof item.http==='number')return ((item.http>=200&&item.http<300)||item.http===403)&&item.status!=='err'&&item.status!=='timeout'?'ok':'err';
+  return item.status==='ok'?'ok':'err';
+}
+function makeItem(item){
+  const status=itemStatus(item),[cls,icon]=STYLE[status];
+  const row=document.createElement('div'); row.className='item';
+  const info=document.createElement('div'); info.className='info';
+  const i=document.createElement('i'); i.className='fas fa-server'; i.setAttribute('aria-hidden','true');
+  const txt=document.createElement('div'); txt.style.minWidth='0';
+  const name=document.createElement('div'); name.className='name';
+  let url=null; try{const u=new URL(item.url); if(u.protocol==='https:'||u.protocol==='http:')url=u}catch(_){}
+  if(url){
+    const a=document.createElement('a');
+    a.href=url.href; a.target='_blank'; a.rel='noopener noreferrer';
+    a.title=t('open'); a.textContent=String(item.name||'');
+    name.appendChild(a);
+  } else name.textContent=String(item.name||'');
+  txt.appendChild(name);
+  const details=[];
+  if(url)details.push(url.host);
+  if(status==='ok'&&item.ms)details.push(item.ms+' ms');
+  if(details.length){const meta=document.createElement('div'); meta.className='meta'; meta.textContent=details.join(' · '); txt.appendChild(meta)}
+  info.append(i,txt);
+  const pill=document.createElement('span'); pill.className='pill '+cls;
+  const pi=document.createElement('i'); pi.className='fas '+icon; pi.setAttribute('aria-hidden','true');
+  pill.append(pi,document.createTextNode(' '+t(status)));
+  row.append(info,pill);
+  return row;
+}
+function render(data){
+  const root=$('#groups'); root.replaceChildren();
+  for(const g of data.groups||[]){
+    const s=document.createElement('section'); s.className='group';
+    const h=document.createElement('h2');
+    h.textContent=lang==='en'&&g.title_en?g.title_en:g.title;
+    s.appendChild(h);
+    for(const item of g.items||[])s.appendChild(makeItem(item));
+    root.appendChild(s);
+  }
+  const items=(data.groups||[]).flatMap(g=>g.items||[]).filter(i=>itemStatus(i)!=='na');
+  const ok=items.filter(i=>itemStatus(i)==='ok').length;
+  const sum=$('#summary');
+  if(!items.length){sum.textContent=t('noServers');sum.dataset.level=''}
+  else if(ok===items.length){sum.textContent=t('allOk')+' ('+ok+'/'+items.length+')';sum.dataset.level='good'}
+  else{sum.textContent=ok+' '+t('nOnline')+' · '+(items.length-ok)+' '+t('nProblem');sum.dataset.level=ok?'mixed':'bad'}
+}
 
-                <div class="server-item" data-url="https://www.eurostream.cfd/">
-                    <div class="server-info">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <div class="server-name">Eurostreaming</div>
-                            <div class="server-url">eurostream.cfd</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
-            </div>
-
-            <div class="server-group">
-                <div class="server-group-title">Lista Estrattori</div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">Eurostreaming Mixdrop</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">Eurostreaming Maxstream</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">Turbovid</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">DeltaBit</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">VixSrc</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">VixCloud</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">VidxGo</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">MaxStream</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-
-                <div class="server-item">
-                    <div class="server-info">
-                        <i class="fas fa-video"></i>
-                        <div>
-                            <div class="server-name">Loadm</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-ok"><i class="fas fa-check-circle"></i> OK</span>
-                </div>
-            </div>
-
-            <div class="server-group">
-                <div class="server-group-title">ANIME</div>
-
-                <div class="server-item" data-url="https://vixcloud.cc/">
-                    <div class="server-info">
-                        <i class="fas fa-server"></i>
-                        <div>
-                            <div class="server-name">Vixcloud.to</div>
-                            <div class="server-url">vixcloud.cc</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
-
-                <div class="server-item" data-url="https://www.animeunity.so/">
-                    <div class="server-info">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <div class="server-name">AnimeUnity</div>
-                            <div class="server-url">animeunity.so</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
-
-                <div class="server-item" data-url="https://www.animeworld.ac/">
-                    <div class="server-info">
-                        <i class="fas fa-globe"></i>
-                        <div>
-                            <div class="server-name">AnimeWorld</div>
-                            <div class="server-url">animeworld.ac</div>
-                        </div>
-                    </div>
-                    <span class="server-status status-checking"><i class="fas fa-spinner fa-spin"></i> Verifica...</span>
-                </div>
-            </div>
-
-            <div class="refresh-bar">
-                <button class="refresh-btn" onclick="checkAllServers()"><i class="fas fa-sync-alt"></i> Aggiorna</button>
-            </div>
-        </section>
-    </div>
-
-    <footer>
-        <div class="container">
-            <p><a href="index.html">CineSearch</a> &mdash; Progetto Freeware</p>
-        </div>
-    </footer>
-
-    <script>
-    async function checkServer(item) {
-        const url = item.dataset.url;
-        const statusEl = item.querySelector('.server-status');
-        
-        // Se ha force-status, salta la verifica
-        if (item.dataset.forceStatus) {
-            return;
-        }
-        
-        statusEl.className = 'server-status status-checking';
-        statusEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifica...';
-
-        try {
-            // Usa fetch in modalità no-cors
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 8000);
-            
-            const response = await fetch(url, {
-                method: 'HEAD',
-                mode: 'no-cors',
-                signal: controller.signal,
-                cache: 'no-store'
-            });
-            
-            clearTimeout(timeoutId);
-            
-            // In modalità no-cors, la risposta è opaca
-            // Se la richiesta arriva a destinazione, consideriamo il server raggiungibile
-            statusEl.className = 'server-status status-ok';
-            statusEl.innerHTML = '<i class="fas fa-check-circle"></i> OK';
-            
-        } catch (error) {
-            // Se c'è un errore, probabilmente il server non è raggiungibile
-            if (error.name === 'AbortError') {
-                statusEl.className = 'server-status status-timeout';
-                statusEl.innerHTML = '<i class="fas fa-clock"></i> TIMEOUT';
-            } else {
-                // ERR_NAME_NOT_RESOLVED, connessione rifiutata, ecc.
-                statusEl.className = 'server-status status-err';
-                statusEl.innerHTML = '<i class="fas fa-times-circle"></i> ERRORE';
-            }
-        }
+/* ---------- caricamento ---------- */
+let lastData=null, lastSrc=null, sequence=0;
+async function load(){
+  const seq=++sequence;
+  try{
+    const got=await fetchJson(LOCAL_FILE,lastSrc);
+    const data=got.data;
+    if(!data||!Array.isArray(data.groups)){
+      const e=new Error('shape'); e.details=[{src:got.src,kind:'shape'}]; throw e;
     }
+    lastSrc=got.src;
 
-    function checkAllServers() {
-        document.querySelectorAll('.server-item[data-url]').forEach(item => {
-            checkServer(item);
-        });
-    }
+    let exFailed=null;
+    try{
+      const ex=await fetchJson(LOCAL_FILE_EX,lastSrc);
+      const items=ex.data&&Array.isArray(ex.data.items)?ex.data.items:null;
+      if(items){
+        const mapped=items.map(it=>({name:it.name,status:(it.status==='on'||it.status==='ok')?'ok':(it.status==='off'||it.status==='err')?'err':'na'}));
+        data.groups=data.groups.filter(g=>!['estrattori','extractors'].includes(String(g.title||'').toLowerCase()));
+        data.groups.push({title:'Estrattori',title_en:'Extractors',items:mapped});
+      } else exFailed=null;
+    }catch(err){ exFailed=err; console.warn('CineSearch: extractors.json non disponibile',err); }
 
-    // Avvia la verifica al caricamento della pagina
-    checkAllServers();
-    </script>
-</body>
-</html>
+    if(seq!==sequence)return;
+    lastData=data;
+    render(data);
+
+    const time=new Date(data.generated_at).getTime();
+    const stale=!Number.isFinite(time)||(Date.now()-time)/60000>STALE_MIN;
+    const broken=!!(data.checker&&data.checker.ok===false);
+    $('#live').classList.toggle('stale',stale||broken);
+    $('#liveText').textContent=t('lastCheck')+fmtTime(data.generated_at);
+    setBanner(broken?'err':stale?'warn':'',
+      broken?(t(data.checker.code)||data.checker.error||t('checkerFail'))
+            :stale?t('stale').replace('{m}',STALE_MIN):'');
+  }catch(err){
+    if(seq!==sequence)return;
+    console.warn('CineSearch: stato server non disponibile',err,(err&&err.details)||'');
+    $('#live').classList.add('stale');
+    const msg=describe(err,LOCAL_FILE);
+    if(!lastData){
+      $('#liveText').textContent=t('waiting');
+      $('#groups').replaceChildren();
+      $('#summary').textContent='';
+      setBanner('err',msg);
+    } else setBanner('warn',msg);
+  }
+}
+
+$('#lang').addEventListener('click',()=>{
+  lang=lang==='it'?'en':'it';
+  try{localStorage.setItem('cs_lang',lang)}catch(_){}
+  applyLang(); if(lastData)render(lastData); load();
+});
+applyLang();
+$('#liveText').textContent=t('loading');
+load();
+setInterval(()=>{if(!document.hidden)load()},POLL_MS);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+})();
+</script></body></html>
