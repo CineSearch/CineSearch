@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "name": "Eurostreaming Mixdrop", "status": "on" },
+    { "name": "MaxStream", "status": "on" },
+    { "name": "Turbovid", "status": "on" },
+    { "name": "DeltaBit", "status": "on" },
+    { "name": "VixSrc", "status": "on" },
+    { "name": "VixCloud", "status": "on" },
+    { "name": "VidxGo", "status": "on" },
+    { "name": "Loadm", "status": "on" }
+  ]
+}
