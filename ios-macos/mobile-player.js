@@ -6,6 +6,8 @@ let currentEmbedUrl = null;
 let mobilePlayerRequestId = 0;
 let mobileEpisodeRequestId = 0;
 let mobilePlayerControlsBound = false;
+// Sezione da cui è stato aperto il player: chiudendolo si torna lì (es. risultati di ricerca)
+let mobilePlayerReturnSection = 'home';
 
 function initMobilePlayerControls() {
     if (mobilePlayerControlsBound) return;
@@ -77,6 +79,10 @@ async function openMobilePlayer(item) {
     }
 
     currentMobileItem = item;
+    if (typeof currentMobileSection !== 'undefined' && currentMobileSection &&
+        currentMobileSection !== 'player') {
+        mobilePlayerReturnSection = currentMobileSection;
+    }
     showMobileSection('mobile-player');
     restorePlayerScroll(item);
 
@@ -292,7 +298,7 @@ async function loadSeasonEpisodesMobile(tmdbId, seasonNumber, playerRequestId = 
             if (!released) episodeItem.classList.add('is-upcoming');
 
             const row = document.createElement('div');
-            row.className = 'episode-row';
+            row.className = released ? 'episode-row' : 'episode-row has-upcoming';
             const info = document.createElement('div');
             info.className = 'episode-info';
             const heading = document.createElement('strong');
@@ -384,7 +390,12 @@ function closePlayerMobile() {
     currentEmbedUrl = null;
     syncMobilePlayerLinks(null);
 
-    showHomeMobile();
+    // Torna alla sezione di partenza: se la serie veniva dai risultati di ricerca,
+    // i risultati restano lì invece di sparire nella home.
+    const backSection = 'mobile-' + (mobilePlayerReturnSection || 'home');
+    if (document.getElementById(backSection)) showMobileSection(backSection);
+    else showHomeMobile();
+    mobilePlayerReturnSection = 'home';
     updateMobileFavCount();
 }
 

@@ -5,9 +5,54 @@ function initMobileUI() {
     initMobileHamburgerMenu();
     initMobileSearch();
     initMobileBottomNav();
+    initMobileHeaderHeight();
+    initHolidayEffectsToggle();
     if (typeof initMobilePlayerControls === 'function') initMobilePlayerControls();
     updateMobileFavCount();
 }
+// L'intestazione cambia altezza (due righe su telefono, una su PC): il contenuto
+// sotto si sposta della misura reale, non di un valore fisso.
+function syncMobileHeaderHeight() {
+    const header = document.getElementById('mobile-header');
+    if (!header) return;
+    const height = Math.round(header.getBoundingClientRect().height);
+    if (height > 0) document.documentElement.style.setProperty('--cs-header-h', height + 'px');
+}
+function initMobileHeaderHeight() {
+    syncMobileHeaderHeight();
+    window.addEventListener('resize', syncMobileHeaderHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncMobileHeaderHeight, 150));
+    const header = document.getElementById('mobile-header');
+    if (header && typeof ResizeObserver === 'function') new ResizeObserver(syncMobileHeaderHeight).observe(header);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMobileHeaderHeight).catch(() => {});
+}
+// Effetti delle feste: interruttore nel menu, scelta ricordata nel browser
+const HOLIDAY_EFFECTS_KEY = 'cinesearch:holidayEffects';
+function holidayEffectsEnabled() {
+    try { return localStorage.getItem(HOLIDAY_EFFECTS_KEY) !== 'off'; } catch (e) { return true; }
+}
+function applyHolidayEffects(enabled) {
+    document.documentElement.classList.toggle('holiday-effects-off', !enabled);
+    const toggle = document.getElementById('holiday-effects-toggle');
+    if (toggle) toggle.checked = enabled;
+    // La preferenza va salvata prima: applyHolidayTheme la rilegge per decidere se applicare i colori.
+    try { localStorage.setItem(HOLIDAY_EFFECTS_KEY, enabled ? 'on' : 'off'); } catch (e) { /* storage non disponibile */ }
+    // Spegnendo le feste torna anche il tema normale (viola), riaccendendo torna quello della festività.
+    if (enabled) {
+        if (typeof applyHolidayTheme === 'function' && window.currentHolidayTheme) applyHolidayTheme(window.currentHolidayTheme);
+    } else if (typeof clearHolidayTheme === 'function') {
+        clearHolidayTheme();
+    }
+}
+function initHolidayEffectsToggle() {
+    const toggle = document.getElementById('holiday-effects-toggle');
+    if (!toggle) return;
+    const enabled = holidayEffectsEnabled();
+    toggle.checked = enabled;
+    document.documentElement.classList.toggle('holiday-effects-off', !enabled);
+    toggle.addEventListener('change', () => applyHolidayEffects(toggle.checked));
+}
+
 function initMobileHamburgerMenu() {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const sidebar = document.getElementById('mobile-sidebar');
@@ -30,8 +75,22 @@ function initMobileHamburgerMenu() {
 function initMobileSearch() {
     const input = document.getElementById('mobile-search');
     if (!input) return;
-    input.addEventListener('input', debounce(handleMobileSearch, 500));
-    input.addEventListener('keypress', e => { if (e.key === 'Enter') performMobileSearch(e.target.value); });
+    const run = () => {
+        const value = String(input.value || '').trim();
+        if (value.length >= 2) performMobileSearch(value);
+    };
+    // Ricerca mentre si scrive: 300 ms dopo l'ultimo tasto, senza aspettare Invio.
+    // handleMobileSearch azzera anche la ricerca quando si cancella il testo.
+    const liveSearch = debounce(() => {
+        if (typeof handleMobileSearch === 'function') handleMobileSearch({ target: input });
+        else run();
+    }, 300);
+    input.addEventListener('input', liveSearch);
+    input.addEventListener('compositionend', liveSearch);
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); run(); }
+    });
+    input.addEventListener('search', run);
 }
 function initMobileBottomNav() {
     document.querySelectorAll('.bottom-nav-item').forEach(item => item.addEventListener('click', e => {

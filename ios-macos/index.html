@@ -10,7 +10,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
     
-    <link rel="stylesheet" href="styleCell.css?v=20261202a1">
+    <link rel="stylesheet" href="styleCell.css?v=20261207c">
+    <script>
+        // Tema ed effetti delle feste: la scelta salvata nel menu vale già al primo disegno
+        try {
+            if (localStorage.getItem('cinesearch:holidayEffects') === 'off') {
+                document.documentElement.classList.add('holiday-effects-off');
+            }
+        } catch (e) { /* localStorage non disponibile */ }
+    </script>
 </head>
 <body>
     <!-- Header Mobile -->
@@ -20,6 +28,10 @@
             <span>CineSearch</span>
         </div>
         
+        <div class="header-search">
+            <input type="search" id="mobile-search" enterkeyhint="search" placeholder="🔍 Cerca film, serie TV..." aria-label="Cerca film e serie TV" />
+        </div>
+
         <div class="mobile-header-actions">
         <!-- Menu hamburger -->
         <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Apri menu" aria-controls="mobile-sidebar" aria-expanded="false">
@@ -47,9 +59,6 @@
             </div>
             
             <div class="sidebar-content">
-                <div class="mobile-search-container">
-                    <input type="text" id="mobile-search" placeholder="🔍 Cerca film, serie TV..." />
-                </div>
                 
                 
                 <nav class="mobile-nav">
@@ -71,13 +80,24 @@
                     </a>
                 </nav>
                 
+                <div class="sidebar-settings">
+                    <label class="switch-row" for="holiday-effects-toggle">
+                        <span class="switch-text">
+                            <i class="fas fa-snowflake" aria-hidden="true"></i>
+                            Tema ed effetti delle feste
+                        </span>
+                        <input type="checkbox" id="holiday-effects-toggle" class="switch-input" role="switch" checked>
+                        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                    </label>
+                </div>
+
                 <div class="mobile-user-info">
                     <div class="user-avatar">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="user-details">
                         <span class="user-name">Ospite</span>
-                        <span class="user-status">Versione Mobile</span>
+                        <span class="user-status">Profilo ospite</span>
                     </div>
                 </div>
             </div>
@@ -374,16 +394,16 @@
     </nav>
     
     <footer class="mobile-footer">
-        <p>CineSearch v7.4</p>
+        <p>CineSearch v7.4.1 &middot; 07/12/2026</p>
         <p>© 2026 Copyright CineSearch</p>
     </footer>
     
-<script src="mobile-ui.js?v=20261202a1"></script>
-<script src="mobile-card.js?v=20261202a1"></script>
-<script src="mobile-api.js?v=20261202a1"></script>
-<script src="mobile-storage.js?v=20261202a1"></script>
-<script src="mobile-content.js?v=20261202a1"></script>
-<script src="mobile-player.js?v=20261202a1"></script>
-<script src="mobile-main.js?v=20261202a1"></script>
+<script src="mobile-ui.js?v=20261207c"></script>
+<script src="mobile-card.js?v=20261207c"></script>
+<script src="mobile-api.js?v=20261207c"></script>
+<script src="mobile-storage.js?v=20261207c"></script>
+<script src="mobile-content.js?v=20261207c"></script>
+<script src="mobile-player.js?v=20261207c"></script>
+<script src="mobile-main.js?v=20261207c"></script>
 </body>
 </html>

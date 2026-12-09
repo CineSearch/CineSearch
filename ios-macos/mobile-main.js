@@ -107,8 +107,24 @@ async function loadHolidayMobile() {
 }
 
 // Adatta i colori dell'app alla festività: senza tema restano i valori predefiniti del CSS.
+const HOLIDAY_THEME_PROPS = ['--cs-violet', '--cs-violet-light', '--cs-violet-soft',
+    '--hol-hero-a', '--hol-hero-b', '--hol-btn-a', '--hol-btn-b',
+    '--cs-main-rgb', '--cs-violet-rgb'];
+
+// Toglie il tema della festività: tornano i colori normali definiti in :root.
+function clearHolidayTheme() {
+    const root = document.documentElement.style;
+    HOLIDAY_THEME_PROPS.forEach(prop => root.removeProperty(prop));
+}
+
 function applyHolidayTheme(theme) {
     if (!theme) return;
+    window.currentHolidayTheme = theme;
+    // Se nel menu sono disattivati gli effetti delle feste, resta il tema normale.
+    if (typeof holidayEffectsEnabled === 'function' && !holidayEffectsEnabled()) {
+        clearHolidayTheme();
+        return;
+    }
     const root = document.documentElement.style;
     root.setProperty('--cs-violet', theme.main);
     root.setProperty('--cs-violet-light', theme.light);

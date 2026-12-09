@@ -19,14 +19,14 @@
 }
 html {
   min-height:100%;
-  background:var(--cs-bg)
+  background:radial-gradient(ellipse at 50% -18%,rgba(var(--cs-main-rgb),.22),transparent 54%),var(--cs-bg)
 }
 body {
   min-height:100vh;
   margin:0;
   overflow-x:hidden;
   padding:0 0 calc(82px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(ellipse at 50% -18%,rgba(var(--cs-main-rgb),.22),transparent 54%),var(--cs-bg);
+  background:transparent;
   color:var(--cs-text);
   font-size:16px;
   line-height:1.5;
@@ -119,7 +119,9 @@ button:disabled {
   width:min(86vw,340px);
   height:100vh;
   height:100dvh;
-  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
   padding:max(20px,env(safe-area-inset-top,0px)) 18px max(22px,env(safe-area-inset-bottom,0px));
   border-right:1px solid var(--cs-line);
   background:rgba(18,17,26,.98);
@@ -130,6 +132,7 @@ button:disabled {
   left:0
 }
 .sidebar-header {
+  flex-shrink:0;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -1106,7 +1109,8 @@ button:disabled {
 .sidebar-content {
   display:flex;
   flex-direction:column;
-  min-height:100%
+  flex:1 1 auto;
+  min-height:0
 }
 .mobile-user-info {
   margin-top:auto
@@ -1643,8 +1647,8 @@ html,body {
 }
 .holiday-particles {
   position:fixed;
+  z-index:0;
   inset:0;
-  z-index:900;
   overflow:hidden;
   pointer-events:none
 }
@@ -1771,4 +1775,382 @@ html,body {
 }
 .episode-upcoming.is-undated .episode-upcoming-date {
   color:var(--cs-faint)
+}
+
+/* Fix: lista puntate non deve allargarsi oltre lo schermo (testi nowrap) */
+.episodes-list-mobile {
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  max-width:100%
+}
+.mobile-episode-item {
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box
+}
+.mobile-episode-item .episode-row {
+  min-width:0
+}
+
+
+/* ===== v5.9.34 — intestazione, ricerca, layout PC e testo delle serie ===== */
+
+/* 1. Nessun contenuto più largo dello schermo: niente scorrimento orizzontale */
+/* Il taglio orizzontale resta solo su <body>: su <html> blocca la rotella del mouse
+   (il viewport non scorrerebbe più in verticale). */
+body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
+img,video,iframe,svg,canvas{max-width:100%}
+#mobile-player{overflow-x:clip;max-width:100vw}
+
+/* 2. Intestazione: su telefono logo e pulsanti in alto, ricerca a tutta larghezza sotto */
+#mobile-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"brand actions" "search search";
+  align-items:center;
+  gap:10px;
+  height:auto;
+  flex-wrap:nowrap;
+  row-gap:10px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))
+}
+#mobile-header .mobile-logo{grid-area:brand;order:0;min-width:0}
+#mobile-header .mobile-logo span{
+  overflow:hidden;
+  font-size:clamp(1.05rem,4.6vw,1.32rem);
+  white-space:nowrap;
+  text-overflow:ellipsis
+}
+#mobile-header .mobile-header-actions{grid-area:actions;order:0;display:flex;flex:0 0 auto;gap:8px;margin:0}
+.header-search{grid-area:search;order:0;flex:none;width:100%;min-width:0;margin:0}
+.header-search input{
+  width:100%;
+  height:46px;
+  min-height:46px;
+  padding:10px 14px;
+  border:1px solid var(--cs-line);
+  border-radius:14px;
+  background:#0e0d14;
+  color:var(--cs-text)
+}
+.header-search input::placeholder{color:var(--cs-faint)}
+
+/* L'altezza reale dell'intestazione arriva da mobile-ui.js (variabile --cs-header-h) */
+#mobile-main{margin-top:var(--cs-header-h,128px)}
+
+/* 3. Player: testo che si adatta, nessun elemento oltre il bordo */
+#mobile-player{
+  --pp:clamp(14px,4vw,20px);
+  padding:0 var(--pp) calc(28px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+  width:100%
+}
+#mobile-player>*{box-sizing:border-box;max-width:100%;min-width:0}
+.mobile-player-header{
+  width:auto;
+  min-width:0;
+  margin:0 calc(-1 * var(--pp));
+  padding:env(safe-area-inset-top,0px) var(--pp) 0
+}
+#mobile-player-title{
+  flex:1 1 auto;
+  min-width:0;
+  padding-block:8px;
+  overflow:hidden;
+  font-size:clamp(1rem,4.3vw,1.28rem);
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  text-overflow:unset
+}
+#mobile-player .mobile-player-info,
+#mobile-player .mobile-player-info>*,
+#mobile-player .mobile-episode-selector,
+#mobile-player .season-selector-mobile,
+#mobile-player .episodes-list-mobile{min-width:0;max-width:100%}
+#mobile-player .mobile-player-info>*{overflow-wrap:anywhere}
+#mobile-player .mobile-episode-selector{width:100%;box-sizing:border-box;overflow:hidden}
+
+/* Stagioni: vanno a capo invece di uscire dallo schermo */
+.season-pills{
+  flex-wrap:wrap;
+  overflow:visible;
+  max-width:100%;
+  padding:2px 0 10px
+}
+.season-pill{flex:0 0 auto;max-width:100%}
+@media (max-width:420px){
+  .season-pill{padding:6px 11px;font-size:.82rem}
+}
+
+/* Puntate: una colonna, testi che vanno a capo */
+.episodes-list-mobile{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  max-height:none;
+  overflow:visible;
+  padding:0
+}
+.mobile-episode-item{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  overflow:hidden
+}
+.mobile-episode-item .episode-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-width:0
+}
+.mobile-episode-item .episode-info{flex:1 1 auto;min-width:0;overflow:hidden}
+.mobile-episode-item .episode-info>*{max-width:100%;overflow-wrap:anywhere}
+.mobile-episode-item .episode-name{
+  display:-webkit-box;
+  overflow:hidden;
+  white-space:normal;
+  text-overflow:unset;
+  overflow-wrap:anywhere;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical
+}
+.mobile-episode-item .episode-overview{
+  display:-webkit-box;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical
+}
+.mobile-episode-item .episode-row>.mobile-control-btn{flex:0 0 auto}
+.mobile-episode-item .episode-row>.episode-upcoming{flex:0 1 auto;min-width:0;max-width:58%;white-space:nowrap}
+.episode-upcoming-text,.episode-upcoming-date{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* Su schermi stretti il badge della puntata futura va a capo sotto il testo */
+@media (max-width:420px){
+  .mobile-episode-item .episode-row.has-upcoming{flex-wrap:wrap}
+  .mobile-episode-item .episode-row.has-upcoming>.episode-upcoming{flex:1 1 100%;justify-content:flex-start;max-width:100%;margin-top:8px}
+}
+
+/* 4. Tablet (640–1023px): intestazione a una riga, ricerca accanto al logo */
+@media (min-width:640px) and (max-width:1023px){
+  #mobile-header{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand search actions";
+    gap:12px;
+    height:72px;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:0
+  }
+  .header-search{width:100%;max-width:520px}
+  #mobile-main{margin-top:calc(72px + env(safe-area-inset-top,0px))}
+  .episodes-list-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+
+/* 5. PC (>=1024px): menu laterale fisso, ricerca in linea con il contenuto */
+@media (min-width:1024px){
+  #mobile-header{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"search actions";
+    gap:24px;
+    height:76px;
+    padding:0 clamp(20px,3vw,40px) 0 calc(260px + clamp(20px,3vw,40px))
+  }
+  #mobile-header .mobile-logo{display:none}
+  .header-search{justify-self:start;width:min(640px,100%)}
+  .header-search input{height:44px;min-height:44px}
+  #mobile-main{
+    margin:76px 0 0 260px;
+    width:calc(100% - 260px);
+    max-width:1560px;
+    padding:26px clamp(20px,3vw,40px) 56px
+  }
+
+  .mobile-menu-btn,.close-sidebar,.mobile-bottom-nav,.sidebar-backdrop{display:none!important}
+  #mobile-sidebar{
+    left:0!important;
+    width:260px;
+    padding:22px 16px 20px;
+    border-right:1px solid var(--cs-line);
+    background:#100f17;
+    box-shadow:none;
+    transition:none;
+    z-index:1001
+  }
+  .sidebar-header{margin-bottom:18px;padding-bottom:14px}
+  .mobile-nav{gap:4px;margin-bottom:20px}
+  .nav-item{min-height:44px;padding:9px 12px;border-radius:11px;background:transparent;font-size:.94rem}
+  .nav-item:hover{background:rgba(255,255,255,.05)}
+  .nav-item.active{border-color:rgba(var(--cs-violet-rgb),.22);background:var(--cs-violet-soft)}
+  .mobile-user-info{padding:11px 12px;border-radius:12px}
+
+  /* Home su PC: hero più basso e allineato a sinistra, scorciatoie compatte */
+  .mobile-hero{margin-bottom:24px;padding:clamp(24px,3vw,40px) clamp(22px,3vw,40px);text-align:left}
+  .mobile-hero h1{font-size:clamp(1.7rem,2.6vw,2.4rem)}
+  .mobile-quick-nav{max-width:none;gap:12px;margin-bottom:32px}
+  .mobile-nav-btn{
+    min-height:78px;
+    flex-direction:column;
+    justify-content:center;
+    gap:8px;
+    padding:12px 8px
+  }
+  .mobile-nav-btn i{font-size:1.15rem}
+  .mobile-nav-btn span{font-size:.95rem}
+  .mobile-section-title{margin:30px 0 14px}
+  .mobile-section-title h2{font-size:1.32rem}
+  /* Categorie e filtri su PC: tessere compatte, non quadrati enormi */
+  .mobile-categories-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .mobile-category-card{
+    aspect-ratio:auto;
+    min-height:104px;
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:14px;
+    padding:16px 18px;
+    text-align:left
+  }
+  .mobile-category-icon{margin:0;font-size:1.45rem}
+  .mobile-category-name{font-size:.98rem;font-weight:600}
+  .mobile-filter-toggle{width:auto;max-width:280px}
+  .mobile-grid{grid-template-columns:repeat(auto-fill,minmax(clamp(150px,14vw,190px),1fr))}
+  /* Su PC le file diventano griglie complete: nessuna card tagliata ai bordi */
+  .mobile-carousel-container{
+    overflow:visible;
+    margin-inline:0;
+    padding:0;
+    scroll-snap-type:none
+  }
+  .mobile-carousel{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(clamp(150px,14vw,190px),1fr));
+    gap:18px;
+    width:100%
+  }
+  .mobile-carousel>.mobile-card{width:auto;scroll-snap-align:none}
+
+  /* Player su PC: colonna centrata, senza il rientro del menu laterale */
+  #mobile-player{left:0;padding:0 clamp(20px,3vw,44px) 56px}
+  #mobile-player .mobile-player-header{
+    max-width:none;
+    margin:0 calc(-1 * clamp(20px,3vw,44px));
+    padding:env(safe-area-inset-top,0px) clamp(20px,3vw,44px) 0
+  }
+  #mobile-player>*:not(.mobile-player-header){max-width:1040px;margin-inline:auto}
+  #mobile-player .mobile-video-container{margin-top:24px}
+  #mobile-player .mobile-player-info{padding:20px 0}
+  #mobile-player .episode-overview{-webkit-line-clamp:4}
+  #mobile-player .mobile-episode-item{padding:15px 16px}
+}
+
+@media (min-width:900px){
+  .episodes-list-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+
+/* Schermi molto larghi: il contenuto resta centrato accanto al menu */
+@media (min-width:1880px){
+  #mobile-main{width:1560px;max-width:1560px;margin-left:calc(260px + (100vw - 260px - 1560px) / 2)}
+}
+
+/* 6. Schermi molto stretti */
+@media (max-width:400px){
+  #mobile-header .mobile-logo span{font-size:1.02rem}
+  .mobile-preferiti{padding:8px 10px}
+  .mobile-quick-nav{gap:8px}
+  .mobile-nav-btn{min-height:76px;padding:10px 4px}
+  .mobile-nav-btn span{font-size:.8rem}
+  .mobile-section-title h2{font-size:1.05rem}
+}
+
+/* 6b. Menu: interruttore per gli effetti delle feste */
+.sidebar-settings{
+  margin:0 0 16px;
+  padding-top:14px;
+  border-top:1px solid var(--cs-line)
+}
+.switch-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:8px 12px;
+  border:1px solid transparent;
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  color:var(--cs-text);
+  font-size:.92rem;
+  cursor:pointer
+}
+.switch-row:hover{background:rgba(255,255,255,.06)}
+.switch-text{display:flex;flex:1 1 auto;align-items:center;gap:12px;min-width:0}
+.switch-text i{width:20px;color:var(--cs-violet-light);text-align:center}
+.switch-input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none
+}
+.switch-track{
+  position:relative;
+  flex:0 0 44px;
+  width:44px;
+  height:26px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  transition:background 160ms
+}
+.switch-thumb{
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  transition:transform 160ms
+}
+.switch-input:checked+.switch-track{background:linear-gradient(135deg,var(--hol-btn-a),var(--hol-btn-b))}
+.switch-input:checked+.switch-track .switch-thumb{transform:translateX(18px)}
+.switch-input:focus-visible+.switch-track{outline:3px solid var(--cs-violet-light);outline-offset:3px}
+
+/* Il contenuto sta sopra lo strato delle particelle: gli effetti restano dietro */
+#mobile-main,.mobile-footer{position:relative;z-index:1}
+
+/* Effetti disattivati dal menu: niente particelle né cappellino sul logo */
+.holiday-effects-off .holiday-particles,
+.holiday-effects-off .holiday-hat{display:none!important}
+
+/* 7. Le 4 scorciatoie (Film, Serie TV, Categorie, Preferiti) riempiono sempre
+   la larghezza disponibile, con icona e testo centrati in ogni tessera */
+.mobile-quick-nav{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  justify-content:stretch
+}
+.mobile-nav-btn{
+  width:100%;
+  max-width:none;
+  justify-content:center;
+  text-align:center
+}
+
+/* 8. Aree di tocco comode */
+@media (pointer:coarse){
+  .mobile-menu-btn,.mobile-preferiti,.close-sidebar,.season-pill,.mobile-control-btn,.mobile-back-btn,.mobile-player-close{min-width:44px;min-height:44px}
+  .nav-item{min-height:48px}
+}
+@media (min-width:1024px) and (pointer:coarse){
+  .nav-item{min-height:44px}
 }
