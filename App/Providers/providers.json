@@ -27,8 +27,8 @@
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.ws",
-      "logo": "{base}/favicon.ico",
-      "logoUrl": "https://altadefinizione-01.ws/favicon.ico"
+      "logo": "{base}/brand/altadefinizione01/favicon.png",
+      "logoUrl": "https://altadefinizione-01.ws/brand/altadefinizione01/favicon.png"
     },
     "Eurostreaming": {
       "baseUrl": "https://eurostream.buzz",
