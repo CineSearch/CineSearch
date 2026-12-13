@@ -18,16 +18,16 @@
     "CBUno": {
       "baseUrl": "https://cb01vero.lat",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01vero.lat/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01vero.homes/templates/CINEBLOG01/img/favicon.ico"
     },
     "AltadefinizioneALT": {
-      "baseUrl": "https://altadefinizionew.xyz",
+      "baseUrl": "https://altadefinizionew.forum",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizionew.xyz/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizionew.forum/favicon.ico?v=11"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.ws",
-      "logo": "{base}/brand/altadefinizione01/favicon.png",
+      "logo": "{base}/favicon.ico",
       "logoUrl": "https://altadefinizione-01.ws/brand/altadefinizione01/favicon.png"
     },
     "Eurostreaming": {
