@@ -77,8 +77,8 @@
     },
    "FrenchManga": {
       "baseUrl": "https://w16.french-manga.net",
-      "logo": "{base}/favicon_w16-french-manga.net_256_preview.png",
-      "logoUrl": "https://w16.french-manga.net/favicon_w16-french-manga.net_256_preview.png"
+      "logo": "{base}/favicon.ico",
+      "logoUrl": "https://w16.french-manga.net/favicon.ico"
     },
     "AniWorld": {
       "baseUrl": "https://aniworld.to",
