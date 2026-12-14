@@ -81,9 +81,14 @@
       "logoUrl": "https://w16.french-manga.net/favicon_w16-french-manga.net_256_preview.png"
     },
     "AniWorld": {
-      "baseUrl": "https://aniworld.to/",
+      "baseUrl": "https://aniworld.to",
       "logo": "{base}/aniworld.to_favicon-96x96.png",
       "logoUrl": "https://aniworld.to/aniworld.to_favicon-96x96.png"
+    },
+    "AniKoto": {
+      "baseUrl": "https://anikototv.bz",
+      "logo": "{base}/anikototv.bz_favicon-512x512.png",
+      "logoUrl": "https://anikototv.bz/anikototv.bz_favicon-512x512.png"
     }
   }
 }
