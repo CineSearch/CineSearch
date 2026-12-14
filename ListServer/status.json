@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-14T10:25:15+00:00",
+    "generated_at": "2026-12-14T10:30:41+00:00",
     "checker": {
         "ok": true,
         "error": null,
@@ -16,8 +16,8 @@
                     "source_url": "https://vixsrc.to/",
                     "status": "ok",
                     "http": 200,
-                    "ms": 166,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 121,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 }
@@ -33,8 +33,8 @@
                     "source_url": "https://cb01one.live",
                     "status": "ok",
                     "http": 403,
-                    "ms": 123,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 377,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -45,7 +45,7 @@
                     "status": "ok",
                     "http": 200,
                     "ms": 166,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -55,8 +55,8 @@
                     "source_url": "https://guardoseries.autos",
                     "status": "ok",
                     "http": 200,
-                    "ms": 310,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 301,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -66,8 +66,8 @@
                     "source_url": "https://cb01vero.lat",
                     "status": "ok",
                     "http": 200,
-                    "ms": 328,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 310,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -77,8 +77,8 @@
                     "source_url": "https://altadefinizionew.forum",
                     "status": "ok",
                     "http": 200,
-                    "ms": 211,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 196,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -88,8 +88,8 @@
                     "source_url": "https://altadefinizione-01.ws",
                     "status": "ok",
                     "http": 403,
-                    "ms": 123,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 176,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -99,7 +99,7 @@
                     "source_url": "https://eurostream.buzz",
                     "status": "err",
                     "http": 0,
-                    "ms": 50275,
+                    "ms": 50270,
                     "last_ok": "2026-12-14T10:15:24+00:00",
                     "note": "Error in the HTTP2 framing layer",
                     "note_code": "network"
@@ -110,8 +110,8 @@
                     "source_url": "https://guardaplay.autos",
                     "status": "ok",
                     "http": 403,
-                    "ms": 123,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 158,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -121,8 +121,8 @@
                     "source_url": "https://filmez.club",
                     "status": "ok",
                     "http": 403,
-                    "ms": 87,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 127,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -132,8 +132,8 @@
                     "source_url": "https://animeav1.com",
                     "status": "ok",
                     "http": 200,
-                    "ms": 180,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 204,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -143,8 +143,8 @@
                     "source_url": "https://www.veranime.ninja",
                     "status": "ok",
                     "http": 403,
-                    "ms": 157,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 150,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -154,8 +154,8 @@
                     "source_url": "https://french-anime.com",
                     "status": "ok",
                     "http": 403,
-                    "ms": 119,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 87,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -166,18 +166,29 @@
                     "status": "ok",
                     "http": 200,
                     "ms": 143,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
                 {
                     "name": "AniWorld",
-                    "url": "https://aniworld.to/",
-                    "source_url": "https://aniworld.to/",
+                    "url": "https://aniworld.to",
+                    "source_url": "https://aniworld.to",
                     "status": "ok",
                     "http": 200,
-                    "ms": 165,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 149,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
+                    "note": null,
+                    "note_code": null
+                },
+                {
+                    "name": "AniKoto",
+                    "url": "https://anikototv.bz",
+                    "source_url": "https://anikototv.bz",
+                    "status": "ok",
+                    "http": 200,
+                    "ms": 114,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 }
@@ -193,8 +204,8 @@
                     "source_url": "https://vixcloud.cc/",
                     "status": "ok",
                     "http": 200,
-                    "ms": 97,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 138,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -204,8 +215,8 @@
                     "source_url": "https://www.animeworld.ac",
                     "status": "ok",
                     "http": 200,
-                    "ms": 154,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 182,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -215,8 +226,8 @@
                     "source_url": "https://animeunity.cv",
                     "status": "ok",
                     "http": 200,
-                    "ms": 163,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 170,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 },
@@ -226,8 +237,8 @@
                     "source_url": "https://www.animesaturn.net",
                     "status": "ok",
                     "http": 200,
-                    "ms": 123,
-                    "last_ok": "2026-12-14T10:25:15+00:00",
+                    "ms": 124,
+                    "last_ok": "2026-12-14T10:30:41+00:00",
                     "note": null,
                     "note_code": null
                 }
