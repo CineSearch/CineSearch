@@ -59,6 +59,31 @@
       "baseUrl": "https://filmez.club",
       "logo": "{base}/wp-content/uploads/2022/11/favicon_filmez.jpg",
       "logoUrl": "https://filmez.club/wp-content/uploads/2022/11/favicon_filmez.jpg"
+    },
+    "AnimeAV1": {
+      "baseUrl": "https://animeav1.com",
+      "logo": "{base}/favicon.png",
+      "logoUrl": "https://animeav1.com/favicon.png"
+    },
+    "AnimeNinja": {
+      "baseUrl": "https://www.veranime.ninja",
+      "logo": "{base}/wp-content/uploads/2026/03/AnimeNinja.svg",
+      "logoUrl": "https://www.veranime.ninja/wp-content/uploads/2026/03/AnimeNinja.svg"
+    },
+    "FrenchAnime": {
+      "baseUrl": "https://french-anime.com",
+      "logo": "{base}/templates/franime/images/favicon3.png",
+      "logoUrl": "https://ww1.french-anime.com/templates/franime/images/favicon3.png"
+    },
+   "FrenchManga": {
+      "baseUrl": "https://w16.french-manga.net",
+      "logo": "{base}/favicon_w16-french-manga.net_256_preview.png",
+      "logoUrl": "https://w16.french-manga.net/favicon_w16-french-manga.net_256_preview.png"
+    },
+    "AniWorld": {
+      "baseUrl": "https://aniworld.to/",
+      "logo": "{base}/aniworld.to_favicon-96x96.png",
+      "logoUrl": "https://aniworld.to/aniworld.to_favicon-96x96.png"
     }
   }
 }
