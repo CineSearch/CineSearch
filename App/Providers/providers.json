@@ -83,12 +83,12 @@
     "AniWorld": {
       "baseUrl": "https://aniworld.to",
       "logo": "{base}/aniworld.to_favicon-96x96.png",
-      "logoUrl": "https://aniworld.to/aniworld.to_favicon-96x96.png"
+      "logoUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://aniworld.to&size=256"
     },
     "AniKoto": {
       "baseUrl": "https://anikototv.bz",
       "logo": "{base}/anikototv.bz_favicon-512x512.png",
-      "logoUrl": "https://anikototv.bz/anikototv.bz_favicon-512x512.png"
+      "logoUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://anikototv.bz&size=256"
     }
   }
 }
