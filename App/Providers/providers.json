@@ -18,12 +18,12 @@
     "CBUno": {
       "baseUrl": "https://cb01vero.lat",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01vero.homes/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01vero.asia/templates/CINEBLOG01/img/favicon.ico"
     },
     "AltadefinizioneALT": {
-      "baseUrl": "https://altadefinizionew.forum",
+      "baseUrl": "https://altadefinizionew.hair",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizionew.forum/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizionew.hair/favicon.ico?v=11"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.club",
@@ -68,14 +68,14 @@
     "AnimeNinja": {
       "baseUrl": "https://www.veranime.ninja",
       "logo": "{base}/wp-content/uploads/2026/03/AnimeNinja.svg",
-      "logoUrl": "https://www.veranime.ninja/wp-content/uploads/2026/03/AnimeNinja.svg"
+      "logoUrl": "https://www.veranime.ninja/favicon.ico"
     },
     "FrenchAnime": {
       "baseUrl": "https://french-anime.com",
       "logo": "{base}/templates/franime/images/favicon3.png",
       "logoUrl": "https://ww1.french-anime.com/templates/franime/images/favicon3.png"
     },
-   "FrenchManga": {
+    "FrenchManga": {
       "baseUrl": "https://w16.french-manga.net",
       "logo": "{base}/favicon.ico",
       "logoUrl": "https://w16.french-manga.net/favicon.ico"
@@ -83,12 +83,12 @@
     "AniWorld": {
       "baseUrl": "https://aniworld.to",
       "logo": "{base}/aniworld.to_favicon-96x96.png",
-      "logoUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://aniworld.to&size=256"
+      "logoUrl": "https://aniworld.to/apple-touch-icon.png"
     },
     "AniKoto": {
       "baseUrl": "https://anikototv.bz",
       "logo": "{base}/anikototv.bz_favicon-512x512.png",
-      "logoUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://anikototv.bz&size=256"
+      "logoUrl": "https://anikototv.bz/favicon.ico"
     },
     "ToonItalia": {
       "baseUrl": "https://toonitalia.xyz",
