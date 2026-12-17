@@ -15,9 +15,16 @@ async function fetchTMDB(endpoint, params = {}) {
     Object.keys(params || {}).forEach(key => {
         if (params[key] !== undefined && params[key] !== null) url.searchParams.set(key, params[key]);
     });
-    const response = await fetch(url.toString());
-    if (!response.ok) throw new Error(`TMDB API error: ${response.status}`);
-    return response.json();
+    // Timeout: su rete lenta la richiesta non resta appesa all'infinito
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+        const response = await fetch(url.toString(), { signal: controller.signal });
+        if (!response.ok) throw new Error(`TMDB API error: ${response.status}`);
+        return await response.json();
+    } finally {
+        clearTimeout(timer);
+    }
 }
 async function loadMobileHomeData() {
     try {
@@ -38,13 +45,19 @@ const categories = [
     {id:10770,name:'TV Movie',icon:'📺'}, {id:53,name:'Thriller',icon:'🔪'}, {id:10752,name:'Guerra',icon:'⚔️'}, {id:37,name:'Western',icon:'🤠'}
 ];
 async function loadCategoryMovies(genreId) {
+    const grid = document.getElementById('mobile-category-grid');
+    if (!grid) return;
+    // Il genere richiesto per ultimo vince: una risposta lenta di una categoria precedente viene ignorata
+    grid.dataset.genre = String(genreId);
     try {
         const data = await fetchTMDB('discover/movie', {sort_by:'popularity.desc', page:1, with_genres:genreId});
-        const grid = document.getElementById('mobile-category-grid');
-        if (!grid) return;
+        if (grid.dataset.genre !== String(genreId)) return;
         grid.innerHTML = '';
         const movies = (data.results || []).slice(0, ITEMS_PER_PAGE);
         movies.forEach(movie => { movie.media_type = 'movie'; grid.appendChild(createMobileCard(movie)); });
         if (!movies.length) grid.innerHTML = '<div class="empty-state"><i class="fas fa-film"></i><p>Nessun film in questa categoria</p></div>';
-    } catch (error) { console.error('Errore caricamento categoria:', error); }
+    } catch (error) {
+        console.error('Errore caricamento categoria:', error);
+        if (grid.dataset.genre === String(genreId)) setMobileGridError(grid, 'Impossibile caricare la categoria. Riprova.');
+    }
 }

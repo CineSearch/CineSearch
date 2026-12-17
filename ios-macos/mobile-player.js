@@ -246,6 +246,12 @@ async function loadTVSeasonsMobile(tmdbId, requestId = mobilePlayerRequestId, de
                 pill.classList.toggle('active', isActive);
                 pill.setAttribute('aria-selected', String(isActive));
             });
+            // Porta la stagione attiva nella vista della riga, scorrendo solo la riga (non la pagina)
+            const active = pillsBox.querySelector('.season-pill.active');
+            if (active) {
+                const target = active.offsetLeft - (pillsBox.clientWidth - active.offsetWidth) / 2;
+                pillsBox.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+            }
         };
 
         seasonSelect.onchange = function () {

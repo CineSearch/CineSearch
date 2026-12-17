@@ -2,13 +2,180 @@
 let currentMobileSection = 'home';
 
 function initMobileUI() {
+    initDeviceProfile();
     initMobileHamburgerMenu();
     initMobileSearch();
     initMobileBottomNav();
     initMobileHeaderHeight();
+    initCarouselDrag();
+    initCarouselArrows();
+    initPlayerScrollLock();
     initHolidayEffectsToggle();
     if (typeof initMobilePlayerControls === 'function') initMobilePlayerControls();
     updateMobileFavCount();
+}
+// Riconosce il tipo di dispositivo e lo scrive su <html> (data-device / data-input).
+// Il CSS usa data-device="tv" per l'interfaccia da salotto: molte Smart TV dichiarano
+// solo 1280 o 960 pixel CSS, quindi la misura da sola non basta a riconoscerle.
+const TV_USER_AGENT = /smart-?tv|smarttv|tizen|web0s|webos|netcast|hbbtv|bravia|aquos|viera|philips|hisense|vidaa|roku|appletv|aft[bmst]|android tv|google ?tv|crkey|googletv|pov_tv|opera tv|dlnatv/i;
+function detectDeviceProfile() {
+    const ua = navigator.userAgent || '';
+    const coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    const noHover = window.matchMedia && window.matchMedia('(hover:none)').matches;
+    const width = window.innerWidth || document.documentElement.clientWidth || 0;
+    // Solo l'user agent riconosce una TV: un PC senza mouse risponde anch'esso a
+    // (hover:none), quindi la sola assenza di puntatore non basta come prova.
+    const isTV = TV_USER_AGENT.test(ua);
+    if (isTV) return { device: 'tv', input: 'remote' };
+    if (coarse || noHover) return { device: width >= 640 ? 'tablet' : 'phone', input: 'touch' };
+    return { device: width >= 1024 ? 'desktop' : (width >= 640 ? 'tablet' : 'phone'), input: 'pointer' };
+}
+function initDeviceProfile() {
+    const root = document.documentElement;
+    const profile = detectDeviceProfile();
+    root.setAttribute('data-device', profile.device);
+    root.setAttribute('data-input', profile.input);
+}
+// Le file della home scorrono da destra verso sinistra. Sul telefono basta il dito
+// (scorrimento nativo); con il mouse serve il trascinamento, altrimenti la fila
+// resta ferma perché la rotella scorre la pagina in verticale.
+// Nota: niente setPointerCapture, altrimenti il click della scheda finirebbe sulla
+// fila e le schede non si aprirebbero più col mouse.
+function initCarouselDrag() {
+    document.querySelectorAll('.mobile-carousel-container').forEach(box => {
+        if (box.dataset.dragReady === '1') return;
+        box.dataset.dragReady = '1';
+        let startX = 0, startScroll = 0, moved = false;
+        box.addEventListener('pointerdown', e => {
+            if (e.pointerType === 'touch' || e.button !== 0) return;
+            startX = e.clientX;
+            startScroll = box.scrollLeft;
+            moved = false;
+            const onMove = ev => {
+                const dx = ev.clientX - startX;
+                if (!moved && Math.abs(dx) > 4) {
+                    moved = true;
+                    box.classList.add('is-dragging');
+                }
+                if (moved) box.scrollLeft = startScroll - dx;
+            };
+            const onUp = () => {
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onUp);
+                window.removeEventListener('pointercancel', onUp);
+                box.classList.remove('is-dragging');
+                if (!moved) return;
+                // Il click che chiude il trascinamento non deve aprire la scheda.
+                const kill = ev => { ev.stopPropagation(); ev.preventDefault(); };
+                box.addEventListener('click', kill, true);
+                setTimeout(() => box.removeEventListener('click', kill, true), 300);
+            };
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+            window.addEventListener('pointercancel', onUp);
+        });
+        box.addEventListener('dragstart', e => e.preventDefault());
+        // Rotella del mouse: sulla fila scorre le schede di lato. Quando la fila è
+        // arrivata in fondo la rotella torna a scorrere la pagina, così non resta
+        // mai bloccata.
+        let wheelTimer = null;
+        box.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // trackpad orizzontale: nativo
+            const max = box.scrollWidth - box.clientWidth;
+            if (max <= 4) return;
+            if (e.deltaY > 0 && box.scrollLeft >= max - 1) return;
+            if (e.deltaY < 0 && box.scrollLeft <= 1) return;
+            e.preventDefault();
+            box.classList.add('is-wheeling');
+            box.scrollLeft += e.deltaY;
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => box.classList.remove('is-wheeling'), 160);
+        }, { passive: false });
+    });
+}
+// Con il player aperto la pagina sotto non deve scorrere: altrimenti si vedono due
+// barre di scorrimento (quella del player e quella della pagina). La classe sta su
+// <html> e si accende da sola quando il player prende la classe "active".
+// Bloccare la pagina ne azzera la posizione, quindi la si ricorda PRIMA: quando il
+// player si apre la sezione sotto viene nascosta e la pagina si accorcia subito, così
+// leggere scrollY in quel momento darebbe zero. Si tiene l'ultima posizione buona
+// letta mentre si scorre, e la si rimette alla chiusura.
+function initPlayerScrollLock() {
+    const player = document.getElementById('mobile-player');
+    if (!player) return;
+    let lastY = window.scrollY || document.documentElement.scrollTop || 0;
+    let savedY = 0;
+    let locked = false;
+    const remember = () => {
+        if (!locked) lastY = window.scrollY || document.documentElement.scrollTop || 0;
+    };
+    window.addEventListener('scroll', remember, { passive: true });
+    // Prima di aprire un film c'è sempre un tocco o un tasto: lì la pagina non è
+    // ancora stata accorciata, quindi la posizione letta è quella giusta.
+    document.addEventListener('pointerdown', remember, true);
+    document.addEventListener('keydown', remember, true);
+    document.addEventListener('click', remember, true);
+    const apply = () => {
+        const open = player.classList.contains('active');
+        if (open && !locked) {
+            savedY = Math.max(lastY, window.scrollY || 0);
+            locked = true;
+            document.documentElement.classList.add('cs-player-open');
+        } else if (!open && locked) {
+            locked = false;
+            document.documentElement.classList.remove('cs-player-open');
+            window.scrollTo(0, savedY);
+            // se il layout si assesta un attimo dopo, rimetto la posizione una volta sola
+            requestAnimationFrame(() => {
+                if (Math.abs((window.scrollY || 0) - savedY) > 2) window.scrollTo(0, savedY);
+            });
+        }
+    };
+    apply();
+    if (typeof MutationObserver === 'function') {
+        new MutationObserver(apply).observe(player, { attributes: true, attributeFilter: ['class'] });
+    }
+}
+// Frecce per scorrere le file con il mouse (e col telecomando). Su telefono e tablet
+// non si vedono: lì basta il dito. Ogni freccia si spegne quando non c'è più nulla
+// da scorrere in quella direzione.
+function initCarouselArrows() {
+    document.querySelectorAll('.mobile-carousel-container').forEach(box => {
+        if (box.dataset.arrowsReady === '1' || !box.parentNode) return;
+        box.dataset.arrowsReady = '1';
+        const row = document.createElement('div');
+        row.className = 'cs-row';
+        box.parentNode.insertBefore(row, box);
+        row.appendChild(box);
+        const makeButton = (direction, label) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cs-row-btn ' + direction;
+            btn.setAttribute('aria-label', label);
+            btn.innerHTML = '<i class="fas fa-chevron-' + (direction === 'prev' ? 'left' : 'right') + '" aria-hidden="true"></i>';
+            btn.addEventListener('click', () => {
+                const step = Math.max(240, Math.round(box.clientWidth * 0.8));
+                box.scrollBy({ left: direction === 'prev' ? -step : step, behavior: 'smooth' });
+            });
+            row.appendChild(btn);
+            return btn;
+        };
+        const prev = makeButton('prev', 'Scorri la fila a sinistra');
+        const next = makeButton('next', 'Scorri la fila a destra');
+        const sync = () => {
+            const max = box.scrollWidth - box.clientWidth;
+            row.classList.toggle('no-scroll', max <= 4);
+            prev.disabled = box.scrollLeft <= 2;
+            next.disabled = max <= 4 || box.scrollLeft >= max - 2;
+        };
+        box.addEventListener('scroll', sync, { passive: true });
+        window.addEventListener('resize', sync);
+        if (typeof ResizeObserver === 'function') {
+            new ResizeObserver(sync).observe(box);
+            if (box.firstElementChild) new ResizeObserver(sync).observe(box.firstElementChild);
+        }
+        sync();
+    });
 }
 // L'intestazione cambia altezza (due righe su telefono, una su PC): il contenuto
 // sotto si sposta della misura reale, non di un valore fisso.
@@ -22,6 +189,9 @@ function initMobileHeaderHeight() {
     syncMobileHeaderHeight();
     window.addEventListener('resize', syncMobileHeaderHeight);
     window.addEventListener('orientationchange', () => setTimeout(syncMobileHeaderHeight, 150));
+    // Sui browser mobili la barra degli indirizzi che si ritrae cambia l'altezza visibile:
+    // senza questo il contenuto resta spostato dopo lo scorrimento.
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', syncMobileHeaderHeight);
     const header = document.getElementById('mobile-header');
     if (header && typeof ResizeObserver === 'function') new ResizeObserver(syncMobileHeaderHeight).observe(header);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMobileHeaderHeight).catch(() => {});
@@ -88,7 +258,7 @@ function initMobileSearch() {
     input.addEventListener('input', liveSearch);
     input.addEventListener('compositionend', liveSearch);
     input.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); run(); }
+        if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); run(); input.blur(); }
     });
     input.addEventListener('search', run);
 }

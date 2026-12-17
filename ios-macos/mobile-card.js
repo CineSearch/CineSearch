@@ -18,16 +18,18 @@ function createMobileCard(item, options = {}) {
     const isMovie = mediaType === 'movie';
     const card = document.createElement('div');
     card.className = 'mobile-card';
+    // Raggiungibile con Tab (PC) e con le frecce del telecomando (TV).
+    card.tabIndex = 0;
     card.dataset.favKey = `${mediaType}-${item.id}`;
     const removable = Boolean(options.removable);
-    const imageUrl = item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : 'https://via.placeholder.com/342x513?text=No+Image';
+    const imageUrl = item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22342%22 height=%22513%22%3E%3Crect width=%22342%22 height=%22513%22 fill=%22%231c1a27%22/%3E%3Ctext x=%22171%22 y=%22262%22 fill=%22%238c879b%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22%3ENessuna immagine%3C/text%3E%3C/svg%3E';
     const title = isMovie ? (item.title || item.name || 'Senza titolo') : (item.name || item.title || 'Senza titolo');
     const date = isMovie ? item.release_date : item.first_air_date;
     const year = date ? new Date(date).getFullYear() : 'N/A';
     const isFav = checkIfFavorite(item.id, mediaType);
     const displayTitle = title.length > 25 ? title.substring(0, 22) + '...' : title;
     card.innerHTML = `
-        <img src="${escapeMobileHTML(imageUrl)}" alt="${escapeMobileHTML(title)}" class="mobile-card-image" onerror="this.src='https://via.placeholder.com/342x513?text=Image+Error'">
+        <img src="${escapeMobileHTML(imageUrl)}" alt="${escapeMobileHTML(title)}" class="mobile-card-image" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22342%22 height=%22513%22%3E%3Crect width=%22342%22 height=%22513%22 fill=%22%231c1a27%22/%3E%3Ctext x=%22171%22 y=%22262%22 fill=%22%238c879b%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22%3ENessuna immagine%3C/text%3E%3C/svg%3E'">
         <div class="mobile-card-content">
             <div class="mobile-card-title" title="${escapeMobileHTML(title)}">${escapeMobileHTML(displayTitle)}</div>
             <div class="mobile-card-meta">${year} • ${isMovie ? '🎬 Film' : '📺 Serie'}</div>
@@ -69,7 +71,11 @@ function populateMobileCarousel(containerId, items) {
 function createCategoryCard(category) {
     const card = document.createElement('div');
     card.className = 'mobile-category-card';
+    card.tabIndex = 0;
     card.innerHTML = `<div class="mobile-category-icon">${escapeMobileHTML(category.icon)}</div><div class="mobile-category-name">${escapeMobileHTML(category.name)}</div>`;
     card.addEventListener('click', () => showCategoryContentMobile(category));
+    card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCategoryContentMobile(category); }
+    });
     return card;
 }

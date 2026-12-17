@@ -47,14 +47,14 @@ function createContinueCard(item) {
     const card = document.createElement('div');
     card.className = 'mobile-card continue-card';
     const isMovie = item.media_type === 'movie';
-    const imageUrl = item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : 'https://via.placeholder.com/342x513?text=No+Image';
+    const imageUrl = item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22342%22 height=%22513%22%3E%3Crect width=%22342%22 height=%22513%22 fill=%22%231c1a27%22/%3E%3Ctext x=%22171%22 y=%22262%22 fill=%22%238c879b%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22%3ENessuna immagine%3C/text%3E%3C/svg%3E';
     const title = isMovie ? (item.title || 'Senza titolo') : (item.name || 'Senza titolo');
     const progress = Math.max(0, Number(item.progress) || 0);
     const runtimeMinutes = Number(item.runtime) || (isMovie ? 120 : 45);
     const progressPercent = Math.min(100, Math.round(progress / (runtimeMinutes * 60) * 100));
     const episodeLabel = isMovie ? '' : `S${item.season || 1} E${item.episode || 1}`;
     card.innerHTML = `
-        <img src="${escapeMobileHTML(imageUrl)}" alt="${escapeMobileHTML(title)}" class="mobile-card-image" onerror="this.src='https://via.placeholder.com/342x513?text=Image+Error'">
+        <img src="${escapeMobileHTML(imageUrl)}" alt="${escapeMobileHTML(title)}" class="mobile-card-image" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22342%22 height=%22513%22%3E%3Crect width=%22342%22 height=%22513%22 fill=%22%231c1a27%22/%3E%3Ctext x=%22171%22 y=%22262%22 fill=%22%238c879b%22 font-family=%22sans-serif%22 font-size=%2222%22 text-anchor=%22middle%22%3ENessuna immagine%3C/text%3E%3C/svg%3E'">
         <div class="mobile-progress-bar"><div class="mobile-progress-fill" style="width:${progressPercent}%"></div></div>
         <div class="mobile-card-content">
             <div class="mobile-card-title" title="${escapeMobileHTML(title)}">${escapeMobileHTML(title)}</div>

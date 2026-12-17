@@ -12,6 +12,8 @@
   --cs-faint:#8c879b;
   --cs-line:rgba(255,255,255,.09);
   --cs-line-violet:rgba(169,154,255,.28);
+  /* Tacca e barre di sistema: con viewport-fit=cover il browser fornisce i valori reali */
+  --cs-safe-top:env(safe-area-inset-top,0px);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif;
 }
 * {
@@ -23,6 +25,7 @@ html {
 }
 body {
   min-height:100vh;
+  min-height:100dvh;
   margin:0;
   overflow-x:hidden;
   padding:0 0 calc(82px + env(safe-area-inset-bottom,0px));
@@ -58,12 +61,10 @@ button:disabled {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  height:calc(64px + env(safe-area-inset-top,0px));
-  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-left,0px)) 0;
+  height:calc(64px + var(--cs-safe-top));
+  padding:var(--cs-safe-top) 16px 0;
   border-bottom:1px solid rgba(var(--cs-violet-rgb),.17);
-  background:rgba(13,12,19,.9);
-  -webkit-backdrop-filter:blur(20px);
-  backdrop-filter:blur(20px)
+  background:rgba(13,12,19,.97)
 }
 .mobile-logo,.sidebar-logo {
   display:flex;
@@ -115,21 +116,24 @@ button:disabled {
 .mobile-sidebar {
   position:fixed;
   z-index:1001;
-  inset:0 auto 0 -100%;
+  inset:0 auto 0 0;
+  transform:translate3d(-105%,0,0);
   width:min(86vw,340px);
   height:100vh;
   height:100dvh;
   display:flex;
   flex-direction:column;
   overflow:hidden;
-  padding:max(20px,env(safe-area-inset-top,0px)) 18px max(22px,env(safe-area-inset-bottom,0px));
+  padding:max(20px,var(--cs-safe-top)) 18px max(22px,env(safe-area-inset-bottom,0px)) 18px;
   border-right:1px solid var(--cs-line);
   background:rgba(18,17,26,.98);
   box-shadow:18px 0 55px rgba(0,0,0,.4);
-  transition:left 220ms ease
+  transition:transform 220ms cubic-bezier(.2,.7,.2,1),visibility 220ms;
+  visibility:hidden
 }
 .mobile-sidebar.active {
-  left:0
+  transform:translate3d(0,0,0);
+  visibility:visible
 }
 .sidebar-header {
   flex-shrink:0;
@@ -237,7 +241,7 @@ button:disabled {
 /* Content frame, home and discovery */
 #mobile-main {
   width:min(100%,1220px);
-  margin:calc(64px + env(safe-area-inset-top,0px)) auto 0;
+  margin:calc(64px + var(--cs-safe-top)) auto 0;
   padding:20px clamp(14px,3.3vw,32px) 30px
 }
 .mobile-section {
@@ -752,9 +756,9 @@ button:disabled {
   display:flex;
   align-items:center;
   gap:8px;
-  min-height:calc(68px + env(safe-area-inset-top,0px));
+  min-height:calc(68px + var(--cs-safe-top));
   margin:0 -16px;
-  padding:env(safe-area-inset-top,0px) 16px 0;
+  padding:var(--cs-safe-top) 16px 0;
   border-bottom:1px solid rgba(255,255,255,.07);
   background:rgba(12,11,18,.94);
   -webkit-backdrop-filter:blur(18px);
@@ -945,11 +949,9 @@ button:disabled {
   align-items:center;
   justify-content:space-around;
   height:calc(68px + env(safe-area-inset-bottom,0px));
-  padding:4px max(5px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(5px,env(safe-area-inset-right,0px));
+  padding:4px 5px env(safe-area-inset-bottom,0px) 5px;
   border-top:1px solid rgba(255,255,255,.08);
-  background:rgba(13,12,19,.95);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px)
+  background:rgba(13,12,19,.98)
 }
 .bottom-nav-item {
   display:flex;
@@ -978,9 +980,12 @@ button:disabled {
   color:var(--cs-violet-light)
 }
 .mobile-footer {
-  padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));
+  margin-top:8px;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--cs-line);
   color:var(--cs-faint);
   font-size:.84rem;
+  line-height:1.5;
   text-align:center
 }
 .mobile-footer p {
@@ -1125,9 +1130,7 @@ button:disabled {
   justify-content:center;
   gap:16px;
   background:rgba(8,7,14,.82);
-  color:var(--cs-text);
-  -webkit-backdrop-filter:blur(6px);
-  backdrop-filter:blur(6px)
+  color:var(--cs-text)
 }
 .mobile-loader-ring {
   width:46px;
@@ -1386,9 +1389,7 @@ button:disabled {
 .mobile-page-info {
   font-size:.88rem
 }
-.mobile-footer {
-  padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))
-}
+
 .mobile-preferiti-list>.mobile-card {
   min-height:0
 }
@@ -1578,7 +1579,7 @@ button:disabled {
   will-change:transform;
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
-  contain:layout paint
+  contain:layout style
 }
 .mobile-bottom-nav {
   bottom:0;
@@ -1813,7 +1814,7 @@ img,video,iframe,svg,canvas{max-width:100%}
   height:auto;
   flex-wrap:nowrap;
   row-gap:10px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))
+  padding:calc(22px + var(--cs-safe-top)) 14px 12px 14px
 }
 #mobile-header .mobile-logo{grid-area:brand;order:0;min-width:0}
 #mobile-header .mobile-logo span{
@@ -1842,7 +1843,7 @@ img,video,iframe,svg,canvas{max-width:100%}
 /* 3. Player: testo che si adatta, nessun elemento oltre il bordo */
 #mobile-player{
   --pp:clamp(14px,4vw,20px);
-  padding:0 var(--pp) calc(28px + env(safe-area-inset-bottom,0px));
+  padding:0 var(--pp) calc(28px + env(safe-area-inset-bottom,0px)) var(--pp);
   box-sizing:border-box;
   width:100%
 }
@@ -1850,9 +1851,11 @@ img,video,iframe,svg,canvas{max-width:100%}
 .mobile-player-header{
   width:auto;
   min-width:0;
-  margin:0 calc(-1 * var(--pp));
-  padding:env(safe-area-inset-top,0px) var(--pp) 0
+  margin:0 calc(-1 * var(--pp)) 0 calc(-1 * var(--pp));
+  max-width:none;
+  padding:var(--cs-safe-top) var(--pp) 0 var(--pp)
 }
+#mobile-player>.mobile-player-header{max-width:none}
 #mobile-player-title{
   flex:1 1 auto;
   min-width:0;
@@ -1875,14 +1878,21 @@ img,video,iframe,svg,canvas{max-width:100%}
 #mobile-player .mobile-player-info>*{overflow-wrap:anywhere}
 #mobile-player .mobile-episode-selector{width:100%;box-sizing:border-box;overflow:hidden}
 
-/* Stagioni: vanno a capo invece di uscire dallo schermo */
+/* Stagioni: una riga che scorre in orizzontale (anche con molte stagioni), senza andare a capo */
 .season-pills{
-  flex-wrap:wrap;
-  overflow:visible;
+  position:relative;
+  display:flex;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  overflow-y:hidden;
   max-width:100%;
-  padding:2px 0 10px
+  padding:2px 2px 10px;
+  scroll-snap-type:x proximity;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch
 }
-.season-pill{flex:0 0 auto;max-width:100%}
+.season-pill{flex:0 0 auto;max-width:none;white-space:nowrap;scroll-snap-align:center}
 @media (max-width:420px){
   .season-pill{padding:6px 11px;font-size:.82rem}
 }
@@ -1946,12 +1956,13 @@ img,video,iframe,svg,canvas{max-width:100%}
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:"brand search actions";
     gap:12px;
-    height:72px;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:0
+    height:auto;
+    min-height:72px;
+    padding-top:22px;
+    padding-bottom:12px
   }
   .header-search{width:100%;max-width:520px}
-  #mobile-main{margin-top:calc(72px + env(safe-area-inset-top,0px))}
+  #mobile-main{margin-top:var(--cs-header-h,96px)}
   .episodes-list-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
 
@@ -1976,7 +1987,8 @@ img,video,iframe,svg,canvas{max-width:100%}
 
   .mobile-menu-btn,.close-sidebar,.mobile-bottom-nav,.sidebar-backdrop{display:none!important}
   #mobile-sidebar{
-    left:0!important;
+    transform:none!important;
+    visibility:visible;
     width:260px;
     padding:22px 16px 20px;
     border-right:1px solid var(--cs-line);
@@ -2038,17 +2050,32 @@ img,video,iframe,svg,canvas{max-width:100%}
   .mobile-carousel>.mobile-card{width:auto;scroll-snap-align:none}
 
   /* Player su PC: colonna centrata, senza il rientro del menu laterale */
-  #mobile-player{left:0;padding:0 clamp(20px,3vw,44px) 56px}
+  /* Su PC il player resta nell'area dei contenuti: il menu laterale e l'intestazione restano visibili */
+  #mobile-player{top:var(--cs-header-h,76px);left:260px;right:0;bottom:0;width:auto;height:auto;z-index:999;padding:0 clamp(20px,3vw,44px) 56px}
   #mobile-player .mobile-player-header{
     max-width:none;
     margin:0 calc(-1 * clamp(20px,3vw,44px));
-    padding:env(safe-area-inset-top,0px) clamp(20px,3vw,44px) 0
+    padding:var(--cs-safe-top) clamp(20px,3vw,44px) 0
   }
   #mobile-player>*:not(.mobile-player-header){max-width:1040px;margin-inline:auto}
   #mobile-player .mobile-video-container{margin-top:24px}
   #mobile-player .mobile-player-info{padding:20px 0}
   #mobile-player .episode-overview{-webkit-line-clamp:4}
   #mobile-player .mobile-episode-item{padding:15px 16px}
+
+  /* Footer su PC: allineato alla colonna dei contenuti, accanto al menu laterale */
+  body{padding-bottom:0}
+  .mobile-footer{
+    margin:0 0 0 260px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding:22px clamp(20px,3vw,40px);
+    text-align:left
+  }
+  .mobile-footer p{margin:0}
 }
 
 @media (min-width:900px){
@@ -2058,6 +2085,7 @@ img,video,iframe,svg,canvas{max-width:100%}
 /* Schermi molto larghi: il contenuto resta centrato accanto al menu */
 @media (min-width:1880px){
   #mobile-main{width:1560px;max-width:1560px;margin-left:calc(260px + (100vw - 260px - 1560px) / 2)}
+  .mobile-footer{width:1560px;max-width:1560px;margin-left:calc(260px + (100vw - 260px - 1560px) / 2)}
 }
 
 /* 6. Schermi molto stretti */
@@ -2122,8 +2150,12 @@ img,video,iframe,svg,canvas{max-width:100%}
 .switch-input:checked+.switch-track .switch-thumb{transform:translateX(18px)}
 .switch-input:focus-visible+.switch-track{outline:3px solid var(--cs-violet-light);outline-offset:3px}
 
-/* Il contenuto sta sopra lo strato delle particelle: gli effetti restano dietro */
-#mobile-main,.mobile-footer{position:relative;z-index:1}
+/* Il contenuto sta sopra lo strato delle particelle: gli effetti restano dietro.
+   #mobile-main non crea più un proprio contesto di sovrapposizione: così il player a schermo intero
+   (z-index 2000) copre davvero l'intestazione invece di restare sotto di essa. */
+#mobile-main{position:relative}
+.mobile-footer{position:relative;z-index:1}
+.holiday-particles{z-index:-1}
 
 /* Effetti disattivati dal menu: niente particelle né cappellino sul logo */
 .holiday-effects-off .holiday-particles,
@@ -2153,4 +2185,854 @@ img,video,iframe,svg,canvas{max-width:100%}
 }
 @media (min-width:1024px) and (pointer:coarse){
   .nav-item{min-height:44px}
+}
+
+/* 9. Testi lunghi nelle card: la colonna si restringe e le parole lunghe vanno a capo */
+.mobile-card-content{min-width:0}
+.mobile-card-meta{overflow-wrap:anywhere;min-width:0}
+.mobile-preferiti-list>.mobile-card .mobile-card-content{min-width:0;overflow:hidden}
+.mobile-card-buttons{flex-wrap:wrap}
+
+/* 10. Schermi bassi (telefono in orizzontale): il video entra per intero nella finestra
+   e l'intestazione occupa meno spazio verticale. In verticale non cambia nulla. */
+@media (max-height:500px) and (orientation:landscape){
+  #mobile-header{padding-top:calc(14px + var(--cs-safe-top));padding-bottom:10px;row-gap:8px}
+  .mobile-menu-btn,.mobile-preferiti{min-height:40px}
+  .mobile-menu-btn{width:40px;height:40px;flex-basis:40px}
+  .mobile-video-container{
+    width:min(100%,calc((100vh - var(--cs-header-h,76px) - 40px) * 16 / 9));
+    width:min(100%,calc((100dvh - var(--cs-header-h,76px) - 40px) * 16 / 9));
+    max-height:none;
+    margin-inline:auto
+  }
+}
+
+/* 11. Tastiera aperta sul telefono: mentre si scrive l'intestazione si riduce alla sola ricerca,
+   così resta spazio per i risultati sopra la tastiera. Solo con il campo di ricerca in focus:
+   gli altri pulsanti restano sempre toccabili. Al blur torna com'era. */
+@media (max-width:639px){
+  #mobile-header:has(#mobile-search:focus){grid-template-columns:minmax(0,1fr);grid-template-areas:"search"}
+  #mobile-header:has(#mobile-search:focus) .mobile-logo,
+  #mobile-header:has(#mobile-search:focus) .mobile-header-actions{display:none}
+  #mobile-header:has(#mobile-search:focus){padding-top:calc(10px + var(--cs-safe-top));padding-bottom:10px}
+}
+
+/* 12. Prestazioni: niente blur sopra elementi animati; sui telefoni (e in orizzontale) meno particelle */
+@media (max-width:639px), (max-height:500px){
+  .holiday-particles span:nth-child(n+13){display:none}
+}
+/* ============================================================================
+   13. ADATTAMENTO PER DISPOSITIVO (v6)
+   ----------------------------------------------------------------------------
+   Un solo strato di regole "a token": ogni dispositivo ridefinisce soltanto i
+   numeri (:root), mentre le regole qui sotto leggono quei numeri. Così telefono,
+   tablet, PC e TV hanno davvero disposizione e dimensioni proprie, invece di
+   essere la stessa pagina mobile allargata.
+
+   Dispositivi riconosciuti:
+     - telefono verticale        <= 639px
+     - telefono orizzontale      altezza <= 520px, orientamento orizzontale
+     - tablet verticale          640 - 1023px
+     - tablet orizzontale /      >= 1024px (menu laterale fisso)
+       piccolo portatile         >= 1024px
+     - PC                        >= 1280px
+     - PC grande                 >= 1600px
+     - TV / Smart TV             >= 1900px oppure html[data-device="tv"]
+     - 4K                        >= 2400px
+   ========================================================================== */
+
+/* --- 13.1 Numeri di partenza: telefono, spaziature fluide ------------------ */
+:root {
+  --cs-rail:0px;                       /* larghezza del menu laterale fisso */
+  --cs-shell:1240px;                   /* larghezza massima dei contenuti */
+  --cs-gutter:clamp(14px,3.2vw,32px);  /* margine laterale dei contenuti */
+  --cs-gap:clamp(10px,1.8vw,18px);     /* spazio tra le schede */
+  --cs-card-min:152px;                 /* larghezza minima di una scheda in griglia */
+  --cs-card-w:clamp(136px,32vw,178px); /* larghezza di una scheda nelle file orizzontali */
+  --cs-radius:15px;
+  --cs-btn:42px;                       /* lato dei pulsanti dentro le schede */
+  --cs-search-h:46px;
+  --cs-nav-min:82px;                   /* altezza delle 4 scorciatoie in home */
+  --cs-nav-icon:1.35rem;
+  --cs-nav-fs:.87rem;
+  --cs-quick-max:none;
+  --cs-hero-min:0px;
+  --cs-hero-pad:clamp(26px,5.5vw,44px);
+  --cs-h1:clamp(1.5rem,4.8vw,2.1rem);
+  --cs-h2:clamp(1.1rem,2.6vw,1.35rem);
+  --cs-page-h2:clamp(1.2rem,3vw,1.55rem);
+  --cs-header-h-fallback:118px;
+  --cs-focus:3px;
+  --cs-fs:16px;
+  --cs-bottom-nav:68px;
+  --cs-title-mt:28px;
+}
+html {
+  font-size:var(--cs-fs);
+  /* iOS/Android: niente ingrandimento automatico del testo ruotando il telefono */
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%
+}
+body {
+  font-size:1rem;
+  padding-bottom:calc(var(--cs-bottom-nav) + env(safe-area-inset-bottom,0px))
+}
+
+/* --- 13.2 Contenitore: centrato nello spazio libero accanto al menu -------- */
+#mobile-main,
+.mobile-footer {
+  --cs-free:calc(100% - var(--cs-rail));
+  width:min(var(--cs-free),var(--cs-shell));
+  margin-left:calc(var(--cs-rail) + (var(--cs-free) - min(var(--cs-free),var(--cs-shell))) / 2);
+  margin-right:0
+}
+#mobile-main {
+  margin-top:var(--cs-header-h,var(--cs-header-h-fallback));
+  padding:var(--cs-gap) var(--cs-gutter) 30px;
+  max-width:none
+}
+
+/* --- 13.3 Intestazione ---------------------------------------------------- */
+#mobile-header {
+  padding:calc(12px + var(--cs-safe-top)) var(--cs-gutter) 10px;
+  row-gap:8px;
+  column-gap:12px;
+  min-height:0
+}
+.header-search input {
+  height:var(--cs-search-h);
+  min-height:var(--cs-search-h)
+}
+.header-search {
+  max-width:var(--cs-search-max,640px)
+}
+
+/* --- 13.4 Home: hero, scorciatoie, titoli --------------------------------- */
+.mobile-hero {
+  display:flex;
+  min-height:var(--cs-hero-min);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:var(--cs-gap);
+  padding:var(--cs-hero-pad) clamp(18px,3vw,36px);
+  text-align:center
+}
+.mobile-hero h1 {
+  font-size:var(--cs-h1)
+}
+.mobile-hero p {
+  font-size:clamp(.92rem,2.2vw,1.05rem)
+}
+.mobile-quick-nav {
+  max-width:var(--cs-quick-max);
+  gap:var(--cs-gap);
+  margin-bottom:var(--cs-gap)
+}
+.mobile-nav-btn {
+  min-height:var(--cs-nav-min);
+  gap:6px;
+  padding:10px 6px
+}
+.mobile-nav-btn i {
+  font-size:var(--cs-nav-icon)
+}
+.mobile-nav-btn span {
+  font-size:var(--cs-nav-fs)
+}
+.mobile-section-title {
+  margin:var(--cs-title-mt) 0 12px
+}
+.mobile-section-title h2 {
+  font-size:var(--cs-h2)
+}
+
+/* --- 13.5 Schede: griglia fluida, angoli e pulsanti a misura -------------- */
+.mobile-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--cs-gap)
+}
+.mobile-card {
+  border-radius:var(--cs-radius)
+}
+.mobile-card-btn,
+.mobile-remove-btn {
+  flex:0 0 var(--cs-btn);
+  width:var(--cs-btn);
+  height:var(--cs-btn)
+}
+.mobile-card-title {
+  font-size:clamp(.9rem,1.6vw,.99rem)
+}
+.mobile-page-header h2 {
+  font-size:var(--cs-page-h2)
+}
+.mobile-category-card {
+  border-radius:calc(var(--cs-radius) + 1px)
+}
+
+/* Sopra i 700px le file orizzontali diventano griglie complete: niente schede
+   tagliate a metà sul bordo destro. */
+@media (min-width:700px) {
+  .mobile-grid {
+    grid-template-columns:repeat(auto-fill,minmax(var(--cs-card-min),1fr))
+  }
+  .mobile-categories-grid {
+    grid-template-columns:repeat(auto-fill,minmax(clamp(150px,20vw,200px),1fr));
+    gap:var(--cs-gap)
+  }
+  .episodes-list-mobile {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px
+  }
+}
+
+/* ============================================================================
+   13.6 TELEFONO VERTICALE — <= 639px, altezza > 520px
+   Due schede per riga, file orizzontali, navigazione in basso.
+   ========================================================================== */
+@media (max-width:639px) and (min-height:521px) {
+  :root {
+    --cs-shell:1240px;
+    --cs-gutter:clamp(14px,4vw,20px);
+    --cs-gap:clamp(10px,2.6vw,14px);
+    --cs-header-h-fallback:118px;
+    --cs-nav-min:78px;
+    --cs-hero-pad:clamp(24px,6vw,34px);
+    --cs-h1:clamp(1.4rem,6.2vw,1.85rem);
+    --cs-h2:1.1rem;
+    --cs-title-mt:24px
+  }
+  .mobile-card-content {
+    padding:9px 10px 11px
+  }
+  .mobile-carousel>.mobile-card {
+    width:clamp(136px,32vw,178px)
+  }
+}
+
+/* ============================================================================
+   13.7 TABLET VERTICALE — 640 a 1023px
+   Intestazione su una riga, tre o quattro schede per riga, categorie a griglia.
+   ========================================================================== */
+@media (min-width:640px) and (max-width:1023px) {
+  :root {
+    --cs-shell:920px;
+    --cs-gutter:clamp(18px,3.2vw,30px);
+    --cs-gap:clamp(14px,2vw,18px);
+    --cs-card-min:168px;
+    --cs-card-w:180px;
+    --cs-header-h-fallback:74px;
+    --cs-nav-min:74px;
+    --cs-nav-icon:1.25rem;
+    --cs-nav-fs:.84rem;
+    --cs-hero-min:150px;
+    --cs-hero-pad:30px;
+    --cs-h1:1.75rem;
+    --cs-h2:1.28rem;
+    --cs-title-mt:26px;
+    --cs-btn:44px;
+    --cs-bottom-nav:70px
+  }
+  #mobile-header {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand search actions";
+    padding:12px var(--cs-gutter);
+    row-gap:0;
+    min-height:74px
+  }
+  .mobile-quick-nav {
+    --cs-quick-max:640px
+  }
+  .mobile-hero {
+    align-items:flex-start;
+    text-align:left
+  }
+  .mobile-filters {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .mobile-preferiti-list>.mobile-card {
+    grid-template-columns:150px minmax(0,1fr)
+  }
+  .mobile-preferiti-list>.mobile-card .mobile-card-image,
+  .mobile-preferiti-list>.mobile-card {
+    min-height:170px
+  }
+}
+
+/* ============================================================================
+   13.8 TELEFONO ORIZZONTALE — altezza <= 520px
+   Intestazione su una riga sola, hero nascosto (è solo il marchio, già nel
+   menu), scorciatoie basse, navigazione in basso più sottile: così si vedono
+   le schede invece di due barre.
+   ========================================================================== */
+@media (max-height:520px) and (orientation:landscape) and (max-width:1023px) {
+  :root {
+    --cs-header-h-fallback:58px;
+    --cs-nav-min:52px;
+    --cs-nav-icon:1rem;
+    --cs-nav-fs:.72rem;
+    --cs-gap:10px;
+    --cs-gutter:14px;
+    --cs-card-min:150px;
+    --cs-card-w:150px;
+    --cs-bottom-nav:54px;
+    --cs-title-mt:14px;
+    --cs-h2:1rem;
+    --cs-search-h:40px
+  }
+  #mobile-header {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand search actions";
+    padding:calc(8px + var(--cs-safe-top)) var(--cs-gutter) 8px;
+    row-gap:0;
+    column-gap:10px
+  }
+  #mobile-header .mobile-logo span {
+    font-size:1rem
+  }
+  #mobile-header .mobile-menu-btn,
+  #mobile-header .mobile-preferiti {
+    min-height:40px;
+    min-width:40px
+  }
+  #mobile-header .mobile-menu-btn {
+    width:40px;
+    height:40px;
+    flex-basis:40px
+  }
+  .mobile-hero {
+    display:none
+  }
+  .mobile-quick-nav {
+    margin-bottom:12px
+  }
+  .mobile-nav-btn {
+    min-height:52px;
+    gap:3px;
+    padding:5px 4px
+  }
+  .mobile-section-title {
+    min-height:0;
+    margin:14px 0 8px
+  }
+  .mobile-bottom-nav {
+    height:calc(var(--cs-bottom-nav) + env(safe-area-inset-bottom,0px))
+  }
+  .bottom-nav-item {
+    min-height:44px;
+    gap:1px
+  }
+  .bottom-nav-item i {
+    font-size:1rem
+  }
+  .bottom-nav-item span {
+    font-size:.66rem
+  }
+  .mobile-card-content {
+    padding:8px 9px 10px
+  }
+  .mobile-card-title {
+    min-height:2.4em;
+    font-size:.86rem
+  }
+  .mobile-card-meta {
+    font-size:.76rem
+  }
+  .mobile-card-buttons {
+    gap:6px;
+    margin-top:6px
+  }
+  .mobile-card-btn,
+  .mobile-remove-btn {
+    --cs-btn:38px
+  }
+  .mobile-footer {
+    padding-block:12px
+  }
+}
+
+/* ============================================================================
+   13.9 TABLET ORIZZONTALE E PICCOLO PORTATILE — 1024 a 1279px
+   Il menu laterale diventa fisso: la navigazione in basso sparisce.
+   ========================================================================== */
+@media (min-width:1024px) {
+  :root {
+    --cs-rail:248px;
+    --cs-shell:1060px;
+    --cs-gutter:clamp(20px,2.6vw,32px);
+    --cs-gap:16px;
+    --cs-card-min:158px;
+    --cs-card-w:190px;
+    --cs-header-h-fallback:76px;
+    --cs-hero-min:150px;
+    --cs-hero-pad:26px;
+    --cs-h1:1.85rem;
+    --cs-h2:1.32rem;
+    --cs-title-mt:30px;
+    --cs-btn:42px;
+    --cs-bottom-nav:0px;
+    --cs-quick-max:760px
+  }
+  #mobile-sidebar {
+    width:var(--cs-rail)
+  }
+  #mobile-header {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"search actions";
+    height:76px;
+    min-height:76px;
+    padding:0 var(--cs-gutter) 0 calc(var(--cs-rail) + var(--cs-gutter));
+    column-gap:20px
+  }
+  #mobile-main {
+    padding-top:24px
+  }
+  #mobile-player {
+    left:var(--cs-rail)
+  }
+  /* Il video non deve mangiarsi tutto lo schermo: si ferma prima della piega,
+     così sotto restano visibili titolo, trama e puntate. */
+  #mobile-player>div.mobile-video-container {
+    width:100%;
+    max-width:min(var(--cs-player-max,1040px),calc((100vh - 380px) * 16 / 9));
+    margin-inline:auto
+  }
+  .mobile-footer {
+    padding:20px var(--cs-gutter)
+  }
+  .mobile-filters {
+    grid-template-columns:repeat(4,minmax(0,1fr))
+  }
+  .mobile-hero {
+    align-items:flex-start;
+    text-align:left
+  }
+  /* Le quattro scorciatoie restano una fila sola, larga quanto il riquadro
+     CineSearch che sta sopra. */
+  .mobile-quick-nav {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    max-width:none;
+    margin-bottom:26px
+  }
+  .mobile-categories-grid {
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr))
+  }
+  .mobile-preferiti-list {
+    grid-template-columns:repeat(auto-fill,minmax(340px,1fr))
+  }
+}
+
+/* ============================================================================
+   13.10 PC — 1280 a 1599px
+   ========================================================================== */
+@media (min-width:1280px) {
+  :root {
+    --cs-rail:260px;
+    --cs-shell:1300px;
+    --cs-gutter:clamp(24px,2.4vw,40px);
+    --cs-gap:18px;
+    --cs-card-min:170px;
+    --cs-card-w:200px;
+    --cs-hero-min:160px;
+    --cs-h1:2rem;
+    --cs-h2:1.34rem;
+    --cs-quick-max:820px
+  }
+  .mobile-quick-nav {
+    margin-bottom:30px
+  }
+}
+
+/* ============================================================================
+   13.11 PC GRANDE — 1600 a 1899px
+   ========================================================================== */
+@media (min-width:1600px) {
+  :root {
+    --cs-fs:17px;
+    --cs-rail:280px;
+    --cs-shell:1480px;
+    --cs-gap:20px;
+    --cs-card-min:182px;
+    --cs-card-w:210px;
+    --cs-hero-min:180px;
+    --cs-hero-pad:30px;
+    --cs-h1:2.15rem;
+    --cs-nav-min:88px;
+    --cs-quick-max:920px
+  }
+  .mobile-preferiti-list {
+    grid-template-columns:repeat(auto-fill,minmax(430px,1fr))
+  }
+}
+
+/* ============================================================================
+   13.12 TV / SMART TV — >= 1900px oppure TV riconosciuta dall'user agent
+   Interfaccia "a dieci piedi": testo e bersagli più grandi, schede più larghe,
+   contorno di selezione marcato per il telecomando (le frecce spostano il
+   fuoco, non il puntatore).
+   ========================================================================== */
+@media (min-width:1900px) {
+  :root {
+    --cs-fs:19px;
+    --cs-rail:300px;
+    --cs-shell:1720px;
+    --cs-gutter:clamp(32px,2.4vw,48px);
+    --cs-gap:22px;
+    --cs-card-min:200px;
+    --cs-card-w:240px;
+    --cs-radius:17px;
+    --cs-btn:48px;
+    --cs-search-h:56px;
+    --cs-search-max:760px;
+    --cs-nav-min:104px;
+    --cs-nav-icon:1.6rem;
+    --cs-nav-fs:1rem;
+    --cs-quick-max:1120px;
+    --cs-hero-min:240px;
+    --cs-hero-pad:44px;
+    --cs-h1:2.5rem;
+    --cs-h2:1.6rem;
+    --cs-page-h2:1.9rem;
+    --cs-title-mt:38px;
+    --cs-focus:4px
+  }
+  #mobile-header {
+    height:88px;
+    min-height:88px
+  }
+  #mobile-main {
+    margin-top:var(--cs-header-h,88px);
+    padding-top:32px
+  }
+  #mobile-player>*:not(.mobile-player-header) {
+    max-width:1400px
+  }
+  #mobile-player {
+    --cs-player-max:1400px
+  }
+  #mobile-player>div.mobile-video-container {
+    max-width:min(var(--cs-player-max,1400px),calc((100vh - 420px) * 16 / 9))
+  }
+  .mobile-preferiti-list {
+    grid-template-columns:repeat(auto-fill,minmax(520px,1fr))
+  }
+  .mobile-preferiti-list>.mobile-card {
+    grid-template-columns:180px minmax(0,1fr);
+    min-height:210px
+  }
+  .mobile-preferiti-list>.mobile-card .mobile-card-image {
+    min-height:210px
+  }
+  .episodes-list-mobile {
+    gap:16px
+  }
+}
+
+/* Stessa interfaccia per le TV che dichiarano uno schermo più piccolo (molte
+   Smart TV espongono 1280 o 960 pixel CSS): decide l'user agent, non la misura.
+   Sopra i 1900px vale la scala qui sopra, che è già tarata sulla TV. */
+@media (max-width:1899px) {
+html[data-device="tv"] {
+  --cs-fs:18px;
+  --cs-rail:264px;
+  --cs-shell:1280px;
+  --cs-gutter:clamp(26px,2.6vw,40px);
+  --cs-gap:18px;
+  --cs-card-min:178px;
+  --cs-card-w:210px;
+  --cs-radius:16px;
+  --cs-btn:46px;
+  --cs-search-h:52px;
+  --cs-nav-min:88px;
+  --cs-nav-icon:1.5rem;
+  --cs-nav-fs:.98rem;
+  --cs-quick-max:900px;
+  --cs-hero-min:190px;
+  --cs-hero-pad:34px;
+  --cs-h1:2.1rem;
+  --cs-h2:1.5rem;
+  --cs-page-h2:1.75rem;
+  --cs-title-mt:32px;
+  --cs-focus:4px
+}
+}
+
+/* Contorno di selezione: si vede da tre metri di distanza */
+html[data-device="tv"] :where(a,button,input,select,[tabindex="0"]):focus-visible {
+  outline-width:var(--cs-focus);
+  outline-offset:4px
+}
+@media (min-width:1900px) {
+  :where(a,button,input,select,[tabindex="0"]):focus-visible {
+    outline-width:var(--cs-focus);
+    outline-offset:4px
+  }
+}
+html[data-device="tv"] .mobile-card:focus-visible {
+  outline:var(--cs-focus) solid var(--cs-violet-light);
+  outline-offset:4px;
+  transform:none
+}
+.mobile-card,
+.mobile-nav-btn,
+.mobile-category-card,
+.mobile-card-btn {
+  scroll-margin:calc(var(--cs-header-h,76px) + 16px) 16px 24px
+}
+
+/* ============================================================================
+   13.13 4K e schermi molto grandi — >= 2400px
+   ========================================================================== */
+@media (min-width:2400px) {
+  :root {
+    --cs-fs:22px;
+    --cs-rail:420px;
+    --cs-shell:2120px;
+    --cs-gutter:56px;
+    --cs-gap:26px;
+    --cs-card-min:236px;
+    --cs-card-w:280px;
+    --cs-btn:54px;
+    --cs-search-h:60px;
+    --cs-nav-min:116px;
+    --cs-hero-min:280px;
+    --cs-h1:2.9rem;
+    --cs-h2:1.85rem;
+    --cs-title-mt:44px
+  }
+  #mobile-player {
+    --cs-player-max:1800px
+  }
+}
+
+/* ============================================================================
+   13.14 Solo dove esiste il mouse: sollevamento al passaggio.
+   Su touch e telecomando non serve e lascia le schede "incollate" al tocco.
+   ========================================================================== */
+@media (hover:hover) and (pointer:fine) {
+  .mobile-card:hover {
+    transform:translateY(-3px)
+  }
+  .mobile-nav-btn:hover {
+    transform:translateY(-2px)
+  }
+  .mobile-category-card:hover {
+    transform:translateY(-2px)
+  }
+}
+@media (hover:none) {
+  .mobile-card:hover,
+  .mobile-nav-btn:hover,
+  .mobile-category-card:hover,
+  .mobile-filter-toggle:hover {
+    transform:none
+  }
+}
+
+/* ============================================================================
+   13.15 Pulsanti comodi in ogni condizione (touch, telecomando, mouse)
+   ========================================================================== */
+@media (pointer:coarse) {
+  .mobile-menu-btn,
+  .mobile-preferiti,
+  .close-sidebar,
+  .season-pill,
+  .mobile-control-btn,
+  .mobile-back-btn,
+  .mobile-player-close,
+  .mobile-page-btn {
+    min-width:44px;
+    min-height:44px
+  }
+}
+button,
+a,
+.mobile-card,
+.bottom-nav-item,
+.nav-item {
+  touch-action:manipulation
+}
+
+/* ============================================================================
+   13.16 Telefono in verticale con tastiera aperta: la ricerca resta in alto e
+   i risultati occupano lo spazio rimasto (nessuna intestazione doppia).
+   ========================================================================== */
+@media (max-width:639px) {
+  #mobile-header:has(#mobile-search:focus) {
+    padding-top:calc(8px + var(--cs-safe-top));
+    padding-bottom:8px
+  }
+}
+
+/* ============================================================================
+   13.17 Stampa e finestre bassissime: si toglie la navigazione fissa
+   ========================================================================== */
+@media print {
+  #mobile-header,
+  .mobile-bottom-nav,
+  #mobile-sidebar,
+  .sidebar-backdrop {
+    display:none!important
+  }
+  #mobile-main,
+  .mobile-footer {
+    width:100%!important;
+    margin:0!important
+  }
+  body {
+    padding:0;
+    background:#fff;
+    color:#000
+  }
+}
+
+/* ============================================================================
+   14. FILE ORIZZONTALI SU OGNI DISPOSITIVO
+   ----------------------------------------------------------------------------
+   Le quattro file della home (Trending, Per le feste, Ultimi Film, Ultime
+   Serie) scorrono sempre da destra verso sinistra, anche su tablet, PC e TV:
+   niente più griglie che le impilano. Si trascinano col dito e col mouse;
+   la scheda successiva resta sempre un po' visibile sul bordo destro, così si
+   capisce subito che la fila continua.
+
+   Le griglie dei risultati (Tutti i Film, Serie TV, Categorie, Preferiti)
+   restano griglie: lì si cerca, non si sfoglia.
+   ========================================================================== */
+.mobile-carousel-container {
+  display:block;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin:0 calc(var(--cs-gutter) * -1);
+  padding:2px var(--cs-gutter) 12px;
+  /* "proximity" invece di "mandatory": con il trascinamento a mano il blocco
+     obbligatorio strappa la fila dalle dita */
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:var(--cs-gutter);
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  cursor:grab
+}
+.mobile-carousel-container::-webkit-scrollbar {
+  display:none
+}
+.mobile-carousel {
+  display:flex;
+  width:max-content;
+  gap:var(--cs-gap);
+  padding-bottom:2px
+}
+.mobile-carousel>.mobile-card {
+  width:var(--cs-card-w);
+  flex:0 0 auto;
+  scroll-snap-align:start
+}
+/* Durante il trascinamento col mouse: nessuno scatto, nessuna selezione */
+.mobile-carousel-container.is-dragging {
+  cursor:grabbing;
+  scroll-snap-type:none;
+  user-select:none
+}
+.mobile-carousel-container.is-dragging img {
+  pointer-events:none
+}
+/* Su TV e schermi larghi la fila non deve sembrare una griglia tagliata:
+   l'ultima scheda visibile resta volutamente a metà. */
+@media (min-width:1024px) {
+  .mobile-carousel-container {
+    padding-bottom:14px
+  }
+}
+
+
+/* ============================================================================
+   16. FRECCE PER SCORRERE LE FILE SU PC E TV
+   ----------------------------------------------------------------------------
+   Con il mouse la fila non si muove da sola e la rotella scorre la pagina: due
+   pulsanti tondi ai lati della fila spostano le schede a destra e a sinistra.
+   Su telefono e tablet non compaiono (basta il dito) e si nascondono da soli
+   quando la fila è tutta visibile o è arrivata in fondo.
+   ========================================================================== */
+.cs-row {
+  position:relative
+}
+.cs-row-btn {
+  position:absolute;
+  top:38%;
+  z-index:3;
+  display:none;
+  place-items:center;
+  width:46px;
+  height:46px;
+  padding:0;
+  border:1px solid rgba(var(--cs-violet-rgb),.38);
+  border-radius:50%;
+  background:rgba(13,12,19,.92);
+  color:var(--cs-violet-light);
+  font-size:1rem;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+  transition:background 160ms,border-color 160ms,opacity 160ms
+}
+.cs-row-btn.prev {
+  left:6px
+}
+.cs-row-btn.next {
+  right:6px
+}
+.cs-row-btn:hover {
+  border-color:var(--cs-violet-light);
+  background:rgba(32,29,45,.97)
+}
+.cs-row-btn:active {
+  transform:scale(.96)
+}
+.cs-row-btn[disabled] {
+  opacity:0;
+  pointer-events:none
+}
+.cs-row.no-scroll .cs-row-btn {
+  display:none!important
+}
+@media (min-width:1024px) {
+  .cs-row-btn {
+    display:grid
+  }
+}
+/* TV: bersagli più grandi, si vedono da lontano */
+@media (min-width:1900px) {
+  .cs-row-btn {
+    width:58px;
+    height:58px;
+    font-size:1.25rem
+  }
+}
+html[data-device="tv"] .cs-row-btn {
+  display:grid;
+  width:54px;
+  height:54px;
+  font-size:1.15rem
+}
+
+/* ============================================================================
+   17. PLAYER APERTO: UNO SCROLL SOLO
+   ----------------------------------------------------------------------------
+   Il player è un pannello fisso che scorre da sé; senza questo blocco la pagina
+   sotto continuava a scorrere e si vedevano due barre di scorrimento. Mentre il
+   player è aperto la pagina resta ferma al suo posto, e alla chiusura riprende
+   esattamente da dov'era (il salvataggio della posizione è già nel player).
+   ========================================================================== */
+html.cs-player-open,
+html.cs-player-open body {
+  overflow:hidden!important;
+  overscroll-behavior:none
+}
+
+/* Mentre si usa la rotella il blocco agli scatti resta spento: altrimenti ogni
+   piccolo passo verrebbe riportato indietro dall'aggancio alle schede. */
+.mobile-carousel-container.is-wheeling {
+  scroll-snap-type:none
 }
