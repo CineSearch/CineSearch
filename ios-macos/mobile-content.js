@@ -92,7 +92,10 @@ async function loadMoviesMobile(page = 1) {
         if (requestId !== mobileMovieRequestId) return;
         const totalPages = Math.min(500, Math.max(1, Number(data && data.total_pages) || 1));
         if (requestedPage > totalPages) return loadMoviesMobile(totalPages);
-        const movies = Array.isArray(data && data.results) ? data.results.slice(0, ITEMS_PER_PAGE) : [];
+        const allMovies = Array.isArray(data && data.results) ? data.results : [];
+        const availableMovies = await filterAvailableMobile(allMovies, 'movie');
+        if (requestId !== mobileMovieRequestId) return;
+        const movies = availableMovies.slice(0, ITEMS_PER_PAGE);
         grid.innerHTML = '';
         movies.forEach(movie => {
             movie.media_type = 'movie';
@@ -147,7 +150,10 @@ async function loadTVMobile(page = 1) {
         if (requestId !== mobileTVRequestId) return;
         const totalPages = Math.min(500, Math.max(1, Number(data && data.total_pages) || 1));
         if (requestedPage > totalPages) return loadTVMobile(totalPages);
-        const tvSeries = Array.isArray(data && data.results) ? data.results.slice(0, ITEMS_PER_PAGE) : [];
+        const allSeries = Array.isArray(data && data.results) ? data.results : [];
+        const availableSeries = await filterAvailableMobile(allSeries, 'tv');
+        if (requestId !== mobileTVRequestId) return;
+        const tvSeries = availableSeries.slice(0, ITEMS_PER_PAGE);
         grid.innerHTML = '';
         tvSeries.forEach(tv => {
             tv.media_type = 'tv';
@@ -268,12 +274,18 @@ async function performMobileSearch(query) {
         if (!grid) return;
         const results = Array.isArray(data && data.results) ? data.results : [];
         const filteredResults = results.filter(item => item && item.media_type !== 'person' && item.poster_path);
+        const availableResults = await filterAvailableMobile(filteredResults);
+        if (requestId !== mobileSearchRequestId) return;
         grid.innerHTML = '';
-        if (filteredResults.length === 0) {
-            setMobileEmptyState(grid, 'fas fa-search', `Nessun risultato trovato per "${normalizedQuery}"`);
+        if (availableResults.length === 0) {
+            // Se i risultati esistono ma non sono nel catalogo, il messaggio lo dice.
+            const message = filteredResults.length > 0
+                ? `Nessun titolo disponibile per "${normalizedQuery}"`
+                : `Nessun risultato trovato per "${normalizedQuery}"`;
+            setMobileEmptyState(grid, 'fas fa-search', message);
             return;
         }
-        filteredResults.slice(0, 20).forEach(item => {
+        availableResults.slice(0, 20).forEach(item => {
             item.media_type = item.media_type || (item.title ? 'movie' : 'tv');
             grid.appendChild(createMobileCard(item));
         });

@@ -97,9 +97,10 @@ async function loadHolidayMobile() {
             sort_by: 'popularity.desc',
             'vote_count.gte': 50
         });
-        const movies = (data && Array.isArray(data.results) ? data.results : []).slice(0, 10);
+        const found = (data && Array.isArray(data.results) ? data.results : []).map(movie => ({ ...movie, media_type: 'movie' }));
+        const movies = (await filterAvailableMobile(found, 'movie')).slice(0, 10);
         if (movies.length === 0) throw new Error('Nessun film trovato');
-        populateMobileCarousel('mobile-holiday-carousel', movies.map(movie => ({ ...movie, media_type: 'movie' })));
+        populateMobileCarousel('mobile-holiday-carousel', movies);
     } catch (error) {
         console.error('Errore sezione feste:', error);
         container.hidden = true;
