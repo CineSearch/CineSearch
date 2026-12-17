@@ -75,21 +75,17 @@ function initCarouselDrag() {
             window.addEventListener('pointercancel', onUp);
         });
         box.addEventListener('dragstart', e => e.preventDefault());
-        // Rotella del mouse: sulla fila scorre le schede di lato. Quando la fila è
-        // arrivata in fondo la rotella torna a scorrere la pagina, così non resta
-        // mai bloccata.
-        let wheelTimer = null;
+        // La rotella deve far salire e scendere la pagina, non spostare le schede.
+        // Alcuni browser consumano la rotella verticale sulla fila e la fanno scorrere
+        // di lato: qui la rotella verticale viene passata alla pagina, mentre uno
+        // scorrimento orizzontale (trackpad) resta alla fila.
         box.addEventListener('wheel', e => {
-            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // trackpad orizzontale: nativo
-            const max = box.scrollWidth - box.clientWidth;
-            if (max <= 4) return;
-            if (e.deltaY > 0 && box.scrollLeft >= max - 1) return;
-            if (e.deltaY < 0 && box.scrollLeft <= 1) return;
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            const dy = e.deltaMode === 1 ? e.deltaY * 16
+                : (e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY);
+            if (!dy) return;
             e.preventDefault();
-            box.classList.add('is-wheeling');
-            box.scrollLeft += e.deltaY;
-            clearTimeout(wheelTimer);
-            wheelTimer = setTimeout(() => box.classList.remove('is-wheeling'), 160);
+            window.scrollBy(0, dy);
         }, { passive: false });
     });
 }

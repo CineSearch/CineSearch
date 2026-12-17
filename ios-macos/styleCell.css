@@ -3031,8 +3031,3 @@ html.cs-player-open body {
   overscroll-behavior:none
 }
 
-/* Mentre si usa la rotella il blocco agli scatti resta spento: altrimenti ogni
-   piccolo passo verrebbe riportato indietro dall'aggancio alle schede. */
-.mobile-carousel-container.is-wheeling {
-  scroll-snap-type:none
-}
