@@ -1,39 +1,24 @@
 {
-    "version": "7.5",
+    "version": "7.5.1",
     "releaseNotes": [
-        "Aggiunto Server 5 (Spagnolo)",
-        "Aggiunto Server 6 (Francese)",
-        "Aggiunto Server 7 (Tedesco)",
-        "Rinnovata la schermata Home",
-        "Vari fix e ottimizzazioni del codice."
+        "Fix Eventi su TV Live",
+        "Fix barra di scorrimento video, Fix di alcuni crash"
     ],
     "releaseNotesEn": [
-        "Added Server 5 (Spanish)",
-        "Added Server 6 (French)",
-        "Added Server 7 (German)",
-        "Redesigned Home screen",
-        "Various bug fixes and code optimizations."
+        "Fixed Live TV events",
+        "Fixed video scrollbar, fixed several crashes"
     ],
     "releaseNotesEs": [
-        "Añadido Servidor 5 (Español)",
-        "Añadido Servidor 6 (Francés)",
-        "Añadido Servidor 7 (Alemán)",
-        "Pantalla de inicio renovada",
-        "Varias correcciones y optimizaciones de código."
+        "Corregidos los eventos de TV en vivo",
+        "Corregida la barra de desplazamiento del vídeo, corregidos varios fallos"
     ],
     "releaseNotesFr": [
-        "Ajout du serveur 5 (Espagnol)",
-        "Ajout du serveur 6 (Français)",
-        "Ajout du serveur 7 (Allemand)",
-        "Écran d'accueil redessiné",
-        "Divers correctifs et optimisations de code."
+        "Correction des événements TV en direct",
+        "Correction de la barre de défilement vidéo, correction de plusieurs plantages"
     ],
     "releaseNotesDe": [
-        "Server 5 hinzugefügt (Spanisch)",
-        "Server 6 hinzugefügt (Französisch)",
-        "Server 7 hinzugefügt (Deutsch)",
-        "Neugestalteter Startbildschirm",
-        "Diverse Fehlerbehebungen und Code-Optimierungen."
+        "Live-TV-Ereignisse behoben",
+        "Video-Bildlaufleiste korrigiert, einige Abstürze behoben"
     ],
-    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5/CineSearch.exe"
+    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch.exe"
 }
