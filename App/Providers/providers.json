@@ -18,12 +18,12 @@
     "CBUno": {
       "baseUrl": "https://cb01vero.asia",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01vero.asia/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01vero.online/templates/CINEBLOG01/img/favicon.ico"
     },
     "AltadefinizioneALT": {
-      "baseUrl": "https://altadefinizionew.garden",
+      "baseUrl": "https://altadefinizioned.lol",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizionew.garden/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizioned.lol/favicon.ico?v=11"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.tech",
@@ -68,7 +68,7 @@
     "AnimeNinja": {
       "baseUrl": "https://www.veranime.ninja",
       "logo": "{base}/wp-content/uploads/2026/03/AnimeNinja.svg",
-      "logoUrl": "https://www.veranime.ninja/favicon.ico"
+      "logoUrl": "https://veranime.ninja/wp-content/uploads/2026/03/AnimeNinja.svg"
     },
     "FrenchAnime": {
       "baseUrl": "https://french-anime.com",
