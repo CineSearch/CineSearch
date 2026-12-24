@@ -1,24 +1,49 @@
 {
-    "version": "7.5.1",
+    "version": "7.6",
     "releaseNotes": [
-        "Fix Eventi su TV Live",
-        "Fix barra di scorrimento video, Fix di alcuni crash"
+        "Aggiunto provider CSServer MP4 su Server1",
+        "Aggiunti Pluto TV e Rakuten TV sui canali Live",
+        "Aggiunte sezioni Marvel, DC, Pixar e DreamWorks in Esplora",
+        "Nuova schermata di caricamento film e serie",
+        "Implementato Watch Party",
+        "Nuova sezione Preferiti",
+        "Risolto problema della timeline non controllabile"
     ],
     "releaseNotesEn": [
-        "Fixed Live TV events",
-        "Fixed video scrollbar, fixed several crashes"
+        "Added CSServer MP4 provider on Server1",
+        "Added Pluto TV and Rakuten TV to Live channels",
+        "Added Marvel, DC, Pixar, and DreamWorks sections to Explore",
+        "New movie and series loading screen",
+        "Watch Party implemented",
+        "New Favorites section",
+        "Fixed uncontrollable timeline issue"
     ],
     "releaseNotesEs": [
-        "Corregidos los eventos de TV en vivo",
-        "Corregida la barra de desplazamiento del vídeo, corregidos varios fallos"
+        "Se agregó el proveedor CSServer MP4 en el Servidor1",
+        "Se agregaron Pluto TV y Rakuten TV a los canales en vivo.",
+        "Se agregaron secciones de Marvel, DC, Pixar y DreamWorks para Explorar",
+        "Nueva pantalla de carga de películas y series.",
+        "Watch Party implementado",
+        "Nueva sección de favoritos",
+        "Se solucionó un problema incontrolable en la línea de tiempo."
     ],
     "releaseNotesFr": [
-        "Correction des événements TV en direct",
-        "Correction de la barre de défilement vidéo, correction de plusieurs plantages"
+        "Ajout du fournisseur CSServer MP4 sur Server1",
+        "Ajout de Pluto TV et Rakuten TV aux chaînes en direct",
+        "Ajout des sections Marvel, DC, Pixar et DreamWorks à explorer",
+        "Nouvel écran de chargement de films et de séries",
+        "Watch Party mis en œuvre",
+        "Nouvelle section Favoris",
+        "Correction d'un problème de chronologie incontrôlable"
     ],
     "releaseNotesDe": [
-        "Live-TV-Ereignisse behoben",
-        "Video-Bildlaufleiste korrigiert, einige Abstürze behoben"
+        "CSServer MP4-Anbieter auf Server1 hinzugefügt",
+        "Pluto TV und Rakuten TV zu den Live-Kanälen hinzugefügt",
+        "Abschnitte „Marvel“, „DC“, „Pixar“ und „DreamWorks“ zu „Erkunden“ hinzugefügt",
+        "Ladebildschirm für neue Filme und Serien",
+        "Watch Party implementiert",
+        "Neuer Favoritenbereich",
+        "Unkontrollierbares Timeline-Problem behoben"
     ],
-    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch.exe"
+    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.6/CineSearch.exe"
 }
