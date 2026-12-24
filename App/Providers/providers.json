@@ -18,12 +18,12 @@
     "CBUno": {
       "baseUrl": "https://cb01vero.online",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01vero.online/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01vero.blog/templates/CINEBLOG01/img/favicon.ico"
     },
     "AltadefinizioneALT": {
-      "baseUrl": "https://altadefinizioned.lol",
+      "baseUrl": "https://altadefinizioned.lat",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizioned.lol/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizioned.lat/favicon.ico?v=11"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.tech",
