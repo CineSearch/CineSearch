@@ -1,32 +1,72 @@
 {
-    "version": "7.5.1",
+    "version": "7.6",
     "releaseNotes": [
-        "Fix Eventi su TV Live",
-        "Fix preferiti su TV Live, Fix di alcuni server 1, Fix di alcuni server 3",
-        "Fix impostazioni torrent per android 32 bit"
+        "Valutazione di siti alternativi",
+        "Aggiunto provider CSServer MP4 su Server1",
+        "Aggiunti Pluto TV e Rakuten TV sui canali Live",
+        "Aggiunte sezioni Marvel, DC, Pixar e DreamWorks in Esplora",
+        "Aggiunta anteprima trailer tramite pressione prolungata su film e serie",
+        "Nuova schermata di caricamento film e serie",
+        "Nuovo motore torrent a 32 bit ottimizzato per la RAM",
+        "Implementato Watch Party",
+        "Nuova sezione Preferiti",
+        "Risolto problema di selezione della cartella di download su TV",
+        "Risolto problema dello schermo nero"
     ],
     "releaseNotesEn": [
-        "Fix Events on Live TV",
-        "Favorite Live TV Fixes, Some Servers Fix 1, Some Servers Fixes 3",
-        "Fix torrent settings for android 32 bit"
+        "Evaluation of alternative sites",
+        "Added CSServer MP4 provider on Server1",
+        "Added Pluto TV and Rakuten TV to Live channels",
+        "Added Marvel, DC, Pixar, and DreamWorks sections to Explore",
+        "Added trailer preview via long press on films and series",
+        "New movie and series loading screen",
+        "New RAM-optimized 32-bit torrent engine",
+        "Watch Party implemented",
+        "New Favorites section",
+        "Fixed download folder selection issue on TV",
+        "Fixed black screen issue"
     ],
     "releaseNotesEs": [
-        "Arreglar eventos en TV en vivo",
-        "Correcciones favoritas de TV en vivo, algunos servidores corrigen 1, algunos servidores corrigen 3",
-        "Arreglar la configuración de torrent para Android de 32 bits"
+        "Evaluación de sitios alternativos",
+        "Se agregó el proveedor CSServer MP4 en el Servidor1",
+        "Se agregaron Pluto TV y Rakuten TV a los canales en vivo.",
+        "Se agregaron secciones de Marvel, DC, Pixar y DreamWorks para Explorar",
+        "Se agregó una vista previa del avance mediante una pulsación larga en películas y series.",
+        "Nueva pantalla de carga de películas y series.",
+        "Nuevo motor de torrents de 32 bits optimizado para RAM",
+        "Watch Party implementado",
+        "Nueva sección de favoritos",
+        "Se solucionó el problema de selección de carpeta de descarga en la TV.",
+        "Se solucionó el problema de la pantalla negra"
     ],
     "releaseNotesFr": [
-        "Corriger les événements sur la télévision en direct",
-        "Correctifs de télévision en direct préférés, correctifs de certains serveurs 1, correctifs de certains serveurs 3",
-        "Corriger les paramètres torrent pour Android 32 bits"
+        "Évaluation de sites alternatifs",
+        "Ajout du fournisseur CSServer MP4 sur Server1",
+        "Ajout de Pluto TV et Rakuten TV aux chaînes en direct",
+        "Ajout des sections Marvel, DC, Pixar et DreamWorks à explorer",
+        "Ajout d'un aperçu de la bande-annonce via un appui long sur les films et séries",
+        "Nouvel écran de chargement de films et de séries",
+        "Nouveau moteur torrent 32 bits optimisé pour la RAM",
+        "Watch Party mis en œuvre",
+        "Nouvelle section Favoris",
+        "Correction du problème de sélection du dossier de téléchargement sur le téléviseur",
+        "Problème d'écran noir résolu"
     ],
     "releaseNotesDe": [
-        "Korrigieren Sie Ereignisse im Live-Fernsehen",
-        "Lieblings-Live-TV-Fixes, einige Server-Fixes 1, einige Server-Fixes 3",
-        "Korrigieren Sie die Torrent-Einstellungen für Android 32 Bit"
+        "Bewertung alternativer Standorte",
+        "CSServer MP4-Anbieter auf Server1 hinzugefügt",
+        "Pluto TV und Rakuten TV zu den Live-Kanälen hinzugefügt",
+        "Abschnitte „Marvel“, „DC“, „Pixar“ und „DreamWorks“ zu „Erkunden“ hinzugefügt",
+        "Trailer-Vorschau durch langes Drücken auf Filme und Serien hinzugefügt",
+        "Ladebildschirm für neue Filme und Serien",
+        "Neue RAM-optimierte 32-Bit-Torrent-Engine",
+        "Watch Party implementiert",
+        "Neuer Favoritenbereich",
+        "Problem bei der Auswahl des Download-Ordners auf dem Fernseher behoben",
+        "Problem mit schwarzem Bildschirm behoben"
     ],
-    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch-universal-release.apk",
-    "updateUrlUniversal": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch-universal-release.apk",
-    "updateUrlTV": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch-tv-release.apk",
-    "updateUrlMobile": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.5.1/CineSearch-mobile-release.apk"
+    "updateUrl": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.6/CineSearch-universal-release.apk",
+    "updateUrlUniversal": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.6/CineSearch-universal-release.apk",
+    "updateUrlTV": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.6/CineSearch-tv-release.apk",
+    "updateUrlMobile": "https://github.com/CineSearch/CineSearch/releases/download/Release_v7.6/CineSearch-mobile-release.apk"
 }
