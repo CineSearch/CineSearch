@@ -94,6 +94,11 @@
       "baseUrl": "https://toonitalia.xyz",
       "logo": "{base}/wp-content/uploads/2023/08/cropped-Majintoon-192x192.jpg",
       "logoUrl": "https://toonitalia.xyz/wp-content/uploads/2023/08/cropped-Majintoon-192x192.jpg"
+    },
+    "FrembedS6": {
+      "baseUrl": "https://frembed.blog",
+      "logo": "{base}/favicon-32x32.png",
+      "logoUrl": "https://frembed.blog/favicon-32x32.png"
     }
   }
 }
