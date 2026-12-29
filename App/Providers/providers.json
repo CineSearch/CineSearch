@@ -18,12 +18,12 @@
     "CBUno": {
       "baseUrl": "https://cb01vero.online",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01vivo.lol/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01primo.skin/templates/CINEBLOG01/img/favicon.ico"
     },
     "AltadefinizioneALT": {
-      "baseUrl": "https://altadefinizioned.homes",
+      "baseUrl": "https://altadefinizioned.beer",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizioned.homes/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizioned.beer/favicon.ico?v=11"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.tech",
@@ -31,9 +31,9 @@
       "logoUrl": "https://altadefinizione-01.tech/brand/altadefinizione01/favicon.png"
     },
     "Eurostreaming": {
-      "baseUrl": "https://eurostreaming.forum",
+      "baseUrl": "https://eurostreaming.host",
       "logo": "{base}/wp-content/uploads/2018/09/favicon18.jpg",
-      "logoUrl": "https://eurostreaming.forum/wp-content/uploads/2018/09/favicon18.jpg"
+      "logoUrl": "https://eurostreaming.host/wp-content/uploads/2018/09/favicon18.jpg"
     },
     "AnimeWorld": {
       "baseUrl": "https://www.animeworld.ac",
