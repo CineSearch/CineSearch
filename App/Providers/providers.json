@@ -31,9 +31,9 @@
       "logoUrl": "https://altadefinizione-01.tech/brand/altadefinizione01/favicon.png"
     },
     "Eurostreaming": {
-      "baseUrl": "https://eurostreamingx.top",
+      "baseUrl": "https://eurostreamingx.cfd",
       "logo": "{base}/wp-content/uploads/2018/09/favicon18.jpg",
-      "logoUrl": "https://eurostreamingx.top/wp-content/uploads/2018/09/favicon18.jpg"
+      "logoUrl": "https://eurostreamingx.cfd/wp-content/uploads/2018/09/favicon18.jpg"
     },
     "AnimeWorld": {
       "baseUrl": "https://www.animeworld.ac",
@@ -68,7 +68,7 @@
     "AnimeNinja": {
       "baseUrl": "https://www.veranime.ninja",
       "logo": "{base}/wp-content/uploads/2026/03/AnimeNinja.svg",
-      "logoUrl": "https://veranime.ninja/wp-content/uploads/2026/03/AnimeNinja.svg"
+      "logoUrl": "https://veranime.ninja/favicon.ico"
     },
     "FrenchAnime": {
       "baseUrl": "https://french-anime.com",
