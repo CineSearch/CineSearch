@@ -3,102 +3,122 @@
     "CB01": {
       "baseUrl": "https://cb01one.space",
       "logo": "{base}/apple-icon-180x180px.png",
-      "logoUrl": "https://cb01one.space/apple-icon-180x180px.png"
+      "logoUrl": "https://cb01one.space/apple-icon-180x180px.png",
+      "stato": "attivo"
     },
     "StreamingCommunity": {
       "baseUrl": "https://streamingunity.day",
       "logo": "{base}/apple-touch-icon.png",
-      "logoUrl": "https://streamingunity.day/apple-touch-icon.png"
+      "logoUrl": "https://streamingunity.day/apple-touch-icon.png",
+      "stato": "attivo"
     },
     "GuardaSerie": {
       "baseUrl": "https://guardoseries.autos",
       "logo": "{base}/wp-content/uploads/2026/06/cropped-icon-2-32x32.png",
-      "logoUrl": "https://guardoseries.autos/wp-content/uploads/2026/06/cropped-icon-2-32x32.png"
+      "logoUrl": "https://guardoseries.autos/wp-content/uploads/2026/06/cropped-icon-2-32x32.png",
+      "stato": "disattivo"
     },
     "CBUno": {
       "baseUrl": "https://cb01vero.online",
       "logo": "{base}/templates/CINEBLOG01/img/favicon.ico",
-      "logoUrl": "https://cb01primo.skin/templates/CINEBLOG01/img/favicon.ico"
+      "logoUrl": "https://cb01primo.skin/templates/CINEBLOG01/img/favicon.ico",
+      "stato": "attivo"
     },
     "AltadefinizioneALT": {
       "baseUrl": "https://altadefinizioned.beer",
       "logo": "{base}/favicon.ico?v=11",
-      "logoUrl": "https://altadefinizioned.beer/favicon.ico?v=11"
+      "logoUrl": "https://altadefinizioned.beer/favicon.ico?v=11",
+      "stato": "attivo"
     },
     "Altadefinizione01": {
       "baseUrl": "https://altadefinizione-01.tech",
       "logo": "{base}/favicon.ico",
-      "logoUrl": "https://altadefinizione-01.tech/brand/altadefinizione01/favicon.png"
+      "logoUrl": "https://altadefinizione-01.tech/brand/altadefinizione01/favicon.png",
+      "stato": "attivo"
     },
     "Eurostreaming": {
       "baseUrl": "https://eurostreamingx.cfd",
       "logo": "{base}/wp-content/uploads/2018/09/favicon18.jpg",
-      "logoUrl": "https://eurostreamingx.cfd/wp-content/uploads/2018/09/favicon18.jpg"
+      "logoUrl": "https://eurostreamingx.cfd/wp-content/uploads/2018/09/favicon18.jpg",
+      "stato": "attivo"
     },
     "AnimeWorld": {
       "baseUrl": "https://www.animeworld.ac",
       "logo": "{base}/assets/images/favicon/apple-icon-60x60.png?3",
-      "logoUrl": "https://static.animeworld.ac/assets/images/favicon/apple-icon-57x57.png?3"
+      "logoUrl": "https://static.animeworld.ac/assets/images/favicon/apple-icon-57x57.png?3",
+      "stato": "attivo"
     },
     "AnimeUnity": {
       "baseUrl": "https://animeunity.cv",
       "logo": "{base}/icon/favicon-32x32.png",
-      "logoUrl": "https://animeunity.cv/icon/favicon-32x32.png"
+      "logoUrl": "https://animeunity.cv/icon/favicon-32x32.png",
+      "stato": "attivo"
     },
     "AnimeSaturn": {
       "baseUrl": "https://www.animesaturn.net",
       "logo": "{base}/assets/img/favicon/favicon-96x96.png?v=1780099803",
-      "logoUrl": "https://www.animesaturn.net/assets/img/favicon/favicon-96x96.png?v=1780099803"
+      "logoUrl": "https://www.animesaturn.net/assets/img/favicon/favicon-96x96.png?v=1780099803",
+      "stato": "attivo"
     },
     "GuardaFlix": {
       "baseUrl": "https://guardaplay.beauty",
       "logo": "{base}/wp-content/uploads/2026/06/cropped-GuardaPlay.png",
-      "logoUrl": "https://guardaplay.beauty/wp-content/uploads/2026/06/cropped-GuardaPlay.png"
+      "logoUrl": "https://guardaplay.beauty/wp-content/uploads/2026/06/cropped-GuardaPlay.png",
+      "stato": "disattivo"
     },
     "Filmez": {
       "baseUrl": "https://filmez.club",
       "logo": "{base}/wp-content/uploads/2022/11/favicon_filmez.jpg",
-      "logoUrl": "https://filmez.club/wp-content/uploads/2022/11/favicon_filmez.jpg"
+      "logoUrl": "https://filmez.club/wp-content/uploads/2022/11/favicon_filmez.jpg",
+      "stato": "attivo"
     },
     "AnimeAV1": {
       "baseUrl": "https://animeav1.com",
       "logo": "{base}/favicon.png",
-      "logoUrl": "https://animeav1.com/favicon.png"
+      "logoUrl": "https://animeav1.com/favicon.png",
+      "stato": "attivo"
     },
     "AnimeNinja": {
       "baseUrl": "https://www.veranime.ninja",
       "logo": "{base}/wp-content/uploads/2026/03/AnimeNinja.svg",
-      "logoUrl": "https://veranime.ninja/favicon.ico"
+      "logoUrl": "https://veranime.ninja/favicon.ico",
+      "stato": "attivo"
     },
     "FrenchAnime": {
       "baseUrl": "https://french-anime.com",
       "logo": "{base}/templates/franime/images/favicon3.png",
-      "logoUrl": "https://ww1.french-anime.com/templates/franime/images/favicon3.png"
+      "logoUrl": "https://ww1.french-anime.com/templates/franime/images/favicon3.png",
+      "stato": "attivo"
     },
     "FrenchManga": {
       "baseUrl": "https://w16.french-manga.net",
       "logo": "{base}/favicon.ico",
-      "logoUrl": "https://w16.french-manga.net/favicon.ico"
+      "logoUrl": "https://w16.french-manga.net/favicon.ico",
+      "stato": "attivo"
     },
     "AniWorld": {
       "baseUrl": "https://aniworld.to",
       "logo": "{base}/aniworld.to_favicon-96x96.png",
-      "logoUrl": "https://aniworld.to/apple-touch-icon.png"
+      "logoUrl": "https://aniworld.to/apple-touch-icon.png",
+      "stato": "attivo"
     },
     "AniKoto": {
       "baseUrl": "https://anikototv.bz",
       "logo": "{base}/anikototv.bz_favicon-512x512.png",
-      "logoUrl": "https://anikototv.bz/favicon.ico"
+      "logoUrl": "https://anikototv.bz/favicon.ico",
+      "stato": "attivo"
     },
     "ToonItalia": {
       "baseUrl": "https://toonitalia.xyz",
       "logo": "{base}/wp-content/uploads/2023/08/cropped-Majintoon-192x192.jpg",
-      "logoUrl": "https://toonitalia.xyz/wp-content/uploads/2023/08/cropped-Majintoon-192x192.jpg"
+      "logoUrl": "https://toonitalia.xyz/wp-content/uploads/2023/08/cropped-Majintoon-192x192.jpg",
+      "stato": "attivo"
     },
     "FrembedS6": {
       "baseUrl": "https://frembed.blog",
       "logo": "{base}/favicon-32x32.png",
-      "logoUrl": "https://frembed.blog/favicon-32x32.png"
+      "logoUrl": "https://frembed.blog/favicon-32x32.png",
+      "stato": "attivo"
     }
   }
 }
